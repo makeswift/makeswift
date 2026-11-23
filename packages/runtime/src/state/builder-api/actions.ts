@@ -50,6 +50,11 @@ type ChangeElementBoxModelsAction = {
   payload: { changedElementBoxModels: Map<string, Map<string, BoxDisplayModel | null>> }
 }
 
+type ChangeElementEditableBoxesAction = {
+  type: typeof BuilderActionTypes.CHANGE_ELEMENT_EDITABLE_BOXES
+  payload: { documentKey: string; elementKey: string; boxModels: BoxDisplayModel[] }
+}
+
 type MessageBuilderPropControllerAction<T = PropControllerMessage> = {
   type: typeof BuilderActionTypes.MESSAGE_BUILDER_PROP_CONTROLLER
   payload: { documentKey: string; elementKey: string; propName: string; message: T }
@@ -108,6 +113,7 @@ export type BuilderAction =
   | UnmountComponentAction
   | ChangeDocumentElementSizeAction
   | ChangeElementBoxModelsAction
+  | ChangeElementEditableBoxesAction
   | MessageBuilderPropControllerAction
   | HandleWheelAction
   | HandlePointerMoveAction
@@ -153,6 +159,22 @@ export function changeElementBoxModels(
   return {
     type: BuilderActionTypes.CHANGE_ELEMENT_BOX_MODELS,
     payload: { changedElementBoxModels },
+  }
+}
+
+/**
+ * The boxes of the parts of an element that the host edits in place itself, like
+ * the texts of a widget. The builder lets pointer events through to them in content
+ * mode. An empty list means the element has none.
+ */
+export function changeElementEditableBoxes(
+  documentKey: string,
+  elementKey: string,
+  boxModels: BoxDisplayModel[],
+): ChangeElementEditableBoxesAction {
+  return {
+    type: BuilderActionTypes.CHANGE_ELEMENT_EDITABLE_BOXES,
+    payload: { documentKey, elementKey, boxModels },
   }
 }
 
