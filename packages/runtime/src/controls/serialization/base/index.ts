@@ -14,6 +14,7 @@ import {
   ComboboxDefinition,
   FontDefinition,
   unstable_GalleryDefinition,
+  unstable_HtmlTextDefinition,
   GroupDefinition,
   IconRadioGroupDefinition,
   ImageDefinition,
@@ -73,6 +74,7 @@ export function deserializeUnifiedControlDef(record: DeserializedRecord): Contro
     [unstable_GalleryDefinition.type]: unstable_GalleryDefinition.deserialize,
     [GroupDefinition.type]: record =>
       GroupDefinition.deserialize(record, deserializeUnifiedControlDef),
+    [unstable_HtmlTextDefinition.type]: unstable_HtmlTextDefinition.deserialize,
     [IconRadioGroupDefinition.type]: IconRadioGroupDefinition.deserialize,
     [ImageDefinition.type]: ImageDefinition.deserialize,
     [LinkDefinition.type]: LinkDefinition.deserialize,
