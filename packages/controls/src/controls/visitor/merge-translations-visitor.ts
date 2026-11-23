@@ -12,6 +12,7 @@ import { ControlDefinition } from '../definition'
 import { FontDefinition } from '../font'
 import { unstable_GalleryDefinition } from '../gallery'
 import { GroupDefinition } from '../group'
+import { unstable_HtmlTextDefinition } from '../html-text'
 import {
   IconRadioGroupConfig,
   IconRadioGroupDefinition,
@@ -95,6 +96,14 @@ abstract class MergeTranslationsVisitor extends ControlDefinitionVisitor<Data> {
     translatedData: Data,
   ): Data {
     return this.noOpMerge(data, translatedData)
+  }
+
+  visitHtmlText(
+    _def: unstable_HtmlTextDefinition,
+    data: DataType<unstable_HtmlTextDefinition> | undefined,
+    translatedData: Data,
+  ): Data {
+    return this.defaultMerge(data, translatedData)
   }
 
   visitGroup(

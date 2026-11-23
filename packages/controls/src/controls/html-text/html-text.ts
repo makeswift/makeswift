@@ -1,0 +1,191 @@
+import { match, P } from 'ts-pattern'
+import { z } from 'zod'
+
+import { safeParse, type ParseResult } from '../../lib/zod'
+
+import {
+  AcceptedTextDataTypes,
+  ControlDataTypeKey,
+  type Data,
+} from '../../common'
+import { type CopyContext } from '../../context'
+import { type DeserializedRecord } from '../../serialization'
+
+import { ControlDefinition, type Resolvable } from '../definition'
+import { ControlInstance, type ControlInstanceArgs } from '../instance'
+import { ControlDefinitionVisitor } from '../visitor'
+
+const messagePrefix = 'makeswift::controls::unstable-html-text::control-message'
+
+type OnChangeMessage = {
+  type: typeof HtmlTextControl.ON_CHANGE
+  value: string
+}
+
+type Message = OnChangeMessage
+
+/**
+ * The host side of an `unstable_HtmlText` value. The host page owns the editor
+ * and the element it edits; the control only carries the edited HTML to the
+ * builder, which saves it.
+ */
+class HtmlTextControl extends ControlInstance<Message> {
+  // HOST -> BUILDER
+  static readonly ON_CHANGE = `${messagePrefix}::on-change` as const
+
+  recv(_message: Message): void {
+    // The builder sends nothing to this control.
+  }
+
+  subscribe(_listener: () => void): () => void {
+    return () => {}
+  }
+
+  isCompositeProp(): boolean {
+    return false
+  }
+
+  children(): ControlInstance[] {
+    return []
+  }
+
+  child(_key: string): ControlInstance | undefined {
+    return undefined
+  }
+
+  resolvesToRenderableNode(): boolean {
+    return false
+  }
+
+  onChange(html: string): void {
+    this.sendMessage({ type: HtmlTextControl.ON_CHANGE, value: html })
+  }
+}
+
+const type = 'makeswift::controls::unstable-html-text' as const
+
+// The schemas are outside the class so that the types below do not depend on the
+// class they parameterize. In a declaration file that cycle resolves to `any`.
+const schema = (() => {
+  const config = z.object({
+    label: z.string().optional(),
+    defaultValue: z.string().optional(),
+  })
+
+  const textControlData = z.object({
+    [ControlDataTypeKey]: z.enum(AcceptedTextDataTypes),
+    value: z.string(),
+  })
+
+  return {
+    type: z.literal(type),
+    config,
+    definition: z.object({ type: z.literal(type), config }),
+    data: z.union([z.string(), textControlData]),
+    value: z.string(),
+    resolvedValue: z.string().optional(),
+  }
+})()
+
+type Config = z.infer<typeof schema.config>
+type DataType = z.infer<typeof schema.data>
+type ValueType = z.infer<typeof schema.value>
+type ResolvedValueType = z.infer<typeof schema.resolvedValue>
+
+/**
+ * A string of HTML that is edited in place by an editor the host page provides.
+ *
+ * It also reads what a text control saved, so a prop can change from `TextArea`
+ * or `TextInput` to this control and keep its content.
+ */
+class Definition extends ControlDefinition<
+  typeof type,
+  Config,
+  DataType,
+  ValueType,
+  ResolvedValueType,
+  HtmlTextControl
+> {
+  static readonly type = type
+
+  static readonly schema = schema
+
+  static deserialize(data: DeserializedRecord): unstable_HtmlTextDefinition {
+    if (data.type !== Definition.type) {
+      throw new Error(
+        `HtmlText: expected type ${Definition.type}, got ${data.type}`,
+      )
+    }
+
+    const { config } = Definition.schema.definition.parse(data)
+
+    return new unstable_HtmlTextDefinition(config)
+  }
+
+  get controlType() {
+    return Definition.type
+  }
+
+  get schema() {
+    return Definition.schema
+  }
+
+  safeParse(data: unknown | undefined): ParseResult<DataType | undefined> {
+    return safeParse(this.schema.data, data)
+  }
+
+  fromData(data: DataType | undefined): ValueType | undefined {
+    return match(data)
+      .with(
+        { [ControlDataTypeKey]: P.union(...AcceptedTextDataTypes) },
+        ({ value }) => value,
+      )
+      .otherwise((value) => value)
+  }
+
+  toData(value: ValueType): DataType {
+    return value
+  }
+
+  copyData(
+    data: DataType | undefined,
+    _context: CopyContext,
+  ): DataType | undefined {
+    return data
+  }
+
+  getTranslatableData(data: DataType | undefined): Data {
+    return data
+  }
+
+  resolveValueFromData(data: DataType | undefined): ResolvedValueType {
+    return this.fromData(data) ?? this.config.defaultValue
+  }
+
+  resolveValue(data: DataType | undefined): Resolvable<ResolvedValueType> {
+    return {
+      name: Definition.type,
+      readStable: () => this.resolveValueFromData(data),
+      subscribe: () => () => {},
+      triggerResolve: async () => {},
+    }
+  }
+
+  createInstance(args: ControlInstanceArgs): HtmlTextControl {
+    return new HtmlTextControl(args as ControlInstanceArgs<Message>)
+  }
+
+  accept<R>(visitor: ControlDefinitionVisitor<R>, ...args: unknown[]): R {
+    return visitor.visitHtmlText(this, ...args)
+  }
+}
+
+export class unstable_HtmlTextDefinition extends Definition {}
+
+export function unstable_HtmlText(
+  config: Config = {},
+): unstable_HtmlTextDefinition {
+  return new unstable_HtmlTextDefinition(config)
+}
+
+export { HtmlTextControl as unstable_HtmlTextControl }

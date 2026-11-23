@@ -12,6 +12,7 @@ import { ControlDefinition } from '../definition'
 import { FontDefinition } from '../font'
 import { unstable_GalleryDefinition } from '../gallery'
 import { GroupDefinition } from '../group'
+import { unstable_HtmlTextDefinition } from '../html-text'
 import {
   IconRadioGroupConfig,
   IconRadioGroupDefinition,
@@ -67,6 +68,9 @@ export abstract class ControlSerializationVisitor extends ControlDefinitionVisit
     return this.serializeConfig(def, { version: def.version })
   }
   visitGallery(def: unstable_GalleryDefinition): SerializedRecord {
+    return this.serializeConfig(def)
+  }
+  visitHtmlText(def: unstable_HtmlTextDefinition): SerializedRecord {
     return this.serializeConfig(def)
   }
   visitGroup(def: GroupDefinition): SerializedRecord {
