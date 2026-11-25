@@ -83,6 +83,63 @@ describe('unstable_HtmlText', () => {
       ])
     })
   })
+
+  describe('clearPendingHostUpdate', () => {
+    const instance = () =>
+      unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage: jest.fn(),
+      })
+
+    test('confirms that a value was sent by the host, once', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.clearPendingHostUpdate('Hello')).toBe(true)
+      expect(control.clearPendingHostUpdate('Hello')).toBe(false)
+    })
+
+    test('confirms that a value was sent by the host', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+      control.onChange('H')
+
+      expect(control.clearPendingHostUpdate('H')).toBe(true)
+      expect(control.clearPendingHostUpdate('He')).toBe(true)
+      expect(control.clearPendingHostUpdate('H')).toBe(true)
+    })
+
+    test('does not confirm a value that the host did not send', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.clearPendingHostUpdate('Howdy')).toBe(false)
+      expect(control.clearPendingHostUpdate(undefined)).toBe(false)
+    })
+
+    test('discards outdated host updates', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+
+      expect(control.clearPendingHostUpdate('He')).toBe(true)
+      expect(control.clearPendingHostUpdate('H')).toBe(false)
+    })
+
+    test('discards host updates after a builder update', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.clearPendingHostUpdate('From the panel')).toBe(false)
+      expect(control.clearPendingHostUpdate('Hello')).toBe(false)
+    })
+  })
 })
 
 describe.each([
