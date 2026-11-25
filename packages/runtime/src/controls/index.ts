@@ -33,6 +33,7 @@ export {
   unstable_HtmlText,
   unstable_HtmlTextDefinition,
   unstable_HtmlTextControl,
+  type unstable_HtmlTextFormats,
   IconRadioGroup,
   IconRadioGroupDefinition,
   type IconRadioGroupIcon,

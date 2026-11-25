@@ -13,9 +13,27 @@ import { type DeserializedRecord } from '../../serialization'
 
 import { ControlDefinition, type Resolvable } from '../definition'
 import { ControlInstance, type ControlInstanceArgs } from '../instance'
+import * as LinkSchema from '../link/schema'
 import { ControlDefinitionVisitor } from '../visitor'
 
 const messagePrefix = 'makeswift::controls::unstable-html-text::control-message'
+
+// The schemas are outside the classes so that the types below do not depend on a
+// class they parameterize. In a declaration file that cycle resolves to `any`.
+const formatsSchema = z.object({
+  bold: z.boolean().optional(),
+  italic: z.boolean().optional(),
+  underline: z.boolean().optional(),
+  strikethrough: z.boolean().optional(),
+  link: z.union([LinkSchema.link, z.null()]).optional(),
+})
+
+/**
+ * The formats of a text, or of the part of it that is selected. A format the
+ * host's editor does not offer for the text is left out. `link` is `null` where
+ * there is no link.
+ */
+type HtmlTextFormats = z.infer<typeof formatsSchema>
 
 type OnChangeMessage = {
   type: typeof HtmlTextControl.ON_CHANGE
@@ -27,7 +45,23 @@ type SwitchToBuildModeMessage = {
   type: typeof HtmlTextControl.SWITCH_TO_BUILD_MODE
 }
 
-type Message = OnChangeMessage | SelectMessage | SwitchToBuildModeMessage
+type ChangeFormatsMessage = {
+  type: typeof HtmlTextControl.CHANGE_FORMATS
+  formats: HtmlTextFormats | null
+}
+
+// BUILDER -> HOST
+type ApplyFormatsMessage = {
+  type: typeof HtmlTextControl.APPLY_FORMATS
+  formats: HtmlTextFormats
+}
+
+type Message =
+  | OnChangeMessage
+  | SelectMessage
+  | SwitchToBuildModeMessage
+  | ChangeFormatsMessage
+  | ApplyFormatsMessage
 
 /**
  * The host side of an `unstable_HtmlText` value. The host page owns the editor
@@ -35,6 +69,10 @@ type Message = OnChangeMessage | SelectMessage | SwitchToBuildModeMessage
  * which saves it, and what the editor asks of the builder while it has focus,
  * with the requests the rich text control uses for the same. Undo and redo are
  * not among them: they are the host editor's own while its text has focus.
+ *
+ * It also carries formatting between the editor and the builder's panel, as the
+ * rich text control does for its plugin controls: the host sends the formats at the
+ * selection, and the builder sends back what the merchant sets.
  */
 class HtmlTextControl extends ControlInstance<Message> {
   // HOST -> BUILDER
@@ -42,12 +80,20 @@ class HtmlTextControl extends ControlInstance<Message> {
   static readonly SELECT = `${messagePrefix}::select` as const
   static readonly SWITCH_TO_BUILD_MODE =
     `${messagePrefix}::switch-to-build-mode` as const
+  static readonly CHANGE_FORMATS = `${messagePrefix}::change-formats` as const
+
+  // BUILDER -> HOST
+  static readonly APPLY_FORMATS = `${messagePrefix}::apply-formats` as const
 
   /** What `onChange` sent that the builder has not sent back yet, oldest first. */
   private sent: string[] = []
 
-  recv(_message: Message): void {
-    // The builder sends nothing to this control.
+  private applyFormats: ((formats: HtmlTextFormats) => void) | null = null
+
+  recv(message: Message): void {
+    if (message.type === HtmlTextControl.APPLY_FORMATS) {
+      this.applyFormats?.(message.formats)
+    }
   }
 
   subscribe(_listener: () => void): () => void {
@@ -95,6 +141,22 @@ class HtmlTextControl extends ControlInstance<Message> {
   switchToBuildMode(): void {
     this.sendMessage({ type: HtmlTextControl.SWITCH_TO_BUILD_MODE })
   }
+
+  /**
+   * Tells the builder the formats at the selection of the text the host's editor
+   * has open, for its panel, or `null` when it has none open.
+   */
+  changeFormats(formats: HtmlTextFormats | null): void {
+    this.sendMessage({ type: HtmlTextControl.CHANGE_FORMATS, formats })
+  }
+
+  /**
+   * Sets what applies the formats the merchant sets in the builder's panel, or
+   * `null` when the host's editor has no text open.
+   */
+  setEditor(applyFormats: ((formats: HtmlTextFormats) => void) | null): void {
+    this.applyFormats = applyFormats
+  }
 }
 
 const type = 'makeswift::controls::unstable-html-text' as const
@@ -117,6 +179,7 @@ const schema = (() => {
     config,
     definition: z.object({ type: z.literal(type), config }),
     data: z.union([z.string(), textControlData]),
+    formats: formatsSchema,
     value: z.string(),
     resolvedValue: z.string().optional(),
   }
@@ -223,4 +286,7 @@ export function unstable_HtmlText(
   return new unstable_HtmlTextDefinition(config)
 }
 
-export { HtmlTextControl as unstable_HtmlTextControl }
+export {
+  HtmlTextControl as unstable_HtmlTextControl,
+  type HtmlTextFormats as unstable_HtmlTextFormats,
+}

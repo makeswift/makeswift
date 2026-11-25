@@ -91,6 +91,64 @@ describe('unstable_HtmlText', () => {
     ])
   })
 
+  describe('formats', () => {
+    const instance = () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+
+      return { control, sendMessage }
+    }
+
+    test('tells the builder the formats at the selection, or that no text is open', () => {
+      const { control, sendMessage } = instance()
+
+      control.changeFormats({ bold: true, italic: false, link: null })
+      control.changeFormats(null)
+
+      expect(sendMessage.mock.calls).toEqual([
+        [
+          {
+            type: unstable_HtmlTextControl.CHANGE_FORMATS,
+            formats: { bold: true, italic: false, link: null },
+          },
+        ],
+        [{ type: unstable_HtmlTextControl.CHANGE_FORMATS, formats: null }],
+      ])
+    })
+
+    test('hands what the panel sets to the editor the host gave it', () => {
+      const { control } = instance()
+      const applyFormats = jest.fn()
+
+      control.setEditor(applyFormats)
+      control.recv({
+        type: unstable_HtmlTextControl.APPLY_FORMATS,
+        formats: { bold: true },
+      })
+
+      expect(applyFormats).toHaveBeenCalledWith({ bold: true })
+    })
+
+    test('drops what the panel sets when the host has no text open', () => {
+      const { control } = instance()
+      const applyFormats = jest.fn()
+
+      control.setEditor(applyFormats)
+      control.setEditor(null)
+
+      expect(() =>
+        control.recv({
+          type: unstable_HtmlTextControl.APPLY_FORMATS,
+          formats: { bold: true },
+        }),
+      ).not.toThrow()
+      expect(applyFormats).not.toHaveBeenCalled()
+    })
+  })
+
   describe('wasSentByHost', () => {
     const instance = () =>
       unstable_HtmlText().createInstance({
