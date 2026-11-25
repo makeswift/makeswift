@@ -74,4 +74,20 @@ describe('unstable_HtmlText', () => {
     })
     expect(control.resolvesToRenderableNode()).toBe(false)
   })
+
+  test('its instance asks the builder for what an editor with focus needs', () => {
+    const sendMessage = jest.fn()
+    const control = unstable_HtmlText().createInstance({
+      instanceKey: { elementKey: 'element', propPath: 'title' },
+      sendMessage,
+    })
+
+    control.select()
+    control.switchToBuildMode()
+
+    expect(sendMessage.mock.calls).toEqual([
+      [{ type: unstable_HtmlTextControl.SELECT }],
+      [{ type: unstable_HtmlTextControl.SWITCH_TO_BUILD_MODE }],
+    ])
+  })
 })

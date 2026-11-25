@@ -22,16 +22,26 @@ type OnChangeMessage = {
   value: string
 }
 
-type Message = OnChangeMessage
+type SelectMessage = { type: typeof HtmlTextControl.SELECT }
+type SwitchToBuildModeMessage = {
+  type: typeof HtmlTextControl.SWITCH_TO_BUILD_MODE
+}
+
+type Message = OnChangeMessage | SelectMessage | SwitchToBuildModeMessage
 
 /**
  * The host side of an `unstable_HtmlText` value. The host page owns the editor
- * and the element it edits; the control only carries the edited HTML to the
- * builder, which saves it.
+ * and the element it edits. The control carries the edited HTML to the builder,
+ * which saves it, and what the editor asks of the builder while it has focus,
+ * with the requests the rich text control uses for the same. Undo and redo are
+ * not among them: they are the host editor's own while its text has focus.
  */
 class HtmlTextControl extends ControlInstance<Message> {
   // HOST -> BUILDER
   static readonly ON_CHANGE = `${messagePrefix}::on-change` as const
+  static readonly SELECT = `${messagePrefix}::select` as const
+  static readonly SWITCH_TO_BUILD_MODE =
+    `${messagePrefix}::switch-to-build-mode` as const
 
   recv(_message: Message): void {
     // The builder sends nothing to this control.
@@ -59,6 +69,16 @@ class HtmlTextControl extends ControlInstance<Message> {
 
   onChange(html: string): void {
     this.sendMessage({ type: HtmlTextControl.ON_CHANGE, value: html })
+  }
+
+  /** Selects the element in the builder, for when the text takes focus. */
+  select(): void {
+    this.sendMessage({ type: HtmlTextControl.SELECT })
+  }
+
+  /** Leaves content mode, for when the merchant presses Escape in the text. */
+  switchToBuildMode(): void {
+    this.sendMessage({ type: HtmlTextControl.SWITCH_TO_BUILD_MODE })
   }
 }
 
