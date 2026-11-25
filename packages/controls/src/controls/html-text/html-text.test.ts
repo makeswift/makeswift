@@ -54,6 +54,34 @@ describe('unstable_HtmlText', () => {
         value: '<b>Hi</b>',
       })
     })
+
+    test('select sends its message', () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+
+      control.select()
+
+      expect(sendMessage.mock.calls).toEqual([
+        [{ type: unstable_HtmlTextControl.SELECT }],
+      ])
+    })
+
+    test('switchToBuildMode sends its message', () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+
+      control.switchToBuildMode()
+
+      expect(sendMessage.mock.calls).toEqual([
+        [{ type: unstable_HtmlTextControl.SWITCH_TO_BUILD_MODE }],
+      ])
+    })
   })
 })
 
