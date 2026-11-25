@@ -43,6 +43,9 @@ class HtmlTextControl extends ControlInstance<Message> {
   static readonly SWITCH_TO_BUILD_MODE =
     `${messagePrefix}::switch-to-build-mode` as const
 
+  /** What `onChange` sent that the builder has not sent back yet, oldest first. */
+  private sent: string[] = []
+
   recv(_message: Message): void {
     // The builder sends nothing to this control.
   }
@@ -67,7 +70,19 @@ class HtmlTextControl extends ControlInstance<Message> {
     return false
   }
 
+  wasSentByHost(resolvedValue: unknown): boolean {
+    const index = this.sent.findIndex((html) => html === resolvedValue)
+
+    // The builder answers in the order it was sent to, so what was sent before a
+    // match will not come. A value that was never sent is the builder's own, and
+    // then nothing the page showed before it is the builder's value any more.
+    this.sent = index === -1 ? [] : this.sent.slice(index + 1)
+
+    return index !== -1
+  }
+
   onChange(html: string): void {
+    this.sent.push(html)
     this.sendMessage({ type: HtmlTextControl.ON_CHANGE, value: html })
   }
 

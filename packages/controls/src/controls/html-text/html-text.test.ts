@@ -90,4 +90,61 @@ describe('unstable_HtmlText', () => {
       [{ type: unstable_HtmlTextControl.SWITCH_TO_BUILD_MODE }],
     ])
   })
+
+  describe('wasSentByHost', () => {
+    const instance = () =>
+      unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage: jest.fn(),
+      })
+
+    test('knows a value that the host sent, once', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('Hello')).toBe(true)
+      expect(control.wasSentByHost('Hello')).toBe(false)
+    })
+
+    test('knows each of several values still on their way back', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+      control.onChange('H')
+
+      expect(control.wasSentByHost('H')).toBe(true)
+      expect(control.wasSentByHost('He')).toBe(true)
+      expect(control.wasSentByHost('H')).toBe(true)
+    })
+
+    test('does not know a value that the host did not send', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('Howdy')).toBe(false)
+      expect(control.wasSentByHost(undefined)).toBe(false)
+    })
+
+    test('gives up on what was sent before a value that came back', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+
+      expect(control.wasSentByHost('He')).toBe(true)
+      expect(control.wasSentByHost('H')).toBe(false)
+    })
+
+    test('gives up on what it sent when the builder has a value of its own', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('From the panel')).toBe(false)
+      expect(control.wasSentByHost('Hello')).toBe(false)
+    })
+  })
 })

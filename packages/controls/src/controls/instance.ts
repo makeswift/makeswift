@@ -73,6 +73,20 @@ export abstract class ControlInstance<
    * renderable node type.
    */
   abstract resolvesToRenderableNode(): boolean
+
+  /**
+   * Called when the prop of a server-rendered element has changed while the
+   * builder is in content mode, with what the prop now resolves to. Returns true if
+   * the host itself sent that value to the builder: the page already shows it, so
+   * the element is not rendered again for it.
+   *
+   * A host that edits a prop in place, with its own editor, sends each edit through
+   * its control. Rendering the element again for that edit would replace what is
+   * being edited.
+   */
+  wasSentByHost(_resolvedValue: unknown): boolean {
+    return false
+  }
 }
 
 export class DefaultControlInstance extends ControlInstance {
