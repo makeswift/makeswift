@@ -127,4 +127,16 @@ export default tseslint.config(
       'react/no-find-dom-node': 'warn',
     },
   },
+  // Exceptions for type tests
+  {
+    files: ['**/*.test.types.ts'],
+    rules: {
+      // suppress "'var' is assigned a value but only used as a type"
+      '@typescript-eslint/no-unused-vars': 'off',
+      // suppress "Expected an assignment or function call and instead saw an expression";
+      // type tests use standalone expressions (e.g. `expectTypeOf(x).toEqualTypeOf<T>()`)
+      // extensively, purely for their compile-time effect
+      '@typescript-eslint/no-unused-expressions': 'off',
+    },
+  },
 )
