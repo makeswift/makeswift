@@ -83,4 +83,11 @@ export const linkData: Record<string, LinkData> = {
     },
     type: 'SCROLL_TO_ELEMENT',
   },
+  htmlElement: {
+    payload: {
+      htmlId: 'signup',
+      block: 'start',
+    },
+    type: 'SCROLL_TO_HTML_ELEMENT',
+  },
 }

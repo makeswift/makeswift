@@ -168,6 +168,16 @@ exports[`correctly renders button component with SCROLL_TO_ELEMENT link 1`] = `
 </a>
 `;
 
+exports[`correctly renders button component with SCROLL_TO_HTML_ELEMENT link 1`] = `
+<a
+  class="[redacted]"
+  href="#signup"
+  id="test-button"
+>
+  Button Text
+</a>
+`;
+
 exports[`correctly renders button component with SEND_EMAIL link 1`] = `
 <a
   class="[redacted]"

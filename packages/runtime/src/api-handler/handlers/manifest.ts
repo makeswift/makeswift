@@ -16,6 +16,7 @@ export type Manifest = {
   localizedPageSSR: boolean
   webhook: boolean
   localizedPagesOnlineByDefault: boolean
+  htmlElementLinks: boolean
 }
 
 export async function manifestHandler(
@@ -39,6 +40,7 @@ export async function manifestHandler(
     localizedPageSSR: true,
     webhook: true,
     localizedPagesOnlineByDefault: true,
+    htmlElementLinks: true,
     previewToken: true,
     ...(manifest ?? {}),
   })

@@ -69,20 +69,24 @@ describe('correctly renders button component', () => {
     expect(render.container.querySelector(`#${htmlId}`)).toMatchSnapshot()
   })
 
-  test.each([linkData.page, linkData.url, linkData.email, linkData.phone, linkData.element])(
-    'with $type link',
-    async linkData => {
-      const snapshot = createPageWithButton({
-        htmlId,
-        linkData,
-      })
+  test.each([
+    linkData.page,
+    linkData.url,
+    linkData.email,
+    linkData.phone,
+    linkData.element,
+    linkData.htmlElement,
+  ])('with $type link', async linkData => {
+    const snapshot = createPageWithButton({
+      htmlId,
+      linkData,
+    })
 
-      const render = await testMakeswiftPageRendering({ snapshot })
-      const button = render.container.querySelector(`#${htmlId}`)
-      button?.setAttribute('class', '[redacted]')
-      expect(button).toMatchSnapshot()
-    },
-  )
+    const render = await testMakeswiftPageRendering({ snapshot })
+    const button = render.container.querySelector(`#${htmlId}`)
+    button?.setAttribute('class', '[redacted]')
+    expect(button).toMatchSnapshot()
+  })
 
   test.each([
     linkUrlData(''),

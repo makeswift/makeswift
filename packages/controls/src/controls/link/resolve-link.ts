@@ -41,7 +41,15 @@ export function resolveLink(
       const block = payload.block
       return { href, scrollOptions: { block } }
     })
+    .with(
+      { type: 'SCROLL_TO_HTML_ELEMENT' },
+      ({ payload: { htmlId, block } }) => {
+        const href = `#${htmlId}`
+        return { href, scrollOptions: { block } }
+      },
+    )
     .otherwise(() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       throw new RangeError(`Invalid link type "${(data as any).type}".`)
     })
 }

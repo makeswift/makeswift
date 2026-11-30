@@ -6,6 +6,7 @@ import {
   type DeserializedRecord,
   LinkDefinition as BaseLinkDefinition,
   LinkSchema,
+  isScrollToElementLink,
 } from '@makeswift/controls'
 
 type DataType = z.infer<typeof LinkDefinition.schema.data>
@@ -39,7 +40,7 @@ export class LinkDefinition extends BaseLinkDefinition<MouseEventType> {
     const onClick = (event: MouseEvent<Element>) => {
       if (event.defaultPrevented) return
 
-      if (data && data.type === 'SCROLL_TO_ELEMENT') {
+      if (isScrollToElementLink(data)) {
         const hash = validateElementRef(href)
         if (hash == null) {
           console.error(`Scroll-to-element link received invalid href: ${href}`)

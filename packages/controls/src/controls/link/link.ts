@@ -268,4 +268,17 @@ class Definition<
   }
 }
 
-export { Definition as LinkDefinition, type GenericMouseEvent }
+function isScrollToElementLink<C extends Config>(
+  data: DataType<C> | undefined,
+): boolean {
+  return (
+    data?.type === 'SCROLL_TO_ELEMENT' ||
+    data?.type === 'SCROLL_TO_HTML_ELEMENT'
+  )
+}
+
+export {
+  Definition as LinkDefinition,
+  type GenericMouseEvent,
+  isScrollToElementLink,
+}
