@@ -1,5 +1,11 @@
 # @makeswift/controls
 
+## 0.1.25-canary.1
+
+### Patch Changes
+
+- abd1d08: fix: page links might not be resolved during RSC rendering
+
 ## 0.1.25-canary.0
 
 ### Patch Changes

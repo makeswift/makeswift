@@ -18,6 +18,7 @@
     "vite-rsc-hono-react-cloudflare": "0.0.1"
   },
   "changesets": [
-    "permissive-control-data"
+    "permissive-control-data",
+    "smart-ads-tie"
   ]
 }
