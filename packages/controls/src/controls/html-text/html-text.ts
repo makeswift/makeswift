@@ -11,9 +11,12 @@ import {
 import { type CopyContext } from '../../context'
 import { type DeserializedRecord } from '../../serialization'
 
+import { Code } from '../code'
+import { ContextValueSchema } from '../context-value'
 import { ControlDefinition, type Resolvable } from '../definition'
 import { ControlInstance, type ControlInstanceArgs } from '../instance'
 import * as LinkSchema from '../link/schema'
+import { TextArea } from '../text-area'
 import { ControlDefinitionVisitor } from '../visitor'
 
 const messagePrefix = 'makeswift::controls::unstable-html-text::control-message'
@@ -167,6 +170,8 @@ const schema = (() => {
   const config = z.object({
     label: z.string().optional(),
     defaultValue: z.string().optional(),
+    fallback: z.enum(['hidden', 'text-area', 'code']).optional(),
+    provides: ContextValueSchema.provides.optional(),
   })
 
   const textControlData = z.object({
@@ -191,10 +196,12 @@ type ValueType = z.infer<typeof schema.value>
 type ResolvedValueType = z.infer<typeof schema.resolvedValue>
 
 /**
- * A string of HTML that is edited in place by an editor the host page provides.
+ * A string of HTML that an editor the host page provides may edit in place.
  *
- * It also reads what a text control saved, so a prop can change from `TextArea`
- * or `TextInput` to this control and keep its content.
+ * `fallback` is what the control is where no editor edits it: the field its panel
+ * shows (none, a text area, or a code editor), and the data it saves, which is
+ * what `TextArea` or `Code` saves. A prop can so change between those controls and
+ * this one and keep its content. The default is `text-area`.
  */
 class Definition extends ControlDefinition<
   typeof type,
@@ -242,7 +249,9 @@ class Definition extends ControlDefinition<
   }
 
   toData(value: ValueType): DataType {
-    return value
+    const fallback = this.config.fallback === 'code' ? Code() : TextArea()
+
+    return fallback.toData(value) ?? value
   }
 
   copyData(
@@ -253,7 +262,8 @@ class Definition extends ControlDefinition<
   }
 
   getTranslatableData(data: DataType | undefined): Data {
-    return data
+    // As `Code`, a code fallback is not translated.
+    return this.config.fallback === 'code' ? null : data
   }
 
   resolveValueFromData(data: DataType | undefined): ResolvedValueType {

@@ -99,11 +99,14 @@ abstract class MergeTranslationsVisitor extends ControlDefinitionVisitor<Data> {
   }
 
   visitHtmlText(
-    _def: unstable_HtmlTextDefinition,
+    def: unstable_HtmlTextDefinition,
     data: DataType<unstable_HtmlTextDefinition> | undefined,
     translatedData: Data,
   ): Data {
-    return this.defaultMerge(data, translatedData)
+    // As `Code`, a code fallback is not translated.
+    return def.config.fallback === 'code'
+      ? this.noOpMerge(data, translatedData)
+      : this.defaultMerge(data, translatedData)
   }
 
   visitGroup(

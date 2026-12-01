@@ -1,6 +1,7 @@
 import { ControlDataTypeKey } from '../../common'
 import { type DeserializedRecord } from '../../serialization'
 
+import { Code } from '../code'
 import { TextArea } from '../text-area'
 
 import {
@@ -36,12 +37,41 @@ describe('unstable_HtmlText', () => {
     expect(unstable_HtmlText().resolveValueFromData(saved)).toBe('<b>Hi</b>')
   })
 
-  test('saves the HTML as a plain string', () => {
-    expect(unstable_HtmlText().toData('<b>Hi</b>')).toBe('<b>Hi</b>')
+  test('saves what a text area saves, by default and for each fallback but code', () => {
+    const textArea = TextArea().toData('<b>Hi</b>')
+
+    expect(unstable_HtmlText().toData('<b>Hi</b>')).toEqual(textArea)
+    expect(
+      unstable_HtmlText({ fallback: 'text-area' }).toData('<b>Hi</b>'),
+    ).toEqual(textArea)
+    expect(
+      unstable_HtmlText({ fallback: 'hidden' }).toData('<b>Hi</b>'),
+    ).toEqual(textArea)
+  })
+
+  test('saves what a code control saves when its fallback is code', () => {
+    const def = unstable_HtmlText({ fallback: 'code' })
+    const saved = def.toData('<b>Hi</b>')
+
+    expect(saved).toEqual(Code().toData('<b>Hi</b>'))
+    expect(def.resolveValueFromData(saved)).toBe('<b>Hi</b>')
+  })
+
+  test('is translated as a text area is, but not as code', () => {
+    const saved = unstable_HtmlText().toData('<b>Hi</b>')
+
+    expect(unstable_HtmlText().getTranslatableData(saved)).toEqual(saved)
+    expect(
+      unstable_HtmlText({ fallback: 'code' }).getTranslatableData(saved),
+    ).toBeNull()
   })
 
   test('survives serialization', () => {
-    const def = unstable_HtmlText({ label: 'Title', defaultValue: 'Default' })
+    const def = unstable_HtmlText({
+      label: 'Title',
+      defaultValue: 'Default',
+      fallback: 'code',
+    })
     const serialized = {
       type: unstable_HtmlTextDefinition.type,
       config: def.config,
