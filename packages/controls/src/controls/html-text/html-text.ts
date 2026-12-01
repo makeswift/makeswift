@@ -38,6 +38,22 @@ const formatsSchema = z.object({
  */
 type HtmlTextFormats = z.infer<typeof formatsSchema>
 
+/** A box in the host's document, in the coordinates of the element box models. */
+type HtmlTextRect = { x: number; y: number; width: number; height: number }
+
+/**
+ * Where the merchant is in the text that the host's editor has open. The fields
+ * follow the selection that the rich text editor reports to the builder.
+ */
+type HtmlTextSelection = {
+  /** True while the merchant still drags out the selection. */
+  selectionInProgress: boolean
+  /** The boxes of the selected range. Empty when the selection is a caret. */
+  selectionRects: HtmlTextRect[]
+  /** The box of the text that has the selection. */
+  textRect: HtmlTextRect
+}
+
 type OnChangeMessage = {
   type: typeof HtmlTextControl.ON_CHANGE
   value: string
@@ -53,6 +69,11 @@ type ChangeFormatsMessage = {
   formats: HtmlTextFormats | null
 }
 
+type ChangeSelectionMessage = {
+  type: typeof HtmlTextControl.CHANGE_SELECTION
+  selection: HtmlTextSelection | null
+}
+
 // BUILDER -> HOST
 type ApplyFormatsMessage = {
   type: typeof HtmlTextControl.APPLY_FORMATS
@@ -64,6 +85,7 @@ type Message =
   | SelectMessage
   | SwitchToBuildModeMessage
   | ChangeFormatsMessage
+  | ChangeSelectionMessage
   | ApplyFormatsMessage
 
 /**
@@ -73,9 +95,9 @@ type Message =
  * with the requests the rich text control uses for the same. Undo and redo are
  * not among them: they are the host editor's own while its text has focus.
  *
- * It also carries formatting between the editor and the builder's panel, as the
- * rich text control does for its plugin controls: the host sends the formats at the
- * selection, and the builder sends back what the merchant sets.
+ * It also carries formatting between the editor and the builder's text toolbar:
+ * the host sends the formats and the selection, and the builder sends back what
+ * the merchant sets.
  */
 class HtmlTextControl extends ControlInstance<Message> {
   // HOST -> BUILDER
@@ -84,6 +106,8 @@ class HtmlTextControl extends ControlInstance<Message> {
   static readonly SWITCH_TO_BUILD_MODE =
     `${messagePrefix}::switch-to-build-mode` as const
   static readonly CHANGE_FORMATS = `${messagePrefix}::change-formats` as const
+  static readonly CHANGE_SELECTION =
+    `${messagePrefix}::change-selection` as const
 
   // BUILDER -> HOST
   static readonly APPLY_FORMATS = `${messagePrefix}::apply-formats` as const
@@ -147,15 +171,23 @@ class HtmlTextControl extends ControlInstance<Message> {
 
   /**
    * Tells the builder the formats at the selection of the text the host's editor
-   * has open, for its panel, or `null` when it has none open.
+   * has open, or `null` when it has none open.
    */
   changeFormats(formats: HtmlTextFormats | null): void {
     this.sendMessage({ type: HtmlTextControl.CHANGE_FORMATS, formats })
   }
 
   /**
-   * Sets what applies the formats the merchant sets in the builder's panel, or
-   * `null` when the host's editor has no text open.
+   * Tells the builder where the selection of the open text is, so that it can show
+   * its text toolbar there, or `null` when no text is open.
+   */
+  changeSelection(selection: HtmlTextSelection | null): void {
+    this.sendMessage({ type: HtmlTextControl.CHANGE_SELECTION, selection })
+  }
+
+  /**
+   * Sets what applies the formats the merchant sets in the builder's text toolbar,
+   * or `null` when the host's editor has no text open.
    */
   setEditor(applyFormats: ((formats: HtmlTextFormats) => void) | null): void {
     this.applyFormats = applyFormats
@@ -299,4 +331,6 @@ export function unstable_HtmlText(
 export {
   HtmlTextControl as unstable_HtmlTextControl,
   type HtmlTextFormats as unstable_HtmlTextFormats,
+  type HtmlTextRect as unstable_HtmlTextRect,
+  type HtmlTextSelection as unstable_HtmlTextSelection,
 }

@@ -149,7 +149,24 @@ describe('unstable_HtmlText', () => {
       ])
     })
 
-    test('hands what the panel sets to the editor the host gave it', () => {
+    test('tells the builder where the selection is, or that no text is open', () => {
+      const { control, sendMessage } = instance()
+      const selection = {
+        selectionInProgress: false,
+        selectionRects: [{ x: 10, y: 20, width: 30, height: 16 }],
+        textRect: { x: 0, y: 16, width: 200, height: 48 },
+      }
+
+      control.changeSelection(selection)
+      control.changeSelection(null)
+
+      expect(sendMessage.mock.calls).toEqual([
+        [{ type: unstable_HtmlTextControl.CHANGE_SELECTION, selection }],
+        [{ type: unstable_HtmlTextControl.CHANGE_SELECTION, selection: null }],
+      ])
+    })
+
+    test('hands what the toolbar sets to the editor the host gave it', () => {
       const { control } = instance()
       const applyFormats = jest.fn()
 
