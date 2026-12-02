@@ -75,8 +75,10 @@ export abstract class ControlInstance<
   abstract resolvesToRenderableNode(): boolean
 }
 
-export class DefaultControlInstance extends ControlInstance {
-  recv(_message: ControlMessage) {
+export class DefaultControlInstance<
+  M extends ControlMessage = ControlMessage,
+> extends ControlInstance<M> {
+  recv(_message: M) {
     // Do nothing
   }
 
