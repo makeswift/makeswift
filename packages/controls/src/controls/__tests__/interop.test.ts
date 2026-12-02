@@ -6,6 +6,7 @@ import {
 import { NumberDataTypes, TextDataTypes } from '../../common/data-types'
 
 import { Code, CodeDefinition } from '../code'
+import { unstable_HtmlText } from '../html-text'
 import { Number, NumberDefinition } from '../number'
 import { TextArea, TextAreaDefinition } from '../text-area'
 import { TextInput, TextInputDefinition } from '../text-input'
@@ -14,6 +15,13 @@ const textControls = {
   TextInput: TextInput(),
   TextArea: TextArea(),
   Code: Code(),
+} as const
+
+// HtmlText writes a plain string rather than a marker, so it only joins the
+// text group as a reader.
+const textReaders = {
+  ...textControls,
+  HtmlText: unstable_HtmlText(),
 } as const
 
 // Each text control writes its own legacy marker. They remain interoperable
@@ -49,7 +57,7 @@ describe('cross-control interop', () => {
           })
         })
 
-        describe.each(Object.entries(textControls))(
+        describe.each(Object.entries(textReaders))(
           'parses under %s',
           (readerName, reader) => {
             test(`${readerName}.safeParse succeeds`, () => {
@@ -71,7 +79,7 @@ describe('cross-control interop', () => {
           value: 'legacy value',
         }
 
-        describe.each(Object.entries(textControls))('%s', (_name, control) => {
+        describe.each(Object.entries(textReaders))('%s', (_name, control) => {
           test('safeParse succeeds', () => {
             expect(control.safeParse(legacyData).success).toBe(true)
           })
@@ -84,7 +92,7 @@ describe('cross-control interop', () => {
     })
 
     describe('raw string (pre-versioned) shape is still parsable', () => {
-      describe.each(Object.entries(textControls))('%s', (_name, control) => {
+      describe.each(Object.entries(textReaders))('%s', (_name, control) => {
         test('safeParse succeeds on raw string', () => {
           expect(control.safeParse('plain').success).toBe(true)
         })

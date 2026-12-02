@@ -6,10 +6,18 @@ import { type Operation, type ReadOnlySnapshot } from 'ot-json0'
 
 import { type ControlDefinition, type Data } from '@makeswift/controls'
 
-import { Slot, TextInput, List, Group } from '../../../../../controls'
+import {
+  Slot,
+  TextInput,
+  List,
+  Group,
+  unstable_HtmlText,
+  unstable_HtmlTextControl,
+} from '../../../../../controls'
 import { TestWorkingSiteVersion } from '../../../../../testing/fixtures/site-version'
 import { expectReadWriteState } from '../../../../../testing/read-write-state'
-import { changeDocument } from '../../../../../state/host-api'
+import { changeDocument, setBuilderEditMode } from '../../../../../state/host-api'
+import { BuilderEditMode } from '../../../../../state/modules/builder-edit-mode'
 import { createBaseDocument, type ElementData } from '../../../../../state/read-only-state'
 import {
   getPropControllers,
@@ -347,5 +355,126 @@ describe('EditableServerElement', () => {
     expect(getResolvedValueOverride(refreshedState, documentKey, instanceKey('content'))).toBe(
       override,
     )
+  })
+
+  describe('a prop that the host edits in place', () => {
+    const createTextFixtures = async () => {
+      const fixtures = await createFixtures({
+        propDefs: { title: unstable_HtmlText(), color: TextInput() },
+        propsData: { title: 'Before', color: 'red' },
+      })
+      const state = fixtures.store.getState()
+      expectReadWriteState(state)
+      const control = getPropControllers(state, { documentKey, elementKey })?.title
+
+      if (!(control instanceof unstable_HtmlTextControl)) {
+        throw new Error('The title has no HtmlText control instance')
+      }
+
+      fixtures.renderRSCElement.mockResolvedValue(<div>Refreshed server render</div>)
+
+      return { ...fixtures, control }
+    }
+
+    const settle = () => act(() => new Promise<void>(resolve => setTimeout(resolve, 0)))
+
+    test('is not refreshed in content mode for a value the host sent', async () => {
+      const { renderRSCElement, store, control } = await createTextFixtures()
+
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.CONTENT))
+      })
+      act(() => {
+        control.onChange('Typed')
+        store.dispatch(changeDocument(documentKey, updateProp('title', 'Before', 'Typed')))
+      })
+      await settle()
+
+      expect(renderRSCElement).not.toHaveBeenCalled()
+      expect(screen.getByText('Initial server render')).toBeTruthy()
+    })
+
+    test('is refreshed once when content mode ends', async () => {
+      const { renderRSCElement, store, control } = await createTextFixtures()
+
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.CONTENT))
+      })
+      act(() => {
+        control.onChange('Typed')
+        store.dispatch(changeDocument(documentKey, updateProp('title', 'Before', 'Typed')))
+      })
+      await settle()
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.BUILD))
+      })
+
+      await screen.findByText('Refreshed server render')
+
+      expect(renderRSCElement).toHaveBeenCalledTimes(1)
+      expect(renderRSCElement).toHaveBeenCalledWith(
+        expect.objectContaining({
+          elementData: {
+            key: elementKey,
+            type: componentType,
+            props: { title: 'Typed', color: 'red' },
+          },
+        }),
+      )
+    })
+
+    test('is refreshed in content mode for a value the host did not send', async () => {
+      const { renderRSCElement, store } = await createTextFixtures()
+
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.CONTENT))
+      })
+      act(() => {
+        store.dispatch(changeDocument(documentKey, updateProp('title', 'Before', 'From the panel')))
+      })
+
+      await screen.findByText('Refreshed server render')
+
+      expect(renderRSCElement).toHaveBeenCalledTimes(1)
+    })
+
+    test('is refreshed for a value the host sent when another prop changes with it', async () => {
+      const { renderRSCElement, store, control } = await createTextFixtures()
+
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.CONTENT))
+      })
+      act(() => {
+        control.onChange('Typed')
+        store.dispatch(changeDocument(documentKey, updateProp('title', 'Before', 'Typed')))
+        store.dispatch(changeDocument(documentKey, updateProp('color', 'red', 'blue')))
+      })
+
+      await screen.findByText('Refreshed server render')
+
+      expect(renderRSCElement).toHaveBeenCalledTimes(1)
+
+      // Nothing is owed once a refresh has shown the host's value.
+      act(() => {
+        store.dispatch(setBuilderEditMode(BuilderEditMode.BUILD))
+      })
+      await settle()
+
+      expect(renderRSCElement).toHaveBeenCalledTimes(1)
+    })
+
+    test('is refreshed outside content mode for a value the host sent, which is then no longer pending', async () => {
+      const { renderRSCElement, store, control } = await createTextFixtures()
+
+      act(() => {
+        control.onChange('Typed')
+        store.dispatch(changeDocument(documentKey, updateProp('title', 'Before', 'Typed')))
+      })
+
+      await screen.findByText('Refreshed server render')
+
+      expect(renderRSCElement).toHaveBeenCalledTimes(1)
+      expect(control.wasSentByHost('Typed')).toBe(false)
+    })
   })
 })
