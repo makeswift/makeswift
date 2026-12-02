@@ -15,7 +15,10 @@ export function unwrapPath(editor: Editor, listItemPath: Path) {
     const listItemTextPath = [...listItemPath, LIST_ITEM_CHILD_POSITION]
     const listItemNestedListPath = [...listItemPath, LIST_ITEM_LIST_POSITION]
 
-    if (Node.has(editor, listItemNestedListPath)) {
+    if (
+      Node.has(editor, listItemNestedListPath) &&
+      Slate.isList(Node.get(editor, listItemNestedListPath))
+    ) {
       Transforms.setNodes(editor, { type: parentList[0].type }, { at: listItemNestedListPath })
       Transforms.liftNodes(editor, { at: listItemNestedListPath })
       Transforms.liftNodes(editor, { at: Path.next(listItemPath) })
