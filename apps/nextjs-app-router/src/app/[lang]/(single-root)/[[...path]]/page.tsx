@@ -1,7 +1,9 @@
 import { client } from '@/makeswift/client'
+import { Slot } from '@/makeswift/slot'
 import { getSiteVersion } from '@makeswift/runtime/next/server'
-import { notFound } from 'next/navigation'
 import { Page as MakeswiftPage } from '@makeswift/runtime/next'
+
+const SLOT_COUNT = 5
 
 type ParsedUrlQuery = Promise<{ lang: string; path?: string[] }>
 
@@ -32,7 +34,33 @@ export default async function Page(props: { params: ParsedUrlQuery }) {
     locale: params.lang,
   })
 
-  if (snapshot == null) return notFound()
+  return (
+    <>
+      {Array.from({ length: SLOT_COUNT }, (_, i) => {
+        const n = i + 1
+        const snapshotId = `single-root-path-slot${n}-${path}`
 
-  return <MakeswiftPage snapshot={snapshot} />
+        return (
+          <Slot
+            key={snapshotId}
+            snapshotId={snapshotId}
+            label={`single-root-slot${n}`}
+            locale={params.lang}
+            fallback={
+              <div className="flex flex-col gap-y-4 px-2 py-8">
+                <h2 className="text-3xl font-bold capitalize">
+                  {(params?.path ?? ['Home page']).join(' / ')}: slot {n}
+                </h2>
+                <p>
+                  Toggle &quot;Use fallback&quot; checkbox in the builder to
+                  start editing this region&apos;s content
+                </p>
+              </div>
+            }
+          />
+        )
+      })}
+      {snapshot != null && <MakeswiftPage snapshot={snapshot} />}
+    </>
+  )
 }

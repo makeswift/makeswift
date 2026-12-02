@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { match } from '@formatjs/intl-localematcher'
 import Negotiator from 'negotiator'
 
-export type Locale = 'en-US' | 'fr-FR' | 'es-MX'
+export type Locale = 'en-US' | 'fr-FR' | 'es-MX' | 'es-ES'
 export let defaultLocale: Locale = 'en-US'
 export let locales: Locale[] = ['en-US', 'fr-FR', 'es-MX']
 
