@@ -140,6 +140,65 @@ RichTextV2Definition {
         },
       },
     },
+    {
+      "control": {
+        "definition": GroupDefinition {
+          "config": {
+            "label": "#selection",
+            "preferredLayout": "makeswift::controls::group::layout::inline",
+            "props": {
+              "selectionInProgress": CheckboxDefinition {
+                "config": {
+                  "defaultValue": false,
+                },
+                "version": 1,
+              },
+              "selectionRects": ListDefinition {
+                "config": {
+                  "type": GroupDefinition {
+                    "config": {
+                      "preferredLayout": "makeswift::controls::group::layout::inline",
+                      "props": {
+                        "height": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "height",
+                          },
+                          "version": 1,
+                        },
+                        "width": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "width",
+                          },
+                          "version": 1,
+                        },
+                        "x": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "x",
+                          },
+                          "version": 1,
+                        },
+                        "y": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "y",
+                          },
+                          "version": 1,
+                        },
+                      },
+                    },
+                    "dataType": "group::v1",
+                  },
+                },
+              },
+            },
+          },
+          "dataType": "group::v1",
+        },
+      },
+    },
   ],
 }
 `;
@@ -299,13 +358,80 @@ exports[`RichTextV2 serialization deserialized definition in block mode contains
           "onChange": [MessagePort],
         },
       },
+      {
+        "control": {
+          "definition": {
+            "config": {
+              "label": "#selection",
+              "preferredLayout": "makeswift::controls::group::layout::inline",
+              "props": {
+                "selectionInProgress": {
+                  "config": {
+                    "defaultValue": false,
+                  },
+                  "type": "makeswift::controls::checkbox",
+                  "version": 1,
+                },
+                "selectionRects": {
+                  "config": {
+                    "type": {
+                      "config": {
+                        "preferredLayout": "makeswift::controls::group::layout::inline",
+                        "props": {
+                          "height": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "height",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "width": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "width",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "x": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "x",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "y": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "y",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                        },
+                      },
+                      "type": "makeswift::controls::group",
+                    },
+                  },
+                  "type": "makeswift::controls::list",
+                },
+              },
+            },
+            "type": "makeswift::controls::group",
+          },
+          "getValue": [MessagePort],
+          "onChange": [MessagePort],
+        },
+      },
     ],
   },
   "type": "makeswift::controls::rich-text-v2",
 }
 `;
 
-exports[`RichTextV2 serialization deserialized definition in block mode contains correct plugins: transferables 1`] = `11`;
+exports[`RichTextV2 serialization deserialized definition in block mode contains correct plugins: transferables 1`] = `13`;
 
 exports[`RichTextV2 serialization deserialized definition in inline mode contains correct plugins 1`] = `
 RichTextV2Definition {
@@ -315,6 +441,65 @@ RichTextV2Definition {
   },
   "plugins": [
     {},
+    {
+      "control": {
+        "definition": GroupDefinition {
+          "config": {
+            "label": "#selection",
+            "preferredLayout": "makeswift::controls::group::layout::inline",
+            "props": {
+              "selectionInProgress": CheckboxDefinition {
+                "config": {
+                  "defaultValue": false,
+                },
+                "version": 1,
+              },
+              "selectionRects": ListDefinition {
+                "config": {
+                  "type": GroupDefinition {
+                    "config": {
+                      "preferredLayout": "makeswift::controls::group::layout::inline",
+                      "props": {
+                        "height": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "height",
+                          },
+                          "version": 1,
+                        },
+                        "width": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "width",
+                          },
+                          "version": 1,
+                        },
+                        "x": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "x",
+                          },
+                          "version": 1,
+                        },
+                        "y": NumberDefinition {
+                          "config": {
+                            "defaultValue": 0,
+                            "label": "y",
+                          },
+                          "version": 1,
+                        },
+                      },
+                    },
+                    "dataType": "group::v1",
+                  },
+                },
+              },
+            },
+          },
+          "dataType": "group::v1",
+        },
+      },
+    },
   ],
 }
 `;
@@ -326,10 +511,77 @@ exports[`RichTextV2 serialization deserialized definition in inline mode contain
     "mode": "makeswift::controls::rich-text-v2::mode::inline",
     "plugins": [
       {},
+      {
+        "control": {
+          "definition": {
+            "config": {
+              "label": "#selection",
+              "preferredLayout": "makeswift::controls::group::layout::inline",
+              "props": {
+                "selectionInProgress": {
+                  "config": {
+                    "defaultValue": false,
+                  },
+                  "type": "makeswift::controls::checkbox",
+                  "version": 1,
+                },
+                "selectionRects": {
+                  "config": {
+                    "type": {
+                      "config": {
+                        "preferredLayout": "makeswift::controls::group::layout::inline",
+                        "props": {
+                          "height": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "height",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "width": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "width",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "x": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "x",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                          "y": {
+                            "config": {
+                              "defaultValue": 0,
+                              "label": "y",
+                            },
+                            "type": "makeswift::controls::number",
+                            "version": 1,
+                          },
+                        },
+                      },
+                      "type": "makeswift::controls::group",
+                    },
+                  },
+                  "type": "makeswift::controls::list",
+                },
+              },
+            },
+            "type": "makeswift::controls::group",
+          },
+          "getValue": [MessagePort],
+          "onChange": [MessagePort],
+        },
+      },
     ],
   },
   "type": "makeswift::controls::rich-text-v2",
 }
 `;
 
-exports[`RichTextV2 serialization deserialized definition in inline mode contains correct plugins: transferables 1`] = `0`;
+exports[`RichTextV2 serialization deserialized definition in inline mode contains correct plugins: transferables 1`] = `2`;
