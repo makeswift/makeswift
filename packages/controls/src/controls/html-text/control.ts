@@ -36,7 +36,23 @@ export class HtmlTextControl extends DefaultControlInstance<HtmlTextControlMessa
   static readonly CHANGE_BOX_MODELS =
     `${this.messagePrefix}::change-box-models` as const
 
+  /** Values sent by `onChange` that the builder has not yet sent back */
+  private pendingChanges: string[] = []
+
+  wasSentByHost(resolvedValue: unknown): boolean {
+    const index = this.pendingChanges.findIndex(
+      (html) => html === resolvedValue,
+    )
+
+    // If the new value was not sent by the host, then clear the pending updates
+    this.pendingChanges =
+      index === -1 ? [] : this.pendingChanges.slice(index + 1)
+
+    return index !== -1
+  }
+
   onChange(html: string): void {
+    this.pendingChanges.push(html)
     this.sendMessage({ type: HtmlTextControl.ON_CHANGE, value: html })
   }
 

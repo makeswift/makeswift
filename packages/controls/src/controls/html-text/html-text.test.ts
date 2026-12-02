@@ -107,6 +107,63 @@ describe('unstable_HtmlText', () => {
       ])
     })
   })
+
+  describe('wasSentByHost', () => {
+    const instance = () =>
+      unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage: jest.fn(),
+      })
+
+    test('confirms that a value was sent by the host, once', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('Hello')).toBe(true)
+      expect(control.wasSentByHost('Hello')).toBe(false)
+    })
+
+    test('confirms that a value was sent by the host', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+      control.onChange('H')
+
+      expect(control.wasSentByHost('H')).toBe(true)
+      expect(control.wasSentByHost('He')).toBe(true)
+      expect(control.wasSentByHost('H')).toBe(true)
+    })
+
+    test('does not confirm a value that the host did not send', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('Howdy')).toBe(false)
+      expect(control.wasSentByHost(undefined)).toBe(false)
+    })
+
+    test('discards outdated host updates', () => {
+      const control = instance()
+
+      control.onChange('H')
+      control.onChange('He')
+
+      expect(control.wasSentByHost('He')).toBe(true)
+      expect(control.wasSentByHost('H')).toBe(false)
+    })
+
+    test('discards host updates after a builder update', () => {
+      const control = instance()
+
+      control.onChange('Hello')
+
+      expect(control.wasSentByHost('From the panel')).toBe(false)
+      expect(control.wasSentByHost('Hello')).toBe(false)
+    })
+  })
 })
 
 describe.each([

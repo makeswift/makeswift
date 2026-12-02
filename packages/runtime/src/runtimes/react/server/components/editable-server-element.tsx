@@ -4,6 +4,7 @@ import { type PropsWithChildren, useEffect, useRef, startTransition, useCallback
 
 import { ControlInstance } from '@makeswift/controls'
 
+import { BuilderEditMode } from '../../../../state/modules/builder-edit-mode'
 import { type ElementData } from '../../../../state/read-only-state'
 import { getResolvedValueOverridesGeneration } from '../../../../state/read-write-state'
 import { isReadWriteState } from '../../../../state/unified-state'
@@ -13,6 +14,7 @@ import {
 } from '../../../../state/actions/internal/read-write-actions'
 
 import { useServerElementRefresh } from '../../hooks/use-server-element-refresh'
+import { useBuilderEditMode } from '../../hooks/use-builder-edit-mode'
 import { useElementData } from '../../hooks/use-element-data'
 import { useControlDefs } from '../../hooks/use-control-defs'
 import { useResolvedProps } from '../../hooks/use-resolved-props'
@@ -47,7 +49,9 @@ export const EditableServerElement = ({
  * Reflects edits to `elementData.props` in the server-rendered `children`.
  * Changes limited to existing `ReactNode` props are applied through client-side
  * overrides. Style prop changes are handled by the stylesheet engine during
- * prop resolution. All other prop changes trigger a server refresh.
+ * prop resolution. The host already shows a value that it sent to the builder,
+ * so for that value the element refreshes once, when content mode ends. All other
+ * prop changes trigger a server refresh.
  */
 const EditableServerElementWrapper = ({
   initialElementData,
@@ -70,6 +74,9 @@ const EditableServerElementWrapper = ({
     controlInstances,
     getStylesheet,
   })
+
+  const isContentMode = useBuilderEditMode() === BuilderEditMode.CONTENT
+  const refreshAfterContentModeRef = useRef(false)
 
   const prevPropsRef = useRef(resolvedProps)
   const prevLeafPropsRef = useRef(
@@ -136,17 +143,21 @@ const EditableServerElementWrapper = ({
       // in a change to the resolved value, which is what we want. Dynamic style updates are handled
       // through a subscription mechanism that listens for changes to controlled style data in the
       // styles registry.
-      const { needsRefresh, leafProps, reactNodeInstances } = needsServerRefresh({
-        resolvedProps,
-        controlInstances,
-        prevProps: prevPropsRef.current,
-        prevLeafProps: prevLeafPropsRef.current,
-      })
+      const { needsRefresh, leafProps, reactNodeInstances, hostUpdatedInstances } =
+        needsServerRefresh({
+          resolvedProps,
+          controlInstances,
+          prevProps: prevPropsRef.current,
+          prevLeafProps: prevLeafPropsRef.current,
+          isContentMode,
+        })
 
       if (needsRefresh) {
         applyServerRefresh(elementData, documentKey)
+        refreshAfterContentModeRef.current = false
       } else {
         applyResolvedValueOverrides(reactNodeInstances, resolvedProps, documentKey)
+        refreshAfterContentModeRef.current ||= hostUpdatedInstances.length > 0
       }
 
       prevPropsRef.current = resolvedProps
@@ -158,9 +169,18 @@ const EditableServerElementWrapper = ({
     documentKey,
     elementData,
     controlInstances,
+    isContentMode,
     applyServerRefresh,
     applyResolvedValueOverrides,
   ])
+
+  // `applyServerRefresh` once the host is done editing in place.
+  useEffect(() => {
+    if (isContentMode || !refreshAfterContentModeRef.current || documentKey == null) return
+
+    refreshAfterContentModeRef.current = false
+    applyServerRefresh(elementData, documentKey)
+  }, [isContentMode, documentKey, elementData, applyServerRefresh])
 
   return (
     <>
@@ -179,15 +199,18 @@ const needsServerRefresh = ({
   controlInstances,
   prevProps,
   prevLeafProps,
+  isContentMode,
 }: {
   resolvedProps: Record<string, unknown>
   controlInstances: Record<string, ControlInstance> | null
   prevProps: Record<string, unknown>
   prevLeafProps: Set<string>
+  isContentMode: boolean
 }): {
   needsRefresh: boolean
   leafProps: Set<string>
   reactNodeInstances: ControlInstance[]
+  hostUpdatedInstances: ControlInstance[]
 } => {
   const { leafInstances, leafProps } = getLeafPropsAndInstances(resolvedProps, controlInstances)
 
@@ -204,20 +227,30 @@ const needsServerRefresh = ({
 
   const reactNodeInstances = updatedLeafInstances.filter(c => c.resolvesToRenderableNode())
 
-  const reactNodePropKeys = new Set(reactNodeInstances.map(c => c.propPath))
+  // Checked in every mode, so a value that comes back after content mode ends is no
+  // longer pending. Only content mode skips the refresh for it.
+  const sentByHostInstances = updatedLeafInstances.filter(
+    c => !c.resolvesToRenderableNode() && c.wasSentByHost(getProp(resolvedProps, c.propPath)),
+  )
+  const hostUpdatedInstances = isContentMode ? sentByHostInstances : []
+
+  const propKeysShownByClient = new Set(
+    [...reactNodeInstances, ...hostUpdatedInstances].map(c => c.propPath),
+  )
   const newlyAddedLeafProps = setDifference(leafProps, prevLeafProps)
 
-  // A server refresh is needed if some of the updated props are not `ReactNode` props, or we
-  // have newly observed props (typically `List` items). Even when newly observed props are
-  // `ReactNode` props, we have to first render them on the server to get them in the element
-  // tree before they can be updated client-side.
+  // A server refresh is needed if some of the updated props are neither `ReactNode` props nor
+  // values that the host itself sent, or we have newly observed props (typically `List` items).
+  // Even when newly observed props are `ReactNode` props, we have to first render them on the
+  // server to get them in the element tree before they can be updated client-side.
   const needsRefresh =
-    setDifference(updatedLeafProps, reactNodePropKeys).size > 0 || newlyAddedLeafProps.size > 0
+    setDifference(updatedLeafProps, propKeysShownByClient).size > 0 || newlyAddedLeafProps.size > 0
 
   return {
     needsRefresh,
     leafProps,
     reactNodeInstances,
+    hostUpdatedInstances,
   }
 }
 
