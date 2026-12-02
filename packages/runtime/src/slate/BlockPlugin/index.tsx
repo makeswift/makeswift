@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { Editor, Transforms, Range, Node, PathRef, Text } from 'slate'
+import { Editor, Element, Transforms, Range, Node, PathRef, Text } from 'slate'
 import { type RenderElementProps } from 'slate-react'
 import { Select, Slate, type DataType } from '@makeswift/controls'
 
@@ -143,9 +143,55 @@ export function withBlock(editor: Editor) {
       }
     }
 
+    // Normalization for a list item child at root level (it has no list item parent).
+    if (normalizationPath.length === 1 && Slate.isListItemChild(normalizationNode)) {
+      Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
+      return
+    }
+
+    // Normalization for a list item at root level (it has no list parent). Wrap it in a list.
+    // A pasted list fragment can leave this shape when Slate drops the list wrapper.
+    if (normalizationPath.length === 1 && Slate.isListItem(normalizationNode)) {
+      Transforms.wrapNodes(editor, ElementUtils.createList(), { at: normalizationPath })
+      return
+    }
+
+    // Normalization for a list item child that contains blocks. A list item child holds only
+    // text and inlines, but a pasted fragment can put list items into it. Unwrap it, so that
+    // its blocks move up into the list item.
+    if (
+      Slate.isListItemChild(normalizationNode) &&
+      normalizationNode.children.some(
+        child => Element.isElement(child) && Editor.isBlock(editor, child),
+      )
+    ) {
+      Transforms.unwrapNodes(editor, { at: normalizationPath })
+      return
+    }
+
+    // Normalization for a list that has no list items (no block children, only text or inlines).
+    if (
+      Slate.isList(normalizationNode) &&
+      !normalizationNode.children.some(
+        child => Element.isElement(child) && Editor.isBlock(editor, child),
+      )
+    ) {
+      Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
+      return
+    }
+
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.
     if (Slate.isListItem(normalizationNode)) {
+      // Normalization for a list item inside a list item. Lift the inner list item up into the list.
+      const innerListItemIndex = normalizationNode.children.findIndex(child =>
+        Slate.isListItem(child),
+      )
+      if (innerListItemIndex !== -1) {
+        Transforms.liftNodes(editor, { at: [...normalizationPath, innerListItemIndex] })
+        return
+      }
+
       const pathToListItemText = [...normalizationPath, LIST_ITEM_CHILD_POSITION]
 
       if (Node.has(editor, pathToListItemText)) {
@@ -164,6 +210,19 @@ export function withBlock(editor: Editor) {
         Transforms.insertNodes(editor, ElementUtils.createListItem(), {
           at: pathToListItemText,
         })
+        return
+      }
+
+      // Normalization for extra children of a list item.
+      // A list item has exactly [list item child, optional nested list]. A multi-line paste
+      // splits the list item child and leaves extra children. Split the list item before
+      // the first extra child, so that each extra child starts its own list item.
+      const extraChildIndex = normalizationNode.children.findIndex(
+        (child, index) =>
+          index > LIST_ITEM_CHILD_POSITION && Element.isElement(child) && !Slate.isList(child),
+      )
+      if (extraChildIndex !== -1) {
+        Transforms.splitNodes(editor, { at: [...normalizationPath, extraChildIndex] })
         return
       }
     }
