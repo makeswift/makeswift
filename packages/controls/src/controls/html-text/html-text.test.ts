@@ -1,3 +1,5 @@
+import { createBox } from 'css-box-model'
+
 import { testDefinition, testResolveValue } from '../../testing/test-definition'
 
 import {
@@ -53,6 +55,56 @@ describe('unstable_HtmlText', () => {
         type: unstable_HtmlTextControl.ON_CHANGE,
         value: '<b>Hi</b>',
       })
+    })
+
+    test('select sends its message', () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+
+      control.select()
+
+      expect(sendMessage.mock.calls).toEqual([
+        [{ type: unstable_HtmlTextControl.SELECT }],
+      ])
+    })
+
+    test('switchToBuildMode sends its message', () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+
+      control.switchToBuildMode()
+
+      expect(sendMessage.mock.calls).toEqual([
+        [{ type: unstable_HtmlTextControl.SWITCH_TO_BUILD_MODE }],
+      ])
+    })
+
+    test('changeBoxModels sends the boxes of its texts', () => {
+      const sendMessage = jest.fn()
+      const control = unstable_HtmlText().createInstance({
+        instanceKey: { elementKey: 'element', propPath: 'title' },
+        sendMessage,
+      })
+      const boxModel = createBox({
+        borderBox: { top: 0, right: 10, bottom: 10, left: 0 },
+      })
+
+      control.changeBoxModels([boxModel])
+
+      expect(sendMessage.mock.calls).toEqual([
+        [
+          {
+            type: unstable_HtmlTextControl.CHANGE_BOX_MODELS,
+            payload: { boxModels: [boxModel] },
+          },
+        ],
+      ])
     })
   })
 })
