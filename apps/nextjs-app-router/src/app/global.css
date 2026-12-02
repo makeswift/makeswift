@@ -5,7 +5,7 @@
 /* Style overrides test */
 div[style='background:white'] span {
   font-size: 10px;
-  color: black;
+  color: blue;
 }
 
 span {
