@@ -143,22 +143,19 @@ export function withBlock(editor: Editor) {
       }
     }
 
-    // Normalization for a list item child at root level (it has no list item parent).
+    // Normalization for a list item child at root level
     if (normalizationPath.length === 1 && Slate.isListItemChild(normalizationNode)) {
       Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
       return
     }
 
-    // Normalization for a list item at root level (it has no list parent). Wrap it in a list.
-    // A pasted list fragment can leave this shape when Slate drops the list wrapper.
+    // Normalization for a list item at root level. Wraps pasted list items in a list
     if (normalizationPath.length === 1 && Slate.isListItem(normalizationNode)) {
       Transforms.wrapNodes(editor, ElementUtils.createList(), { at: normalizationPath })
       return
     }
 
-    // Normalization for a list item child that contains blocks. A list item child holds only
-    // text and inlines, but a pasted fragment can put list items into it. Unwrap it, so that
-    // its blocks move up into the list item.
+    // Normalization for a list item child that contains blocks. Unwraps list items pasted into it
     if (
       Slate.isListItemChild(normalizationNode) &&
       normalizationNode.children.some(
@@ -169,7 +166,7 @@ export function withBlock(editor: Editor) {
       return
     }
 
-    // Normalization for a list that has no list items (no block children, only text or inlines).
+    // Normalization for a list with only text or inlines. Converts it to a paragraph
     if (
       Slate.isList(normalizationNode) &&
       !normalizationNode.children.some(
