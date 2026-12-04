@@ -1,0 +1,36 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`unstable_HtmlText constructor call with default value \`<b>Toy Story</b>\` returns definition 1`] = `
+unstable_HtmlTextDefinition {
+  "config": {
+    "defaultValue": "<b>Toy Story</b>",
+    "label": "HtmlText",
+  },
+}
+`;
+
+exports[`unstable_HtmlText constructor call with default value \`Cars\` returns definition 1`] = `
+unstable_HtmlTextDefinition {
+  "config": {
+    "defaultValue": "Cars",
+    "label": "HtmlText",
+  },
+}
+`;
+
+exports[`unstable_HtmlText constructor call with default value \`undefined\` returns definition 1`] = `
+unstable_HtmlTextDefinition {
+  "config": {
+    "defaultValue": undefined,
+    "label": "HtmlText",
+  },
+}
+`;
+
+exports[`unstable_HtmlText definition w/ config {"defaultValue":"<b>Up</b>","label":"visible"} toData returns v1 data for \`<i>Toy Story 3</i>\` when definition version is 1 1`] = `"<i>Toy Story 3</i>"`;
+
+exports[`unstable_HtmlText definition w/ config {"defaultValue":"<b>Up</b>","label":"visible"} toData returns v1 data for \`Monster's Inc.\` when definition version is 1 1`] = `"Monster's Inc."`;
+
+exports[`unstable_HtmlText definition w/ config {"label":"HtmlText"} toData returns v1 data for \`<p>WALL-E</p>\` when definition version is 1 1`] = `"<p>WALL-E</p>"`;
+
+exports[`unstable_HtmlText definition w/ config {"label":"HtmlText"} toData returns v1 data for \`Ratatouille\` when definition version is 1 1`] = `"Ratatouille"`;

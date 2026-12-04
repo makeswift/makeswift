@@ -73,10 +73,31 @@ export abstract class ControlInstance<
    * renderable node type.
    */
   abstract resolvesToRenderableNode(): boolean
+
+  /**
+   * Returns true if the resolved value has already been queued to be processed by the control,
+   * in which case the value should already be rendered.
+   *
+   * TODO: This shares motive and handling with `resolvesToRenderableNode` and the two methods
+   * should likely be consolidated into a unified solution. However, this is currently needed
+   * to handle inline editing of raw HTML outside of the React lifecycle.
+   */
+  isPendingChange(_resolvedValue: unknown): boolean {
+    return false
+  }
+
+  /**
+   * Acknowledges a resolved value that may have already been processed by the control.
+   *
+   * See `isPendingChange`
+   */
+  acknowledgePendingChange(_resolvedValue: unknown) {}
 }
 
-export class DefaultControlInstance extends ControlInstance {
-  recv(_message: ControlMessage) {
+export class DefaultControlInstance<
+  M extends ControlMessage = ControlMessage,
+> extends ControlInstance<M> {
+  recv(_message: M) {
     // Do nothing
   }
 
