@@ -1,5 +1,13 @@
 # @makeswift/controls
 
+## 0.1.25
+
+### Patch Changes
+
+- a8bbe91: Add the `unstable_HtmlText` control to support inline editing implemented within the host.
+- 3dd4519: Support additional border styles and custom CSS heights in Box data.
+- abd1d08: fix: page links might not be resolved during RSC rendering
+
 ## 0.1.24
 
 ### Patch Changes

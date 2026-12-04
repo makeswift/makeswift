@@ -1,5 +1,14 @@
 # @makeswift/hono-react
 
+## 0.3.4
+
+### Patch Changes
+
+- Updated dependencies [a8bbe91]
+- Updated dependencies [3dd4519]
+- Updated dependencies [abd1d08]
+  - @makeswift/runtime@0.29.4
+
 ## 0.3.3
 
 ### Patch Changes
