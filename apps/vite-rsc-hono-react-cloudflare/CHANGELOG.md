@@ -1,5 +1,14 @@
 # vite-rsc-hono-react-cloudflare
 
+## 0.0.6-canary.2
+
+### Patch Changes
+
+- Updated dependencies [a8bbe91]
+  - @makeswift/runtime@0.29.4-canary.2
+  - @makeswift/hono-react@0.3.4-canary.2
+  - @makeswift/vite-rsc@0.0.5-canary.2
+
 ## 0.0.6-canary.1
 
 ### Patch Changes

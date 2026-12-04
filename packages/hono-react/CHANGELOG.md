@@ -1,5 +1,12 @@
 # @makeswift/hono-react
 
+## 0.3.4-canary.2
+
+### Patch Changes
+
+- Updated dependencies [a8bbe91]
+  - @makeswift/runtime@0.29.4-canary.2
+
 ## 0.3.4-canary.1
 
 ### Patch Changes

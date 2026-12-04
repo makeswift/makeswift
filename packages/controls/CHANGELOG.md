@@ -1,5 +1,11 @@
 # @makeswift/controls
 
+## 0.1.25-canary.2
+
+### Patch Changes
+
+- a8bbe91: Add the `unstable_HtmlText` control to support inline editing implemented within the host.
+
 ## 0.1.25-canary.1
 
 ### Patch Changes

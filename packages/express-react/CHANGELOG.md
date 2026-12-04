@@ -1,5 +1,12 @@
 # @makeswift/express-react
 
+## 0.2.4-canary.2
+
+### Patch Changes
+
+- Updated dependencies [a8bbe91]
+  - @makeswift/runtime@0.29.4-canary.2
+
 ## 0.2.4-canary.1
 
 ### Patch Changes
