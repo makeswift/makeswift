@@ -26,6 +26,7 @@ import { useDocumentKey } from '../../hooks/use-document-context'
 import { getProp } from '../../../../utils/prop-by-path'
 import { setUnion, setDifference } from '../../../../utils/set'
 import { useControlledStyles } from '../../css-runtime/hooks/use-controlled-styles'
+import { partition } from '../../../../utils/partition'
 
 export const EditableServerElement = ({
   initialElementData,
@@ -143,21 +144,29 @@ const EditableServerElementWrapper = ({
       // in a change to the resolved value, which is what we want. Dynamic style updates are handled
       // through a subscription mechanism that listens for changes to controlled style data in the
       // styles registry.
-      const { needsRefresh, leafProps, reactNodeInstances, hostUpdatedInstances } =
-        needsServerRefresh({
-          resolvedProps,
-          controlInstances,
-          prevProps: prevPropsRef.current,
-          prevLeafProps: prevLeafPropsRef.current,
-          isContentMode,
-        })
+      const {
+        needsRefresh,
+        leafProps,
+        reactNodeInstances,
+        updatedLeafInstances,
+        nonReactInstancesUpdated,
+      } = needsServerRefresh({
+        resolvedProps,
+        controlInstances,
+        prevProps: prevPropsRef.current,
+        prevLeafProps: prevLeafPropsRef.current,
+      })
+
+      updatedLeafInstances.forEach(instance =>
+        instance.acknowledgePendingChange(getProp(resolvedProps, instance.propPath)),
+      )
 
       if (needsRefresh) {
         applyServerRefresh(elementData, documentKey)
         refreshAfterContentModeRef.current = false
       } else {
         applyResolvedValueOverrides(reactNodeInstances, resolvedProps, documentKey)
-        refreshAfterContentModeRef.current ||= hostUpdatedInstances.length > 0
+        refreshAfterContentModeRef.current ||= nonReactInstancesUpdated
       }
 
       prevPropsRef.current = resolvedProps
@@ -169,12 +178,14 @@ const EditableServerElementWrapper = ({
     documentKey,
     elementData,
     controlInstances,
-    isContentMode,
     applyServerRefresh,
     applyResolvedValueOverrides,
   ])
 
-  // `applyServerRefresh` once the host is done editing in place.
+  // `applyServerRefresh` once the host is done editing in place, because inline editing
+  // may only be an approximation of the component actually rendered with the prop value
+  // TODO: ideally this would happen when the control edit is completed (such as removing
+  // focus from the inline editor) instead of waiting until content mode is exited
   useEffect(() => {
     if (isContentMode || !refreshAfterContentModeRef.current || documentKey == null) return
 
@@ -199,18 +210,17 @@ const needsServerRefresh = ({
   controlInstances,
   prevProps,
   prevLeafProps,
-  isContentMode,
 }: {
   resolvedProps: Record<string, unknown>
   controlInstances: Record<string, ControlInstance> | null
   prevProps: Record<string, unknown>
   prevLeafProps: Set<string>
-  isContentMode: boolean
 }): {
   needsRefresh: boolean
   leafProps: Set<string>
   reactNodeInstances: ControlInstance[]
-  hostUpdatedInstances: ControlInstance[]
+  updatedLeafInstances: ControlInstance[]
+  nonReactInstancesUpdated: boolean
 } => {
   const { leafInstances, leafProps } = getLeafPropsAndInstances(resolvedProps, controlInstances)
 
@@ -225,16 +235,16 @@ const needsServerRefresh = ({
     updatedLeafProps.has(instance.propPath),
   )
 
-  const reactNodeInstances = updatedLeafInstances.filter(c => c.resolvesToRenderableNode())
-
-  const sentByHostInstances = updatedLeafInstances.filter(
-    c =>
-      c.clearPendingHostUpdate(getProp(resolvedProps, c.propPath)) && !c.resolvesToRenderableNode(),
+  const [reactNodeInstances, nonReactNodeInstances] = partition(updatedLeafInstances, c =>
+    c.resolvesToRenderableNode(),
   )
-  const hostUpdatedInstances = isContentMode ? sentByHostInstances : []
+
+  const clientRenderedInstances = nonReactNodeInstances.filter(c =>
+    c.isPendingChange(getProp(resolvedProps, c.propPath)),
+  )
 
   const propKeysShownByClient = new Set(
-    [...reactNodeInstances, ...hostUpdatedInstances].map(c => c.propPath),
+    [...reactNodeInstances, ...clientRenderedInstances].map(c => c.propPath),
   )
   const newlyAddedLeafProps = setDifference(leafProps, prevLeafProps)
 
@@ -249,7 +259,8 @@ const needsServerRefresh = ({
     needsRefresh,
     leafProps,
     reactNodeInstances,
-    hostUpdatedInstances,
+    updatedLeafInstances,
+    nonReactInstancesUpdated: clientRenderedInstances.length > 0,
   }
 }
 

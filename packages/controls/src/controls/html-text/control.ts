@@ -29,16 +29,19 @@ export class HtmlTextControl extends DefaultControlInstance<HtmlTextControlMessa
   /** Values sent by `onChange` that the builder has not yet sent back */
   private pendingChanges: string[] = []
 
-  clearPendingHostUpdate(resolvedValue: unknown): boolean {
-    const index = this.pendingChanges.findIndex(
-      (html) => html === resolvedValue,
-    )
+  acknowledgePendingChange(resolvedValue: unknown) {
+    const index = this.indexOfPendingChange(resolvedValue)
 
-    // If the new value was not sent by the host, then clear the pending updates
     this.pendingChanges =
       index === -1 ? [] : this.pendingChanges.slice(index + 1)
+  }
 
-    return index !== -1
+  isPendingChange(resolvedValue: unknown): boolean {
+    return this.indexOfPendingChange(resolvedValue) !== -1
+  }
+
+  private indexOfPendingChange(resolvedValue: unknown): number {
+    return this.pendingChanges.findIndex((html) => html === resolvedValue)
   }
 
   onChange(html: string): void {

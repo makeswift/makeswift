@@ -84,60 +84,92 @@ describe('unstable_HtmlText', () => {
     })
   })
 
-  describe('clearPendingHostUpdate', () => {
+  describe('pending changes', () => {
     const instance = () =>
       unstable_HtmlText().createInstance({
         instanceKey: { elementKey: 'element', propPath: 'title' },
         sendMessage: jest.fn(),
       })
 
-    test('confirms that a value was sent by the host, once', () => {
-      const control = instance()
+    describe('isPendingChange', () => {
+      test('is true for a value sent by `onChange`', () => {
+        const control = instance()
 
-      control.onChange('Hello')
+        control.onChange('Hello')
 
-      expect(control.clearPendingHostUpdate('Hello')).toBe(true)
-      expect(control.clearPendingHostUpdate('Hello')).toBe(false)
+        expect(control.isPendingChange('Hello')).toBe(true)
+      })
+
+      test('is false for a value that was not sent', () => {
+        const control = instance()
+
+        control.onChange('Hello')
+
+        expect(control.isPendingChange('Howdy')).toBe(false)
+        expect(control.isPendingChange(undefined)).toBe(false)
+      })
+
+      test('leaves the value pending', () => {
+        const control = instance()
+
+        control.onChange('Hello')
+        control.isPendingChange('Hello')
+
+        expect(control.isPendingChange('Hello')).toBe(true)
+      })
     })
 
-    test('confirms that a value was sent by the host', () => {
-      const control = instance()
+    describe('acknowledgePendingChange', () => {
+      test('a sent value is no longer pending once acknowledged', () => {
+        const control = instance()
 
-      control.onChange('H')
-      control.onChange('He')
-      control.onChange('H')
+        control.onChange('Hello')
+        control.acknowledgePendingChange('Hello')
 
-      expect(control.clearPendingHostUpdate('H')).toBe(true)
-      expect(control.clearPendingHostUpdate('He')).toBe(true)
-      expect(control.clearPendingHostUpdate('H')).toBe(true)
-    })
+        expect(control.isPendingChange('Hello')).toBe(false)
+      })
 
-    test('does not confirm a value that the host did not send', () => {
-      const control = instance()
+      test('keeps the values sent after the acknowledged one', () => {
+        const control = instance()
 
-      control.onChange('Hello')
+        control.onChange('H')
+        control.onChange('He')
+        control.onChange('H')
 
-      expect(control.clearPendingHostUpdate('Howdy')).toBe(false)
-      expect(control.clearPendingHostUpdate(undefined)).toBe(false)
-    })
+        control.acknowledgePendingChange('H')
 
-    test('discards outdated host updates', () => {
-      const control = instance()
+        expect(control.isPendingChange('He')).toBe(true)
+        expect(control.isPendingChange('H')).toBe(true)
 
-      control.onChange('H')
-      control.onChange('He')
+        control.acknowledgePendingChange('He')
 
-      expect(control.clearPendingHostUpdate('He')).toBe(true)
-      expect(control.clearPendingHostUpdate('H')).toBe(false)
-    })
+        expect(control.isPendingChange('H')).toBe(true)
 
-    test('discards host updates after a builder update', () => {
-      const control = instance()
+        control.acknowledgePendingChange('H')
 
-      control.onChange('Hello')
+        expect(control.isPendingChange('H')).toBe(false)
+      })
 
-      expect(control.clearPendingHostUpdate('From the panel')).toBe(false)
-      expect(control.clearPendingHostUpdate('Hello')).toBe(false)
+      test('discards the values sent before the acknowledged one', () => {
+        const control = instance()
+
+        control.onChange('H')
+        control.onChange('He')
+
+        control.acknowledgePendingChange('He')
+
+        expect(control.isPendingChange('H')).toBe(false)
+      })
+
+      test('discards every value when the acknowledged one was not sent', () => {
+        const control = instance()
+
+        control.onChange('Hello')
+
+        control.acknowledgePendingChange('From the panel')
+
+        expect(control.isPendingChange('Hello')).toBe(false)
+      })
     })
   })
 })
