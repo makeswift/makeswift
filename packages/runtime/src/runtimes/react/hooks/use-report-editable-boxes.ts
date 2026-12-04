@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
 import { changeElementEditableBoxes } from '../../../state/builder-api/actions'
-import { type BoxDisplayModel, getBox } from '../../../state/modules/read-write/box-models'
-import deepEqual from '../../../utils/deepEqual'
+
+import { pollBoxModels } from '../poll-box-model'
 
 import { useDispatch } from './use-dispatch'
 import { useDocumentKey } from './use-document-context'
@@ -21,26 +21,10 @@ export function useReportEditableBoxes(elementKey: string, htmlElements: readonl
   useEffect(() => {
     if (!isInBuilder || documentKey == null || htmlElements.length === 0) return
 
-    let previousBoxModels: BoxDisplayModel[] = []
-
-    const handleAnimationFrameRequest = () => {
-      const boxModels = htmlElements.filter(element => element.isConnected).map(getBox)
-
-      if (!deepEqual(previousBoxModels, boxModels)) {
-        previousBoxModels = boxModels
-        dispatch(changeElementEditableBoxes(documentKey, elementKey, boxModels))
-      }
-
-      animationFrameHandle = requestAnimationFrame(handleAnimationFrameRequest)
-    }
-
-    let animationFrameHandle = requestAnimationFrame(handleAnimationFrameRequest)
-
-    return () => {
-      cancelAnimationFrame(animationFrameHandle)
-
-      if (previousBoxModels.length > 0)
-        dispatch(changeElementEditableBoxes(documentKey, elementKey, []))
-    }
+    return pollBoxModels({
+      getElements: () => htmlElements,
+      onBoxModelsChange: boxModels =>
+        dispatch(changeElementEditableBoxes(documentKey, elementKey, boxModels)),
+    })
   }, [dispatch, documentKey, elementKey, htmlElements, isInBuilder])
 }

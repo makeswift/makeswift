@@ -1,23 +1,23 @@
 import { BoxDisplayModel, getBox } from '../../state/modules/read-write/box-models'
 import deepEqual from '../../utils/deepEqual'
 
-export function pollBoxModel({
-  getElement,
-  onBoxModelChange,
+export function pollBoxModels({
+  getElements,
+  onBoxModelsChange,
 }: {
-  getElement: () => Element | null
-  onBoxModelChange(boxModel: BoxDisplayModel | null): void
+  getElements: () => readonly Element[]
+  onBoxModelsChange(boxModels: BoxDisplayModel[]): void
 }): () => void {
-  let currentBoxModel: BoxDisplayModel | null = null
+  let previousBoxModels: BoxDisplayModel[] = []
 
   const handleAnimationFrameRequest = () => {
-    const element = getElement()
-    const measuredBoxModel = element == null ? null : getBox(element)
+    const htmlElements = getElements()
+    const boxModels = htmlElements.filter(element => element.isConnected).map(getBox)
 
-    if (!deepEqual(currentBoxModel, measuredBoxModel)) {
-      currentBoxModel = measuredBoxModel
+    if (!deepEqual(previousBoxModels, boxModels)) {
+      previousBoxModels = boxModels
 
-      onBoxModelChange(currentBoxModel)
+      onBoxModelsChange(boxModels)
     }
 
     animationFrameHandle = requestAnimationFrame(handleAnimationFrameRequest)
@@ -28,6 +28,25 @@ export function pollBoxModel({
   return () => {
     cancelAnimationFrame(animationFrameHandle)
 
-    onBoxModelChange(null)
+    onBoxModelsChange([])
   }
+}
+
+export function pollBoxModel({
+  getElement,
+  onBoxModelChange,
+}: {
+  getElement: () => Element | null
+  onBoxModelChange(boxModel: BoxDisplayModel | null): void
+}): () => void {
+  return pollBoxModels({
+    getElements: () => {
+      const element = getElement()
+      return element != null ? [element] : []
+    },
+
+    onBoxModelsChange: (boxModels: BoxDisplayModel[]) => {
+      onBoxModelChange(boxModels.length < 1 ? null : boxModels[0])
+    },
+  })
 }
