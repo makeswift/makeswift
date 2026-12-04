@@ -30,6 +30,7 @@ export function builderAPIMiddleware(
           break
 
         case BuilderActionTypes.CHANGE_ELEMENT_BOX_MODELS:
+        case BuilderActionTypes.CHANGE_ELEMENT_EDITABLE_BOXES:
         case BuilderActionTypes.CHANGE_DOCUMENT_ELEMENT_SIZE:
         case BuilderActionTypes.MESSAGE_BUILDER_PROP_CONTROLLER:
         case BuilderActionTypes.HANDLE_WHEEL:
