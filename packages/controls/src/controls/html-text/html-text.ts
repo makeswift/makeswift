@@ -24,6 +24,8 @@ const configSchema = z.object({
   defaultValue: z.string().optional(),
 })
 
+// Accepting text control data allows for seamless migration of
+// props previously defined with plain text controls
 const textControlDataSchema = z.object({
   [ControlDataTypeKey]: z.enum(AcceptedTextDataTypes),
   value: z.string(),
@@ -36,6 +38,12 @@ const schema = {
   config: configSchema,
   definition: z.object({ type: z.literal(type), config: configSchema }),
   data: z.union([z.string(), textControlDataSchema]),
+  /**
+   * A plain HTML string to be rendered inline. Valid values include:
+   * - `hello`
+   * - `hello <strong>world</strong>`
+   * - `<p>hello <strong>world</strong></p>`
+   */
   value: z.string(),
   resolvedValue: z.string().optional(),
 }
