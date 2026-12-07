@@ -40,11 +40,14 @@ import { pollBoxModel } from '../../../poll-box-model'
 import { withBuilder, withLocalChanges } from '../../../../../slate'
 import { NodeValue } from '../../node-value'
 
+import { withSelection } from '../../../../../slate/SelectionPlugin/with-selection'
 import { useSyncDOMSelection } from './useSyncDOMSelection'
 import { RichTextV2Element } from './render-element'
 import { RichTextV2Leaf } from './render-leaf'
 import { useSyncRemoteChanges } from './useRemoteChanges'
 import { defaultValue, usePresetValue } from './usePresetValue'
+import { useTrackMouseSelection } from './use-track-mouse-selection'
+import { getHTMLElement } from './utils'
 
 type Props = {
   text?: RichTextDataV2
@@ -71,14 +74,14 @@ function EditableTextV2({ text, config, instanceKey, parentStylesheetKey }: Prop
   const [editor] = useState(() =>
     plugins.reduceRight(
       (editor, plugin) => plugin?.withPlugin?.(editor) ?? editor,
-      withLocalChanges(withBuilder(withReact(createEditor()))),
+      withSelection(withLocalChanges(withBuilder(withReact(createEditor())))),
     ),
   )
 
   useEffect(() => {
     if (control == null) return
 
-    const element = ReactEditor.toDOMNode(editor, editor)
+    const element = getHTMLElement(editor)
     return pollBoxModel({
       getElement: () => element,
       onBoxModelChange: boxModel => control.changeBoxModel(boxModel),
@@ -136,26 +139,23 @@ function EditableTextV2({ text, config, instanceKey, parentStylesheetKey }: Prop
     This is needed for the css runtime. It tells Slate to "decorate" each leaf node with
     its root -> leaf path through the editor. This path is used as part of the unique identifier
     which is hashed into a css class name.
-    
+
     For "normal" top-level controls, the unique identifier is simply pulled from the element key and prop path.
     For RichTextV2 plugins, the "prop path" equivalent is managed by Slate as it creates and manages Slate nodes.
     For that reason, this decorator exists so that we can surface the Slate-managed path to the css runtime for
     class name generation (and regeneration, on node insertions/deletions).
   */
-  const decorate = useCallback(
-    ([node, path]: NodeEntry): Range[] => {
-      if (!SlateText.isText(node)) return []
-      return [
-        {
-          anchor: { path, offset: 0 },
-          focus: { path, offset: node.text.length },
-          // @ts-expect-error - this is a custom property that is used by the css runtime
-          _makeswiftLeafPath: `slate-editor-path-[${path.join(',')}]`,
-        },
-      ]
-    },
-    [editor],
-  )
+  const decorate = useCallback(([node, path]: NodeEntry): Range[] => {
+    if (!SlateText.isText(node)) return []
+    return [
+      {
+        anchor: { path, offset: 0 },
+        focus: { path, offset: node.text.length },
+        // @ts-expect-error - this is a custom property that is used by the css runtime
+        _makeswiftLeafPath: `slate-editor-path-[${path.join(',')}]`,
+      },
+    ]
+  }, [])
 
   const renderElement = useCallback(
     (props: RenderElementProps) => {
@@ -231,13 +231,22 @@ function EditableTextV2({ text, config, instanceKey, parentStylesheetKey }: Prop
     [editMode],
   )
 
-  const handleBlur = useCallback((e: FocusEvent) => {
-    // outside of iframe (overlay, sidebar, etc)
-    if (e.relatedTarget == null) return
-    // another text
-    if (e.relatedTarget?.getAttribute('contenteditable') === 'true')
-      isPreservingFocus.current = false
-  }, [])
+  const handleBlur = useCallback(
+    (e: FocusEvent) => {
+      // outside of iframe (overlay, sidebar, etc)
+      if (e.relatedTarget == null) return
+
+      // another text
+      if (e.relatedTarget?.getAttribute('contenteditable') === 'true') {
+        isPreservingFocus.current = false
+      }
+
+      // Slate keeps `editor.selection` after blur; clear it so plugins that derive state
+      // from it (e.g. the selection rects) don't report a stale selection
+      ReactEditor.deselect(editor)
+    },
+    [editor],
+  )
 
   const { className: slateResetClass, styleElement: slateResetStyleElement } = useSlateReset()
 
@@ -255,6 +264,7 @@ function EditableTextV2({ text, config, instanceKey, parentStylesheetKey }: Prop
           onKeyUp={handleKeyUp}
           onClick={handleClick}
           onBlur={handleBlur}
+          {...useTrackMouseSelection(editor)}
           readOnly={editMode !== BuilderEditMode.CONTENT}
           placeholder="Write some text..."
         />
