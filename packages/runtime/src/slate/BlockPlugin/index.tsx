@@ -143,19 +143,20 @@ export function withBlock(editor: Editor) {
       }
     }
 
-    // Normalization for a list item child at root level
+    // Pasting lines without list item wrap into a paragraph keeps each line as its own paragraph
     if (normalizationPath.length === 1 && Slate.isListItemChild(normalizationNode)) {
       Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
       return
     }
 
-    // Normalization for a list item at root level. Wraps pasted list items in a list
+    // Pasting a list into a paragraph keeps the paragraph style for the first item 
+    // with the remaining items appearing as a list
     if (normalizationPath.length === 1 && Slate.isListItem(normalizationNode)) {
       Transforms.wrapNodes(editor, ElementUtils.createList(), { at: normalizationPath })
       return
     }
 
-    // Normalization for a list item child that contains blocks. Unwraps list items pasted into it
+    // Pasting a list into an empty list item joins the two lists
     if (
       Slate.isListItemChild(normalizationNode) &&
       normalizationNode.children.some(
@@ -166,7 +167,7 @@ export function withBlock(editor: Editor) {
       return
     }
 
-    // Normalization for a list with only text or inlines. Converts it to a paragraph
+    // Pasting multiple lines of text becomes multiple paragraph items
     if (
       Slate.isList(normalizationNode) &&
       !normalizationNode.children.some(
@@ -180,7 +181,8 @@ export function withBlock(editor: Editor) {
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.
     if (Slate.isListItem(normalizationNode)) {
-      // Normalization for a list item inside a list item. Lift the inner list item up into the list.
+      // Pasting a list at the end of an item's text keeps the first item on that line, and 
+      // remaining items join the list at the same level.
       const innerListItemIndex = normalizationNode.children.findIndex(child =>
         Slate.isListItem(child),
       )
@@ -210,10 +212,7 @@ export function withBlock(editor: Editor) {
         return
       }
 
-      // Normalization for extra children of a list item.
-      // A list item has exactly [list item child, optional nested list]. A multi-line paste
-      // splits the list item child and leaves extra children. Split the list item before
-      // the first extra child, so that each extra child starts its own list item.
+      // Pasting multi-line text into a list item gives each line its own list item, and a nested list stays under the last pasted line.
       const extraChildIndex = normalizationNode.children.findIndex(
         (child, index) =>
           index > LIST_ITEM_CHILD_POSITION && Element.isElement(child) && !Slate.isList(child),
