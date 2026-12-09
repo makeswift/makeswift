@@ -15,6 +15,7 @@ import { wrapList } from './wrapList'
 import { indent } from './indent'
 import { dedent } from './dedent'
 import { toggleList } from './toggleList'
+import { withPaste } from './paste'
 import { EditorUtils } from '../utils/editor'
 import isHotkey from 'is-hotkey'
 import { LIST_ITEM_CHILD_POSITION } from './constants'
@@ -214,7 +215,7 @@ export function withBlock(editor: Editor) {
     normalizeNode(entry)
   }
 
-  return editor
+  return withPaste(editor)
 }
 
 const definition = Select({
