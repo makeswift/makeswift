@@ -277,4 +277,52 @@ describe('Paste', () => {
       expect(editor.selection).toEqual(result.selection)
     })
   })
+
+  describe('fragment', () => {
+    it('P8: WHEN a fragment with root-level list-item-child nodes is pasted in a paragraph THEN each line becomes a paragraph', () => {
+      const editor = Editor(
+        <Paragraph>
+          <Text>
+            a<Cursor />
+          </Text>
+        </Paragraph>,
+      )
+
+      const fragment = Editor(
+        <Fragment>
+          <ListItemChild>
+            <Text>one</Text>
+          </ListItemChild>
+          <ListItemChild>
+            <Text />
+          </ListItemChild>
+          <ListItemChild>
+            <Text>two</Text>
+          </ListItemChild>
+        </Fragment>,
+      ).children
+
+      const result = Editor(
+        <Fragment>
+          <Paragraph>
+            <Text>aone</Text>
+          </Paragraph>
+          <Paragraph>
+            <Text />
+          </Paragraph>
+          <Paragraph>
+            <Text>
+              two
+              <Cursor />
+            </Text>
+          </Paragraph>
+        </Fragment>,
+      )
+
+      editor.insertFragment(fragment)
+
+      expect(editor.children).toEqual(result.children)
+      expect(editor.selection).toEqual(result.selection)
+    })
+  })
 })
