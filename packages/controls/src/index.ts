@@ -7,6 +7,7 @@ export * from './serialization'
 export * from './context'
 export * from './stylesheet'
 export * from './introspection'
+export * from './translations'
 
 export * from './lib/functional'
 export * from './lib/stable-value'

@@ -4,6 +4,19 @@ import { RichTextV2Definition } from '../rich-text-v2'
 import { RichTextTranslationDto } from '../rich-text-v2/translations/translations-core'
 import { mergeTranslatedNodes } from '../rich-text-v2/translations/merge-translations'
 
+export function mergeRichTextV2TranslatedData(
+  def: RichTextV2Definition,
+  data: DataType<RichTextV2Definition>,
+  translatedData: RichTextTranslationDto,
+): Data {
+  const { descendants, ...rest } = RichTextV2Definition.normalizeData(data)
+
+  return {
+    ...rest,
+    descendants: mergeTranslatedNodes(descendants, translatedData, def.plugins),
+  }
+}
+
 export class ReactMergeTranslationsVisitor extends MergeTranslationsVisitor {
   visitRichTextV2(
     def: RichTextV2Definition,
@@ -12,15 +25,6 @@ export class ReactMergeTranslationsVisitor extends MergeTranslationsVisitor {
   ): Data {
     if (data == null || translatedData == null) return data
 
-    const { descendants, ...rest } = RichTextV2Definition.normalizeData(data)
-
-    return {
-      ...rest,
-      descendants: mergeTranslatedNodes(
-        descendants,
-        translatedData as RichTextTranslationDto,
-        def.plugins,
-      ),
-    }
+    return mergeRichTextV2TranslatedData(def, data, translatedData as RichTextTranslationDto)
   }
 }
