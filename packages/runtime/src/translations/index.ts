@@ -10,5 +10,5 @@ export type {
   TranslationDto,
   TranslatableEntry,
   TranslatableEntryFormat,
-  TranslatedEntries,
+  TranslationsByEntryKey,
 } from '@makeswift/controls'

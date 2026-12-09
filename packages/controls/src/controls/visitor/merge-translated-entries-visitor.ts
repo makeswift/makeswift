@@ -1,8 +1,8 @@
 import { ControlDataTypeKey, type Data, type Element } from '../../common'
 import {
   mergeTranslatedText,
-  translatableEntryKey,
-  type TranslatedEntries,
+  nestedEntryKey,
+  type TranslationsByEntryKey,
 } from '../../translations/entries'
 
 import { DataType } from '../associated-types'
@@ -36,20 +36,10 @@ import { unstable_TypographyDefinition } from '../typography'
 import { ControlDefinitionVisitor } from './definition-visitor'
 
 export type MergeTranslatedEntriesContext = {
-  translations: TranslatedEntries
+  translations: TranslationsByEntryKey
   mergeTranslatedEntries: (element: Element) => Element
 }
 
-/**
- * Merges translations, by `TranslatableEntry` key, back into a prop's data.
- *
- * Every visit takes `(def, data, key)` and returns the merged data, keeping the
- * stored shape (versioned wrappers, item ids, props without text). Unlike
- * `MergeTranslationsVisitor`, lists, groups, shapes and slots always descend
- * into their children, even when the prop itself has no translations, so
- * elements nested in slots are always reached. A key with no translation keeps
- * the source text, without affecting its siblings.
- */
 abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Data> {
   ctx: MergeTranslatedEntriesContext
 
@@ -64,7 +54,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     key: string,
   ): Data
 
-  private keep(data: Data): Data {
+  private unchanged(data: Data): Data {
     return data
   }
 
@@ -72,7 +62,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     return mergeTranslatedText(data, key, this.ctx.translations)
   }
 
-  private mergeProps(
+  private mergeKeyedProps(
     defs: Record<string, ControlDefinition>,
     propsData: Record<string, Data>,
     key: string,
@@ -84,7 +74,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
       merged[propName] = propDef.accept(
         this,
         propsData[propName],
-        translatableEntryKey(key, propName),
+        nestedEntryKey(key, propName),
       )
     }
 
@@ -95,42 +85,42 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     _def: CodeDefinition,
     data: DataType<CodeDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitCheckbox(
     _def: CheckboxDefinition,
     data: DataType<CheckboxDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitColor(
     _def: ColorDefinition,
     data: DataType<ColorDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitCombobox(
     _def: ComboboxDefinition,
     data: DataType<ComboboxDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitFont(
     _def: FontDefinition,
     data: DataType<FontDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitGallery(
     _def: unstable_GalleryDefinition,
     data: DataType<unstable_GalleryDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitGroup(
@@ -140,7 +130,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
   ): Data {
     if (data == null) return data
 
-    const mergedProps = this.mergeProps(
+    const mergedProps = this.mergeKeyedProps(
       def.propDefs,
       GroupDefinition.propsData(data) as Record<string, Data>,
       key,
@@ -163,21 +153,21 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     _def: IconRadioGroupDefinition<C>,
     data: DataType<IconRadioGroupDefinition<C>> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitImage<C extends ImageConfig>(
     _def: ImageDefinition<C>,
     data: DataType<ImageDefinition<C>> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitLink(
     _def: LinkDefinition,
     data: DataType<LinkDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitList(
@@ -189,11 +179,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
 
     return data.map((item) => ({
       ...item,
-      value: def.itemDef.accept(
-        this,
-        item.value,
-        translatableEntryKey(key, item.id),
-      ),
+      value: def.itemDef.accept(this, item.value, nestedEntryKey(key, item.id)),
     }))
   }
 
@@ -201,28 +187,28 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     _def: NumberDefinition,
     data: DataType<NumberDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitSlider(
     _def: SliderDefinition,
     data: DataType<SliderDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitRichTextV1(
     _def: RichTextV1Definition<unknown, any>,
     data: DataType<RichTextV1Definition<unknown, any>> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitSelect<C extends SelectConfig>(
     _def: SelectDefinition<C>,
     data: DataType<SelectDefinition<C>> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitShape(
@@ -231,7 +217,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     key: string,
   ): Data {
     if (data == null) return data
-    return this.mergeProps(def.keyDefs, data as Record<string, Data>, key)
+    return this.mergeKeyedProps(def.keyDefs, data as Record<string, Data>, key)
   }
 
   visitSlot<RuntimeNode>(
@@ -251,14 +237,14 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     _def: StyleDefinition,
     data: DataType<StyleDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitStyleV2(
     _def: StyleV2Definition<ControlDefinition, unknown>,
     data: DataType<StyleV2Definition<ControlDefinition, unknown>> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 
   visitTextArea(
@@ -281,7 +267,7 @@ abstract class MergeTranslatedEntriesVisitor extends ControlDefinitionVisitor<Da
     _def: unstable_TypographyDefinition,
     data: DataType<unstable_TypographyDefinition> | undefined,
   ): Data {
-    return this.keep(data)
+    return this.unchanged(data)
   }
 }
 

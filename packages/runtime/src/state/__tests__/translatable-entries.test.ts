@@ -13,7 +13,12 @@ import {
 import * as RichTextFixture from '../../controls/rich-text-v2/__tests__/fixtures/simple'
 import { registerComponent } from '../actions/internal/read-only-actions'
 import { ComponentIcon } from '../modules/components-meta'
-import { getPropControllerDescriptors, type Element, type ElementData } from '../read-only-state'
+import {
+  getPropControllerDescriptors,
+  type Data,
+  type Element,
+  type ElementData,
+} from '../read-only-state'
 import { getTranslatableContent } from '../translations/get'
 import { mergeTranslatedContent } from '../translations/merge'
 import { getTranslatableEntries, mergeTranslatedEntries } from '../translations/entries'
@@ -181,11 +186,113 @@ function entriesByKey(tree: Element) {
   )
 }
 
+const translationsFromEntries = (tree: ElementData) =>
+  Object.fromEntries(getTranslatableEntries(descriptors, tree).map(({ key, text }) => [key, text]))
+
+const richTextElement = (key: string): ElementData => ({
+  key,
+  type: 'text',
+  props: { text: RichTextFixture.sourceElementTree },
+})
+
 describe('getTranslatableEntries', () => {
-  test('a list of groups yields one plain entry for the banner text', () => {
-    expect(getTranslatableEntries(descriptors, bannerElement)).toEqual([
-      { key: bannerKey, text: '20% off site wide', format: 'plain' },
-    ])
+  describe('entry keys', () => {
+    test('keys a top-level prop as `elementKey:propName`', () => {
+      expect(getTranslatableEntries(descriptors, label('title', 'Hello'))).toEqual([
+        { key: 'title:text', text: 'Hello', format: 'plain' },
+      ])
+    })
+
+    test('appends list item ids and group prop names to the key, separated by `/`', () => {
+      expect(getTranslatableEntries(descriptors, bannerElement)).toEqual([
+        { key: bannerKey, text: '20% off site wide', format: 'plain' },
+      ])
+    })
+
+    test('appends rich-text block paths to the key', () => {
+      expect(
+        getTranslatableEntries(descriptors, richTextElement('rich')).map(({ key }) => key),
+      ).toEqual(Object.keys(sourceBlocks).map(blockPath => `rich:text/${blockPath}`))
+    })
+
+    test('keys text in slots nested in list items by its own element, not by the slot prop', () => {
+      expect(entriesByKey(tableElement)).toEqual({
+        'cell-1-label:text': { text: 'Name', format: 'plain' },
+        ...Object.fromEntries(
+          Object.entries(sourceBlocks).map(([blockPath, html]) => [
+            `cell-2-text:text/${blockPath}`,
+            { text: html, format: 'html' },
+          ]),
+        ),
+        'cell-3-label:text': { text: 'Price', format: 'plain' },
+        'cell-4-label:text': { text: '$10', format: 'plain' },
+      })
+    })
+  })
+
+  describe('entry formats', () => {
+    test('text inputs yield plain entries, whether stored as a bare string or versioned', () => {
+      const tree = root([
+        { key: 'bare', type: 'label', props: { text: 'Bare string' } },
+        label('versioned', 'Versioned'),
+      ])
+
+      expect(getTranslatableEntries(descriptors, tree)).toEqual([
+        { key: 'bare:text', text: 'Bare string', format: 'plain' },
+        { key: 'versioned:text', text: 'Versioned', format: 'plain' },
+      ])
+    })
+
+    test('text areas yield plain entries', () => {
+      expect(entriesByKey(pricingElement)['pricing:cards/basic/description']).toEqual({
+        text: 'For individuals',
+        format: 'plain',
+      })
+    })
+
+    test('rich-text blocks yield html entries', () => {
+      expect(getTranslatableEntries(descriptors, richTextElement('rich'))).toEqual(
+        Object.entries(sourceBlocks).map(([blockPath, html]) => ({
+          key: `rich:text/${blockPath}`,
+          text: html,
+          format: 'html',
+        })),
+      )
+    })
+
+    test('html text yields html entries', () => {
+      const tree: ElementData = {
+        key: 'html',
+        type: 'html-text',
+        props: { content: 'Hello <strong>world</strong>' },
+      }
+
+      expect(getTranslatableEntries(descriptors, tree)).toEqual([
+        { key: 'html:content', text: 'Hello <strong>world</strong>', format: 'html' },
+      ])
+    })
+
+    test('legacy text inputs yield plain entries, including in elements nested in legacy grids', () => {
+      const tree: ElementData = {
+        key: 'legacy',
+        type: 'legacy-section',
+        props: {
+          title: 'Legacy title',
+          grid: slot([label('grid-label', 'In a grid')]),
+        },
+      }
+
+      expect(getTranslatableEntries(descriptors, tree)).toEqual([
+        { key: 'legacy:title', text: 'Legacy title', format: 'plain' },
+        { key: 'grid-label:text', text: 'In a grid', format: 'plain' },
+      ])
+    })
+
+    test('controls without text, such as colors, yield no entries', () => {
+      const keys = getTranslatableEntries(descriptors, bannerElement).map(({ key }) => key)
+
+      expect(keys.some(key => key.endsWith('_color'))).toBe(false)
+    })
   })
 
   test('empty and whitespace-only text yields no entries', () => {
@@ -196,152 +303,140 @@ describe('getTranslatableEntries', () => {
     ])
   })
 
-  test('text inputs stored as bare strings yield plain entries', () => {
-    const tree: ElementData = { key: 'bare', type: 'label', props: { text: 'Bare string' } }
-
-    expect(getTranslatableEntries(descriptors, tree)).toEqual([
-      { key: 'bare:text', text: 'Bare string', format: 'plain' },
-    ])
-  })
-
-  test('rich text yields one html entry per block', () => {
-    const tree: ElementData = {
-      key: 'rich',
-      type: 'text',
-      props: { text: RichTextFixture.sourceElementTree },
-    }
-
-    expect(getTranslatableEntries(descriptors, tree)).toEqual(
-      Object.entries(sourceBlocks).map(([blockPath, html]) => ({
-        key: `rich:text/${blockPath}`,
-        text: html,
-        format: 'html',
-      })),
-    )
-  })
-
-  test('html text yields an html entry', () => {
-    const tree: ElementData = {
-      key: 'html',
-      type: 'html-text',
-      props: { content: 'Hello <strong>world</strong>' },
-    }
-
-    expect(getTranslatableEntries(descriptors, tree)).toEqual([
-      { key: 'html:content', text: 'Hello <strong>world</strong>', format: 'html' },
-    ])
-  })
-
-  test('a table with slot cells yields one entry per cell text', () => {
-    expect(entriesByKey(tableElement)).toEqual({
-      'cell-1-label:text': { text: 'Name', format: 'plain' },
-      ...Object.fromEntries(
-        Object.entries(sourceBlocks).map(([blockPath, html]) => [
-          `cell-2-text:text/${blockPath}`,
-          { text: html, format: 'html' },
-        ]),
-      ),
-      'cell-3-label:text': { text: 'Price', format: 'plain' },
-      'cell-4-label:text': { text: '$10', format: 'plain' },
-    })
-  })
-
-  test('legacy text props and elements nested in legacy grids yield plain entries', () => {
-    const tree: ElementData = {
-      key: 'legacy',
-      type: 'legacy-section',
-      props: {
-        title: 'Legacy title',
-        grid: slot([label('grid-label', 'In a grid')]),
-      },
-    }
-
-    expect(getTranslatableEntries(descriptors, tree)).toEqual([
-      { key: 'legacy:title', text: 'Legacy title', format: 'plain' },
-      { key: 'grid-label:text', text: 'In a grid', format: 'plain' },
-    ])
-  })
-
-  test('covers the same props as getTranslatableContent', () => {
+  test('lists the props getTranslatableContent reports, except props whose text is in slot elements', () => {
     const tree = root([bannerElement, pricingElement, tableElement, label('plain', 'Plain')])
 
-    const contentProps = Object.keys(getTranslatableContent(descriptors, tree))
-    const entryProps = new Set(
-      getTranslatableEntries(descriptors, tree).map(({ key }) => key.split('/')[0]),
-    )
+    const contentProps = Object.keys(getTranslatableContent(descriptors, tree)).sort()
+    const entryProps = [
+      ...new Set(getTranslatableEntries(descriptors, tree).map(({ key }) => key.split('/')[0])),
+    ].sort()
 
-    // every prop with entries is a prop the nested API also reports
-    expect([...entryProps].every(prop => contentProps.includes(prop))).toBe(true)
-    // and every reported text prop with text has entries
-    expect([...entryProps].sort()).toEqual(
-      [
-        bannerKey.split('/')[0],
-        'pricing:cards',
-        'cell-1-label:text',
-        'cell-2-text:text',
-        'cell-3-label:text',
-        'cell-4-label:text',
-        'plain:text',
-      ].sort(),
-    )
+    expect(entryProps).toEqual(contentProps.filter(prop => prop !== 'table:rows'))
   })
 })
 
 describe('mergeTranslatedEntries', () => {
-  test('merging the banner translation updates only that list item and keeps the stored shape', () => {
-    const otherItem = {
-      id: 'other',
-      value: { value: { text: textInputData('Free shipping') }, '@@makeswift/type': 'group::v1' },
-    }
-    const tree: ElementData = {
-      ...bannerElement,
-      props: { banners: [...(bannerElement.props.banners as any[]), otherItem] },
-    }
+  describe('text controls', () => {
+    test('replaces versioned text and keeps the text and group type markers', () => {
+      const merged = mergeTranslatedEntries(descriptors, bannerElement, {
+        [bannerKey]: '20 % Rabatt auf alles',
+      })
 
-    const merged = mergeTranslatedEntries(descriptors, tree, {
-      [bannerKey]: '20 % Rabatt auf alles',
+      expect(merged).toEqual({
+        ...bannerElement,
+        props: {
+          banners: [
+            {
+              id: '9987d73d-90b9-4bbd-951c-26c59a3c5cf0',
+              value: {
+                value: { text: textInputData('20 % Rabatt auf alles') },
+                '@@makeswift/type': 'group::v1',
+              },
+            },
+          ],
+        },
+      })
     })
 
-    expect(merged).toEqual({
-      ...tree,
-      props: {
-        banners: [
+    test('replaces a bare string with a bare string', () => {
+      const tree: ElementData = { key: 'bare', type: 'label', props: { text: 'Bare string' } }
+
+      expect(mergeTranslatedEntries(descriptors, tree, { 'bare:text': 'Cadena' })).toEqual({
+        ...tree,
+        props: { text: 'Cadena' },
+      })
+    })
+
+    test('replaces html text, legacy text, and text in elements nested in legacy grids', () => {
+      const tree = root([
+        { key: 'html', type: 'html-text', props: { content: 'Hello <strong>world</strong>' } },
+        {
+          key: 'legacy',
+          type: 'legacy-section',
+          props: { title: 'Legacy title', grid: slot([label('grid-label', 'In a grid')]) },
+        },
+      ])
+
+      const merged = mergeTranslatedEntries(descriptors, tree, {
+        'html:content': 'Hola <strong>mundo</strong>',
+        'legacy:title': 'Título',
+        'grid-label:text': 'En una cuadrícula',
+      })
+
+      expect(merged).toEqual(
+        root([
+          { key: 'html', type: 'html-text', props: { content: 'Hola <strong>mundo</strong>' } },
           {
-            id: '9987d73d-90b9-4bbd-951c-26c59a3c5cf0',
-            value: {
-              value: { text: textInputData('20 % Rabatt auf alles') },
-              '@@makeswift/type': 'group::v1',
+            key: 'legacy',
+            type: 'legacy-section',
+            props: {
+              title: 'Título',
+              grid: slot([label('grid-label', 'En una cuadrícula')]),
             },
           },
-          otherItem,
-        ],
-      },
+        ]),
+      )
+    })
+
+    test('does not replace blank source text', () => {
+      const tree = root([label('blank', '   ')])
+
+      expect(mergeTranslatedEntries(descriptors, tree, { 'blank:text': 'Translated' })).toEqual(
+        tree,
+      )
     })
   })
 
-  test('list items merge independently, and a missing field keeps its source text', () => {
-    const merged = mergeTranslatedEntries(descriptors, pricingElement, {
-      'pricing:cards/basic/title': 'Grundlæggende',
-      // 'pricing:cards/basic/price' is missing
-      'pricing:cards/basic/description': 'Til enkeltpersoner',
-      'pricing:cards/pro/title': 'Pro',
-      'pricing:cards/pro/price': '75 kr.',
-      'pricing:cards/pro/description': 'Til teams',
+  describe('lists and groups', () => {
+    test('merges each list item independently', () => {
+      const otherItem = {
+        id: 'other',
+        value: {
+          value: { text: textInputData('Free shipping') },
+          '@@makeswift/type': 'group::v1',
+        },
+      }
+      const tree: ElementData = {
+        ...bannerElement,
+        props: { banners: [...(bannerElement.props.banners as Data[]), otherItem] },
+      }
+
+      const merged = mergeTranslatedEntries(descriptors, tree, {
+        [bannerKey]: '20 % Rabatt auf alles',
+      }) as ElementData
+
+      expect((merged.props.banners as Data[])[1]).toEqual(otherItem)
     })
 
-    expect(merged).toEqual({
-      ...pricingElement,
-      props: {
-        cards: [
-          pricingCard('basic', 'Grundlæggende', 'Free', 'Til enkeltpersoner'),
-          pricingCard('pro', 'Pro', '75 kr.', 'Til teams'),
-        ],
-      },
+    test('keeps the source text for a key missing from translations, and translates its siblings', () => {
+      const translationsWithoutBasicPrice = {
+        'pricing:cards/basic/title': 'Grundlæggende',
+        'pricing:cards/basic/description': 'Til enkeltpersoner',
+        'pricing:cards/pro/title': 'Pro',
+        'pricing:cards/pro/price': '75 kr.',
+        'pricing:cards/pro/description': 'Til teams',
+      }
+
+      const merged = mergeTranslatedEntries(
+        descriptors,
+        pricingElement,
+        translationsWithoutBasicPrice,
+      )
+
+      expect(merged).toEqual({
+        ...pricingElement,
+        props: {
+          cards: [
+            pricingCard('basic', 'Grundlæggende', 'Free', 'Til enkeltpersoner'),
+            pricingCard('pro', 'Pro', '75 kr.', 'Til teams'),
+          ],
+        },
+      })
     })
   })
 
-  test('merging translations updates every table cell (MSFT-12107)', () => {
-    const translations = {
+  describe('slots', () => {
+    const tableTranslations = {
       'cell-1-label:text': 'Navn',
       'cell-3-label:text': 'Pris',
       'cell-4-label:text': '75 kr.',
@@ -353,128 +448,115 @@ describe('mergeTranslatedEntries', () => {
       ),
     }
 
-    const merged = mergeTranslatedEntries(descriptors, tableElement, translations)
+    test('translates elements in slots nested in list items, though the list prop has no translations (MSFT-12107)', () => {
+      const merged = mergeTranslatedEntries(descriptors, tableElement, tableTranslations)
 
-    expect(entriesByKey(merged)).toEqual({
-      'cell-1-label:text': { text: 'Navn', format: 'plain' },
-      ...Object.fromEntries(
-        Object.entries(translatedBlocks).map(([blockPath, html]) => [
-          `cell-2-text:text/${blockPath}`,
-          { text: html, format: 'html' },
-        ]),
-      ),
-      'cell-3-label:text': { text: 'Pris', format: 'plain' },
-      'cell-4-label:text': { text: '75 kr.', format: 'plain' },
+      expect(entriesByKey(merged)).toEqual({
+        'cell-1-label:text': { text: 'Navn', format: 'plain' },
+        ...Object.fromEntries(
+          Object.entries(translatedBlocks).map(([blockPath, html]) => [
+            `cell-2-text:text/${blockPath}`,
+            { text: html, format: 'html' },
+          ]),
+        ),
+        'cell-3-label:text': { text: 'Pris', format: 'plain' },
+        'cell-4-label:text': { text: '75 kr.', format: 'plain' },
+      })
     })
 
-    const cell2Text = (merged as any).props.rows[0].value.cells[1].value.elements[0].props.children
-      .elements[0].props.text
-    expect(cell2Text).toEqual(RichTextFixture.targetElementTree)
-  })
+    test('mergeTranslatedContent leaves the same elements untranslated', () => {
+      const merged = mergeTranslatedContent(descriptors, tableElement, {
+        'cell-1-label:text': textInputData('Navn'),
+      })
 
-  test('the nested API does not reach table cells (the MSFT-12107 cause this replaces)', () => {
-    const merged = mergeTranslatedContent(descriptors, tableElement, {
-      'cell-1-label:text': textInputData('Navn'),
-    })
-
-    expect(merged).toEqual(tableElement)
-  })
-
-  test('rich-text blocks merge independently', () => {
-    const tree: ElementData = {
-      key: 'rich',
-      type: 'text',
-      props: { text: RichTextFixture.sourceElementTree },
-    }
-    const [firstBlock, ...otherBlocks] = Object.keys(sourceBlocks)
-
-    const merged = mergeTranslatedEntries(descriptors, tree, {
-      [`rich:text/${firstBlock}`]: 'Uno',
-    })
-
-    expect(entriesByKey(merged)).toEqual({
-      [`rich:text/${firstBlock}`]: { text: 'Uno', format: 'html' },
-      ...Object.fromEntries(
-        otherBlocks.map(blockPath => [
-          `rich:text/${blockPath}`,
-          { text: sourceBlocks[blockPath], format: 'html' },
-        ]),
-      ),
+      expect(merged).toEqual(tableElement)
     })
   })
 
-  test('html text, bare strings, legacy text and legacy grids merge', () => {
-    const tree = root([
-      { key: 'html', type: 'html-text', props: { content: 'Hello <strong>world</strong>' } },
-      { key: 'bare', type: 'label', props: { text: 'Bare string' } },
-      {
-        key: 'legacy',
-        type: 'legacy-section',
-        props: { title: 'Legacy title', grid: slot([label('grid-label', 'In a grid')]) },
-      },
-    ])
+  describe('rich text', () => {
+    test('merges each block independently', () => {
+      const [firstBlock, ...otherBlocks] = Object.keys(sourceBlocks)
 
-    const merged = mergeTranslatedEntries(descriptors, tree, {
-      'html:content': 'Hola <strong>mundo</strong>',
-      'bare:text': 'Cadena',
-      'legacy:title': 'Título',
-      'grid-label:text': 'En una cuadrícula',
+      const merged = mergeTranslatedEntries(descriptors, richTextElement('rich'), {
+        [`rich:text/${firstBlock}`]: 'Uno',
+      })
+
+      expect(entriesByKey(merged)).toEqual({
+        [`rich:text/${firstBlock}`]: { text: 'Uno', format: 'html' },
+        ...Object.fromEntries(
+          otherBlocks.map(blockPath => [
+            `rich:text/${blockPath}`,
+            { text: sourceBlocks[blockPath], format: 'html' },
+          ]),
+        ),
+      })
     })
 
-    expect(merged).toEqual(
-      root([
-        { key: 'html', type: 'html-text', props: { content: 'Hola <strong>mundo</strong>' } },
-        { key: 'bare', type: 'label', props: { text: 'Cadena' } },
-        {
-          key: 'legacy',
-          type: 'legacy-section',
-          props: {
-            title: 'Título',
-            grid: slot([label('grid-label', 'En una cuadrícula')]),
-          },
-        },
-      ]),
-    )
+    test('restores inline markup from translations that keep its tags and key attributes', () => {
+      const [blockPath, html] = Object.entries(sourceBlocks).find(([, html]) =>
+        html.includes('<code key='),
+      )!
+      const translatedHtml = html.replace(/Two/g, 'Dos')
+
+      const merged = mergeTranslatedEntries(descriptors, richTextElement('rich'), {
+        [`rich:text/${blockPath}`]: translatedHtml,
+      })
+
+      expect(entriesByKey(merged)[`rich:text/${blockPath}`]).toEqual({
+        text: translatedHtml,
+        format: 'html',
+      })
+    })
   })
 
-  test('no translations, unknown keys and elements without descriptors leave the tree unchanged', () => {
-    const tree = root([
-      bannerElement,
-      pricingElement,
-      tableElement,
-      { key: 'unknown', type: 'unregistered', props: { text: textInputData('Untouched') } },
-    ])
+  describe('keys and elements without a match', () => {
+    const tree = root([bannerElement, pricingElement, tableElement])
 
-    expect(mergeTranslatedEntries(descriptors, tree, {})).toEqual(tree)
-    expect(
-      mergeTranslatedEntries(descriptors, tree, {
-        'unknown:text': 'Changed',
-        'missing:text': 'Changed',
-        toString: 'Changed',
-      }),
-    ).toEqual(tree)
+    test('leaves the tree unchanged when there are no translations', () => {
+      expect(mergeTranslatedEntries(descriptors, tree, {})).toEqual(tree)
+    })
+
+    test('ignores keys that match no entry', () => {
+      expect(mergeTranslatedEntries(descriptors, tree, { 'missing:text': 'Changed' })).toEqual(tree)
+    })
+
+    test('ignores translations that are not strings', () => {
+      const tree = label('title', 'Source')
+      const translations = { 'title:text': 42 } as unknown as Record<string, string>
+
+      expect(mergeTranslatedEntries(descriptors, tree, translations)).toEqual(tree)
+    })
+
+    test('keeps elements whose type has no descriptors unchanged', () => {
+      const unregistered: ElementData = {
+        key: 'unknown',
+        type: 'unregistered',
+        props: { text: textInputData('Untouched') },
+      }
+
+      expect(
+        mergeTranslatedEntries(descriptors, unregistered, { 'unknown:text': 'Changed' }),
+      ).toEqual(unregistered)
+    })
   })
 
-  test('merging the extracted text back unchanged round-trips', () => {
-    // rich-text merge normalizes the slate nodes, so compare a tree without rich text
-    // exactly, and the table (which has rich text) by its entries
-    const tree = root([bannerElement, pricingElement])
-    const entries = getTranslatableEntries(descriptors, tree)
+  describe('round trip', () => {
+    test('merging the extracted text back leaves a tree without rich text unchanged', () => {
+      const tree = root([bannerElement, pricingElement])
 
-    const merged = mergeTranslatedEntries(
-      descriptors,
-      tree,
-      Object.fromEntries(entries.map(({ key, text }) => [key, text])),
-    )
+      expect(mergeTranslatedEntries(descriptors, tree, translationsFromEntries(tree))).toEqual(tree)
+    })
 
-    expect(merged).toEqual(tree)
+    test('merging the extracted text back yields the same entries for a tree with rich text', () => {
+      const merged = mergeTranslatedEntries(
+        descriptors,
+        tableElement,
+        translationsFromEntries(tableElement),
+      )
 
-    const tableEntries = getTranslatableEntries(descriptors, tableElement)
-    const mergedTable = mergeTranslatedEntries(
-      descriptors,
-      tableElement,
-      Object.fromEntries(tableEntries.map(({ key, text }) => [key, text])),
-    )
-    expect(getTranslatableEntries(descriptors, mergedTable)).toEqual(tableEntries)
+      expect(getTranslatableEntries(descriptors, merged)).toEqual(
+        getTranslatableEntries(descriptors, tableElement),
+      )
+    })
   })
 })

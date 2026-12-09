@@ -2,10 +2,10 @@ import {
   type MergeTranslatableDataContext,
   type MergeTranslatedEntriesContext,
   type TranslatableEntry,
-  type TranslatedEntries,
+  type TranslationsByEntryKey,
   mergeTranslatedText,
   textFromTextData,
-  translatableEntry,
+  entriesForText,
   translatablePropKey,
 } from '@makeswift/controls'
 import {
@@ -23,12 +23,6 @@ import {
 } from '../../controls/visitors/translated-entries-visitors'
 import { isLegacyDescriptor, type LegacyDescriptor } from '../../prop-controllers/descriptors'
 
-/**
- * Lists every piece of translatable text in an element tree as a flat entry
- * with a stable key and a format (`plain` or `html`).
- *
- * Elements nested in slots are listed too, under their own element keys.
- */
 export function getTranslatableEntries(
   descriptors: DescriptorsByComponentType,
   elementTree: Documents.Element,
@@ -66,33 +60,24 @@ function getLegacyTranslatableEntries(
   switch (descriptor.type) {
     case PropControllerTypes.TextInput:
     case PropControllerTypes.TextArea:
-      return translatableEntry(key, textFromTextData(data), 'plain')
+      return entriesForText(key, textFromTextData(data), 'plain')
 
     default:
       return []
   }
 }
 
-/**
- * Merges translations, keyed by `TranslatableEntry` key, into an element tree.
- *
- * Every element is visited, including elements nested in slots of list and
- * group items. A key missing from `translations` keeps its source text without
- * affecting other entries, and keys that match no entry are ignored. Elements
- * whose type has no descriptors are kept as they are.
- */
 export function mergeTranslatedEntries(
   descriptors: DescriptorsByComponentType,
   elementTree: Documents.Element,
-  translations: TranslatedEntries,
+  translations: TranslationsByEntryKey,
 ): Documents.Element {
   const context: MergeTranslatedEntriesContext = {
     translations,
     mergeTranslatedEntries: mergeElement,
   }
 
-  // legacy Grid data reaches its child elements through this context
-  const legacyContext: MergeTranslatableDataContext = {
+  const legacyGridMergeContext: MergeTranslatableDataContext = {
     translatedData: {},
     mergeTranslatedData: mergeElement,
   }
@@ -131,7 +116,10 @@ export function mergeTranslatedEntries(
         return mergeTranslatedText(data, key, translations)
 
       case PropControllerTypes.Grid:
-        return mergeGridPropControllerTranslatedData(data as GridPropControllerData, legacyContext)
+        return mergeGridPropControllerTranslatedData(
+          data as GridPropControllerData,
+          legacyGridMergeContext,
+        )
 
       default:
         return data

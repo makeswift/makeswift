@@ -1,6 +1,6 @@
 import {
-  translatableEntry,
-  translatableEntryKey,
+  entriesForText,
+  nestedEntryKey,
   type TranslatableEntry,
 } from '../../translations/entries'
 
@@ -36,18 +36,8 @@ import { ControlDefinitionVisitor } from './definition-visitor'
 
 type Entries = TranslatableEntry[]
 
-const none: Entries = []
+const noEntries: Entries = []
 
-/**
- * Lists the translatable text in a prop's data as flat, typed entries.
- *
- * Every visit takes `(def, data, key)`, where `key` is the entry key of the
- * data being visited. Each control decides explicitly whether it holds text:
- * a control that adds no entries returns `[]`.
- *
- * Slots return no entries: the elements inside a slot are elements of their
- * own, with their own keys, and are reached by traversing the element tree.
- */
 abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entries> {
   abstract visitRichTextV2(
     def: RichTextDefinition<unknown, any>,
@@ -56,27 +46,27 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
   ): Entries
 
   visitCode(_def: CodeDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitCheckbox(_def: CheckboxDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitColor(_def: ColorDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitCombobox(_def: ComboboxDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitFont(_def: FontDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitGallery(_def: unstable_GalleryDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitGroup(
@@ -84,16 +74,12 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<GroupDefinition> | undefined,
     key: string,
   ): Entries {
-    if (data == null) return none
+    if (data == null) return noEntries
 
     const propsData = GroupDefinition.propsData(data)
 
     return Object.entries(def.propDefs).flatMap(([propName, propDef]) =>
-      propDef.accept(
-        this,
-        propsData[propName],
-        translatableEntryKey(key, propName),
-      ),
+      propDef.accept(this, propsData[propName], nestedEntryKey(key, propName)),
     )
   }
 
@@ -102,21 +88,21 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<unstable_HtmlTextDefinition> | undefined,
     key: string,
   ): Entries {
-    return translatableEntry(key, def.fromData(data), 'html')
+    return entriesForText(key, def.fromData(data), 'html')
   }
 
   visitIconRadioGroup<C extends IconRadioGroupConfig>(
     _def: IconRadioGroupDefinition<C>,
   ): Entries {
-    return none
+    return noEntries
   }
 
   visitImage<C extends ImageConfig>(_def: ImageDefinition<C>): Entries {
-    return none
+    return noEntries
   }
 
   visitLink(_def: LinkDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitList(
@@ -124,27 +110,27 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<ListDefinition> | undefined,
     key: string,
   ): Entries {
-    if (data == null) return none
+    if (data == null) return noEntries
 
     return data.flatMap((item) =>
-      def.itemDef.accept(this, item.value, translatableEntryKey(key, item.id)),
+      def.itemDef.accept(this, item.value, nestedEntryKey(key, item.id)),
     )
   }
 
   visitNumber(_def: NumberDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitSlider(_def: SliderDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitRichTextV1(_def: RichTextV1Definition<unknown, any>): Entries {
-    return none
+    return noEntries
   }
 
   visitSelect<C extends SelectConfig>(_def: SelectDefinition<C>): Entries {
-    return none
+    return noEntries
   }
 
   visitShape(
@@ -152,23 +138,23 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<ShapeDefinition> | undefined,
     key: string,
   ): Entries {
-    if (data == null) return none
+    if (data == null) return noEntries
 
     return Object.entries(def.keyDefs).flatMap(([propName, propDef]) =>
-      propDef.accept(this, data[propName], translatableEntryKey(key, propName)),
+      propDef.accept(this, data[propName], nestedEntryKey(key, propName)),
     )
   }
 
   visitSlot<RuntimeNode>(_def: SlotDefinition<RuntimeNode>): Entries {
-    return none
+    return noEntries
   }
 
   visitStyleV1(_def: StyleDefinition): Entries {
-    return none
+    return noEntries
   }
 
   visitStyleV2(_def: StyleV2Definition<ControlDefinition, unknown>): Entries {
-    return none
+    return noEntries
   }
 
   visitTextArea(
@@ -176,7 +162,7 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<TextAreaDefinition> | undefined,
     key: string,
   ): Entries {
-    return translatableEntry(key, def.fromData(data), 'plain')
+    return entriesForText(key, def.fromData(data), 'plain')
   }
 
   visitTextInput(
@@ -184,11 +170,11 @@ abstract class TranslatableEntriesVisitor extends ControlDefinitionVisitor<Entri
     data: DataType<TextInputDefinition> | undefined,
     key: string,
   ): Entries {
-    return translatableEntry(key, def.fromData(data), 'plain')
+    return entriesForText(key, def.fromData(data), 'plain')
   }
 
   visitTypography(_def: unstable_TypographyDefinition): Entries {
-    return none
+    return noEntries
   }
 }
 

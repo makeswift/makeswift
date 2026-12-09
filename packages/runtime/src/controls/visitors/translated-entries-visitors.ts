@@ -2,25 +2,42 @@ import {
   type Data,
   type DataType,
   type TranslatableEntry,
+  type TranslationsByEntryKey,
   MergeTranslatedEntriesVisitor,
   TranslatableEntriesVisitor,
-  isTranslatableText,
-  lookupTranslatedEntry,
-  translatableEntryKey,
+  entriesForText,
+  isNonBlankText,
+  nestedEntryKey,
+  translationForKey,
 } from '@makeswift/controls'
 
 import { RichTextV2Definition } from '../rich-text-v2'
 import { RichTextTranslationDto } from '../rich-text-v2/translations/translations-core'
 import { mergeRichTextV2TranslatedData } from './merge-translations-visitor'
 
-function richTextBlocks(
+function htmlByBlockPath(
   def: RichTextV2Definition,
   data: DataType<RichTextV2Definition>,
 ): RichTextTranslationDto {
   return def.getTranslatableData(data) as RichTextTranslationDto
 }
 
-/** Rich-text v2 emits one `html` entry per block, keyed by the block path. */
+function translatedHtmlByBlockPath(
+  sourceHtmlByBlockPath: RichTextTranslationDto,
+  key: string,
+  translations: TranslationsByEntryKey,
+): RichTextTranslationDto {
+  const translatedBlocks: RichTextTranslationDto = {}
+
+  for (const [blockPath, sourceHtml] of Object.entries(sourceHtmlByBlockPath)) {
+    if (!isNonBlankText(sourceHtml)) continue
+    const translation = translationForKey(translations, nestedEntryKey(key, blockPath))
+    if (translation !== undefined) translatedBlocks[blockPath] = translation
+  }
+
+  return translatedBlocks
+}
+
 export class ReactTranslatableEntriesVisitor extends TranslatableEntriesVisitor {
   visitRichTextV2(
     def: RichTextV2Definition,
@@ -29,18 +46,12 @@ export class ReactTranslatableEntriesVisitor extends TranslatableEntriesVisitor 
   ): TranslatableEntry[] {
     if (data == null) return []
 
-    return Object.entries(richTextBlocks(def, data)).flatMap(([blockPath, html]) =>
-      isTranslatableText(html)
-        ? [{ key: translatableEntryKey(key, blockPath), text: html, format: 'html' as const }]
-        : [],
+    return Object.entries(htmlByBlockPath(def, data)).flatMap(([blockPath, html]) =>
+      entriesForText(nestedEntryKey(key, blockPath), html, 'html'),
     )
   }
 }
 
-/**
- * Rich-text v2 merges each block independently: a block with no translation
- * keeps its source text.
- */
 export class ReactMergeTranslatedEntriesVisitor extends MergeTranslatedEntriesVisitor {
   visitRichTextV2(
     def: RichTextV2Definition,
@@ -49,16 +60,11 @@ export class ReactMergeTranslatedEntriesVisitor extends MergeTranslatedEntriesVi
   ): Data {
     if (data == null) return data
 
-    const translatedBlocks: RichTextTranslationDto = {}
-
-    for (const [blockPath, html] of Object.entries(richTextBlocks(def, data))) {
-      if (!isTranslatableText(html)) continue
-      const translation = lookupTranslatedEntry(
-        this.ctx.translations,
-        translatableEntryKey(key, blockPath),
-      )
-      if (translation !== undefined) translatedBlocks[blockPath] = translation
-    }
+    const translatedBlocks = translatedHtmlByBlockPath(
+      htmlByBlockPath(def, data),
+      key,
+      this.ctx.translations,
+    )
 
     if (Object.keys(translatedBlocks).length === 0) return data
 
