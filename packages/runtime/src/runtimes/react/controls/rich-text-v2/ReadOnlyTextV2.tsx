@@ -2,7 +2,7 @@ import { type ReactNode, type ForwardedRef, forwardRef, useMemo } from 'react'
 import { type Descendant, type Element, type Text } from 'slate'
 import { type RenderElementProps, type RenderLeafProps } from 'slate-react'
 
-import { type ConfigType } from '@makeswift/controls'
+import { type ConfigType, Slate } from '@makeswift/controls'
 
 import {
   type RichTextDataV2,
@@ -139,6 +139,7 @@ function ElementComponent({
     return (
       <Descendants
         descendants={props.element.children}
+        isInlineParent={Slate.isInline(props.element)}
         plugins={plugins}
         pathComponents={pathComponents}
         parentStylesheetKey={parentStylesheetKey}
@@ -182,17 +183,30 @@ function isText(node: Descendant): node is Text {
   return false
 }
 
+// checks if text leafs are empty usings slate's Node.string(node) === ''
+// checks elements are empty by recursively checking its children
+function isEmpty(node: Descendant): boolean {
+  return isText(node) ? node.text === '' : node.children.every(isEmpty)
+}
+
 function Descendants({
   pathComponents,
   parentStylesheetKey,
   descendants,
   plugins,
+  isInlineParent = false,
 }: {
   pathComponents: string[]
   parentStylesheetKey: string
   plugins: RichTextV2Plugin[]
   descendants: Descendant[]
+  isInlineParent?: boolean
 }) {
+  // checks if an empty block ends with a text node, and if true appends <br> to the block
+  // to render as one line of whitespace
+  const lastChild = descendants[descendants.length - 1]
+  const hasLineBreak =
+    !isInlineParent && lastChild != null && isText(lastChild) && descendants.every(isEmpty)
   return (
     <>
       {descendants.map((descendant, index) => {
@@ -219,6 +233,7 @@ function Descendants({
           />
         )
       })}
+      {hasLineBreak && <br />}
     </>
   )
 }
