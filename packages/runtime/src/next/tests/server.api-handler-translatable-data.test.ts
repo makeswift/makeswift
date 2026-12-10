@@ -46,7 +46,7 @@ describe('MakeswiftApiHandler', () => {
       },
     )
 
-    test('returns translatable data for the given element tree', async () => {
+    test('returns the translatable entries of the given element tree', async () => {
       // Arrange
       const { testApiRequest } = fixture()
 
@@ -61,7 +61,7 @@ describe('MakeswiftApiHandler', () => {
 
       // Assert
       expect(statusCode).toBe(200)
-      expect(await jsonBody).toMatchSnapshot('translatable data')
+      expect(await jsonBody).toMatchSnapshot('translatable entries')
     })
   })
 })

@@ -4,7 +4,7 @@ import { mapValues } from '../../lib/functional'
 import { StableValue } from '../../lib/stable-value'
 import { safeParse, type ParseResult } from '../../lib/zod'
 
-import { ControlDataTypeKey, type Data } from '../../common'
+import { ControlDataTypeKey } from '../../common'
 import { type CopyContext } from '../../context'
 import { type IntrospectionTarget } from '../../introspection'
 import { type ResourceResolver } from '../../resources/resolver'
@@ -233,16 +233,6 @@ class Definition<C extends Config> extends ControlDefinition<
       mapValues(this.propDefs, (def, key) =>
         def.copyData(propsData[key], context),
       ),
-    )
-  }
-
-  getTranslatableData(data: DataType<C> | undefined): Data {
-    if (data == null) return null
-
-    const propsData = Definition.propsData(data)
-
-    return mapValues(this.propDefs, (def, key) =>
-      def.getTranslatableData(propsData[key]),
     )
   }
 

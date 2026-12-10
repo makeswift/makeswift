@@ -1,7 +1,7 @@
 import { apiRequestFixtures } from './test-utils'
 
 import { elementTree } from './__fixtures__/element-tree'
-import { translatedData } from './__fixtures__/translated-data'
+import { translations } from './__fixtures__/translated-data'
 
 const PATH = '/api/makeswift/merge-translated-data'
 
@@ -20,7 +20,7 @@ describe('MakeswiftApiHandler', () => {
         method: 'POST',
         path: PATH,
         body: {
-          translatedData: {},
+          translations: {},
           elementTree: {},
         },
       })
@@ -30,8 +30,8 @@ describe('MakeswiftApiHandler', () => {
     })
 
     test.each([
-      { body: {}, message: 'translatedData must be defined' },
-      { body: { translatedData: {} }, message: 'elementTree must be defined' },
+      { body: {}, message: 'translations must be defined' },
+      { body: { translations: {} }, message: 'elementTree must be defined' },
     ])('returns 400 on missing arguments ($message)', async ({ body, message }) => {
       // Arrange
       const { testApiRequest } = fixture()
@@ -48,7 +48,7 @@ describe('MakeswiftApiHandler', () => {
       expect(await jsonBody).toEqual({ message })
     })
 
-    test('returns translatable data for the given element tree', async () => {
+    test('returns the element tree with the translations merged', async () => {
       // Arrange
       const { testApiRequest } = fixture()
 
@@ -57,7 +57,7 @@ describe('MakeswiftApiHandler', () => {
         method: 'POST',
         path: PATH,
         body: {
-          translatedData,
+          translations,
           elementTree,
         },
       })
