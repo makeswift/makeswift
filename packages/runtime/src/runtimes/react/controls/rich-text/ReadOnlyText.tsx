@@ -97,7 +97,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <code>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </code>
       )
 
@@ -105,7 +105,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <sup>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </sup>
       )
 
@@ -113,7 +113,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <sub>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </sub>
       )
 
@@ -121,7 +121,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <Link className={linkClassName} link={descendant.link ?? undefined}>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </Link>
       )
   }
@@ -264,7 +264,22 @@ export function BlockElement({ descendant }: BlockProps) {
   }
 }
 
-function Descendants({ descendants }: { descendants: Descendant[] }) {
+function Descendants({
+  descendants,
+  isInlineParent = false,
+}: {
+  descendants: Descendant[]
+  isInlineParent?: boolean
+}) {
+  const lastChild = descendants[descendants.length - 1]
+  // checks if an empty block ends with a text node, and if true appends <br> to the block
+  // to render as one line of whitespace
+  const hasLineBreak =
+    !isInlineParent &&
+    lastChild != null &&
+    Slate.isText(lastChild) &&
+    descendants.every(d => getTextByDescendant(d) === '')
+
   return (
     <>
       {descendants.map((descendant, index) => {
@@ -296,6 +311,7 @@ function Descendants({ descendants }: { descendants: Descendant[] }) {
             return null
         }
       })}
+      {hasLineBreak && <br />}
     </>
   )
 }
