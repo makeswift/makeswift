@@ -128,7 +128,7 @@ describe('read-only text: zero-width line break for empty blocks', () => {
     'an empty %s inside an empty paragraph gets no <br>; the paragraph does',
     async type => {
       await expectBrParents(
-        // The first paragraph has text, so the value does not render the placeholder
+        // The first paragraph has text, so the value does not render the prefill "Write some text..."
         richText([
           { type: BlockType.Paragraph, children: [{ text: 'One' }] },
           {
@@ -145,7 +145,7 @@ describe('read-only text: zero-width line break for empty blocks', () => {
     'an empty %s inside an empty list-item-child gets no <br>; the list-item-child does',
     async type => {
       await expectBrParents(
-        // The first list-item-child has text, so the value does not render the placeholder
+        // The first list-item-child has text, so the value does not render the prefill
         richText([
           { type: BlockType.ListItemChild, children: [{ text: 'One' }] },
           {

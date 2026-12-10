@@ -1,0 +1,4311 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks a value with only empty paragraphs gets one <br> per paragraph block: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks a value with only empty paragraphs gets one <br> per paragraph block: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty blockquote block between text ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+.ms-1eiegfw {
+  padding: 0.5em 10px;
+  font-size: 1.25em;
+  font-weight: 300;
+  border-left: 5px solid rgba(0, 0, 0, 0.1);
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <blockquote
+      class="ms-uzmyvo ms-1eiegfw"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </blockquote>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        Two
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty blockquote block between text ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "blockquote",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "Two",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty code inside an empty list-item-child gets no <br>; the list-item-child does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <code>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </code>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty code inside an empty list-item-child gets no <br>; the list-item-child does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "code",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty code inside an empty paragraph gets no <br>; the paragraph does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <code>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </code>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty code inside an empty paragraph gets no <br>; the paragraph does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "code",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty heading-one block between text ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <h1
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </h1>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        Two
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty heading-one block between text ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "heading-one",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "Two",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty heading-six block between text ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <h6
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </h6>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        Two
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty heading-six block between text ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "heading-six",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "Two",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty item in a valid list gets a <br> in its list-item-child only: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <ol
+      class="ms-uzmyvo"
+      style="list-style-position: inside;"
+    >
+      <li
+        class="ms-uzmyvo"
+      >
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            A
+          </span>
+        </span>
+      </li>
+      <li
+        class="ms-uzmyvo"
+      >
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            ﻿
+          </span>
+          <br />
+        </span>
+      </li>
+      <li
+        class="ms-uzmyvo"
+      >
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            C
+          </span>
+        </span>
+      </li>
+    </ol>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty item in a valid list gets a <br> in its list-item-child only: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "A",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                            ],
+                            "object": "block",
+                            "type": "list-item",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                            ],
+                            "object": "block",
+                            "type": "list-item",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "C",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                            ],
+                            "object": "block",
+                            "type": "list-item",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "ordered-list",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty link inside an empty list-item-child gets no <br>; the list-item-child does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+.ms-1fa0n4z {
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="#"
+      >
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty link inside an empty list-item-child gets no <br>; the list-item-child does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": undefined,
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty link inside an empty paragraph gets no <br>; the paragraph does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+.ms-1fa0n4z {
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="#"
+      >
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty link inside an empty paragraph gets no <br>; the paragraph does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": undefined,
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty list-item-child among siblings in one list-item ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <ul
+      class="ms-uzmyvo"
+      style="list-style-position: inside;"
+    >
+      <li
+        class="ms-uzmyvo"
+      >
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            First
+          </span>
+        </span>
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            ﻿
+          </span>
+          <br />
+        </span>
+        <span
+          class="ms-uzmyvo"
+        >
+          <span
+            class="ms-fxasij"
+          >
+            Second
+          </span>
+        </span>
+      </li>
+    </ul>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty list-item-child among siblings in one list-item ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "First",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                              {
+                                "data": {},
+                                "nodes": [
+                                  {
+                                    "marks": [],
+                                    "object": "text",
+                                    "text": "Second",
+                                  },
+                                ],
+                                "object": "block",
+                                "type": "list-item-child",
+                              },
+                            ],
+                            "object": "block",
+                            "type": "list-item",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "unordered-list",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty paragraph block between text ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        Two
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty paragraph block between text ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "Two",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty subscript inside an empty list-item-child gets no <br>; the list-item-child does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <sub>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </sub>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty subscript inside an empty list-item-child gets no <br>; the list-item-child does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "subscript",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty subscript inside an empty paragraph gets no <br>; the paragraph does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <sub>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </sub>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty subscript inside an empty paragraph gets no <br>; the paragraph does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "subscript",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty superscript inside an empty list-item-child gets no <br>; the list-item-child does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <sup>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </sup>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty superscript inside an empty list-item-child gets no <br>; the list-item-child does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "superscript",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty superscript inside an empty paragraph gets no <br>; the paragraph does: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <sup>
+        <span
+          class="ms-fxasij"
+        >
+          ﻿
+        </span>
+      </sup>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty superscript inside an empty paragraph gets no <br>; the paragraph does: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {},
+                            "nodes": [
+                              {
+                                "marks": [],
+                                "object": "text",
+                                "text": "",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "superscript",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty value shows the placeholder with no <br>: resolvedValue 1`] = `
+.ms-1uc9xwq {
+  display: inline-block;
+  width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  opacity: 0.333;
+  vertical-align: text-top;
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-1uc9xwq"
+    >
+      Write some text...
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks an empty value shows the placeholder with no <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks each empty root-level list-item-child ends with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        First
+      </span>
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </span>
+    <span
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        Second
+      </span>
+    </span>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks each empty root-level list-item-child ends with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "First",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "Second",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "list-item-child",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks legacy blocks with no child nodes render as empty blocks with a <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        One
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <br />
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks legacy blocks with no child nodes render as empty blocks with a <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "One",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": undefined,
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks paragraphs with links and empty text around them get no <br>: resolvedValue 1`] = `
+.ms-uzmyvo {
+  margin: 0;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-uzmyvo {
+    text-align: left;
+  }
+}
+
+.ms-1fa0n4z {
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+
+@media only screen and (min-width: 769px) {
+  .ms-1rv7qez {
+    color: hsla(238, 87%, 49%, 1);
+    font-family: "Lato";
+    font-size: 16px;
+  }
+}
+
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+  .ms-1rv7qez {
+    color: hsla(238, 87%, 49%, 1);
+    font-family: "Lato";
+    font-size: 16px;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  .ms-1rv7qez {
+    color: hsla(238, 87%, 49%, 1);
+    font-family: "Lato";
+    font-size: 16px;
+  }
+}
+
+
+NodeList [
+  <div
+    class=""
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="https://www.bigcommerce.com/adyen"
+        target="_blank"
+      >
+        <span
+          class="ms-1rv7qez"
+        >
+          Adyen
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="http://www.authorize.net/"
+        target="_blank"
+      >
+        <span
+          class="ms-1rv7qez"
+        >
+          Authorize.net
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="https://www.bigcommerce.com/bluesnap/"
+        target="_blank"
+      >
+        <span
+          class="ms-1rv7qez"
+        >
+          BlueSnap
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="https://support.bigcommerce.com/s/article/Connecting-with-Checkoutcom/"
+        target="_blank"
+      >
+        <span
+          class="ms-1rv7qez"
+        >
+          Checkout.com
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+    </p>
+    <p
+      class="ms-uzmyvo"
+    >
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="http://www.cybersource.com/"
+        target="_blank"
+      >
+        <span
+          class="ms-1rv7qez"
+        >
+          CyberSource Direct
+        </span>
+      </a>
+      <span
+        class="ms-fxasij"
+      >
+        ﻿
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text, V1 data: zero-width line break for empty blocks paragraphs with links and empty text around them get no <br>: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "annotations": undefined,
+                  "data": undefined,
+                  "document": {
+                    "data": undefined,
+                    "nodes": [
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {
+                              "payload": {
+                                "openInNewTab": true,
+                                "url": "https://www.bigcommerce.com/adyen",
+                              },
+                              "type": "OPEN_URL",
+                            },
+                            "nodes": [
+                              {
+                                "marks": [
+                                  {
+                                    "data": {
+                                      "value": {
+                                        "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+                                        "style": [
+                                          {
+                                            "deviceId": "desktop",
+                                            "value": {
+                                              "color": {
+                                                "alpha": 1,
+                                                "swatchId": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                    "object": "mark",
+                                    "type": "typography",
+                                  },
+                                ],
+                                "object": "text",
+                                "text": "Adyen",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {
+                              "payload": {
+                                "openInNewTab": true,
+                                "url": "http://www.authorize.net/",
+                              },
+                              "type": "OPEN_URL",
+                            },
+                            "nodes": [
+                              {
+                                "marks": [
+                                  {
+                                    "data": {
+                                      "value": {
+                                        "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+                                        "style": [
+                                          {
+                                            "deviceId": "desktop",
+                                            "value": {
+                                              "color": {
+                                                "alpha": 1,
+                                                "swatchId": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                    "object": "mark",
+                                    "type": "typography",
+                                  },
+                                ],
+                                "object": "text",
+                                "text": "Authorize.net",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {
+                              "payload": {
+                                "openInNewTab": true,
+                                "url": "https://www.bigcommerce.com/bluesnap/",
+                              },
+                              "type": "OPEN_URL",
+                            },
+                            "nodes": [
+                              {
+                                "marks": [
+                                  {
+                                    "data": {
+                                      "value": {
+                                        "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+                                        "style": [
+                                          {
+                                            "deviceId": "desktop",
+                                            "value": {
+                                              "color": {
+                                                "alpha": 1,
+                                                "swatchId": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                    "object": "mark",
+                                    "type": "typography",
+                                  },
+                                ],
+                                "object": "text",
+                                "text": "BlueSnap",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {
+                              "payload": {
+                                "openInNewTab": true,
+                                "url": "https://support.bigcommerce.com/s/article/Connecting-with-Checkoutcom/",
+                              },
+                              "type": "OPEN_URL",
+                            },
+                            "nodes": [
+                              {
+                                "marks": [
+                                  {
+                                    "data": {
+                                      "value": {
+                                        "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+                                        "style": [
+                                          {
+                                            "deviceId": "desktop",
+                                            "value": {
+                                              "color": {
+                                                "alpha": 1,
+                                                "swatchId": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                    "object": "mark",
+                                    "type": "typography",
+                                  },
+                                ],
+                                "object": "text",
+                                "text": "Checkout.com",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                      {
+                        "data": {},
+                        "nodes": [
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                          {
+                            "data": {
+                              "payload": {
+                                "openInNewTab": true,
+                                "url": "http://www.cybersource.com/",
+                              },
+                              "type": "OPEN_URL",
+                            },
+                            "nodes": [
+                              {
+                                "marks": [
+                                  {
+                                    "data": {
+                                      "value": {
+                                        "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+                                        "style": [
+                                          {
+                                            "deviceId": "desktop",
+                                            "value": {
+                                              "color": {
+                                                "alpha": 1,
+                                                "swatchId": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                    "object": "mark",
+                                    "type": "typography",
+                                  },
+                                ],
+                                "object": "text",
+                                "text": "CyberSource Direct",
+                              },
+                            ],
+                            "object": "inline",
+                            "type": "link",
+                          },
+                          {
+                            "marks": [],
+                            "object": "text",
+                            "text": "",
+                          },
+                        ],
+                        "object": "block",
+                        "type": "paragraph",
+                      },
+                    ],
+                    "object": "document",
+                  },
+                  "object": "value",
+                  "selection": undefined,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
