@@ -1,13 +1,16 @@
 import escapeHtml from 'escape-html'
 import { Descendant, Editor, Text } from 'slate'
 
-import { type TranslationDto, Slate } from '@makeswift/controls'
+import { Slate } from '@makeswift/controls'
 
 import { RichTextV2Plugin } from '../plugin'
 import { InlineType } from '../../../slate/types'
 import { createEditorWithPlugins, pathToString, RichTextTranslationDto } from './translations-core'
 
-function getDescendantTranslatableData(descendant: Descendant, path: number[]): TranslationDto {
+function getDescendantTranslatableData(
+  descendant: Descendant,
+  path: number[],
+): RichTextTranslationDto {
   if (Text.isText(descendant)) {
     return {}
   }

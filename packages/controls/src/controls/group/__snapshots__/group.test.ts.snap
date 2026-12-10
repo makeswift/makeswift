@@ -28,27 +28,6 @@ exports[`Group Group data gracefully handles missing/extra props fromData 1`] = 
 }
 `;
 
-exports[`Group Group data gracefully handles missing/extra props getTranslatableData 1`] = `
-{
-  "color": null,
-  "link": null,
-  "list": null,
-  "text": "Hello world",
-}
-`;
-
-exports[`Group Group data gracefully handles missing/extra props mergeTranslatedData 1`] = `
-{
-  "color": {
-    "alpha": 1,
-    "swatchId": "[swatch-id]",
-  },
-  "link": undefined,
-  "list": undefined,
-  "text": "Hello world",
-}
-`;
-
 exports[`Group Group data gracefully handles missing/extra props toData 1`] = `
 {
   "@@makeswift/type": "group::v1",
@@ -105,27 +84,6 @@ exports[`Group Group versioned data is gracefully handles missing/extra props fr
     "alpha": 1,
     "swatchId": "[swatch-id]",
     "type": "swatch",
-  },
-  "link": undefined,
-  "list": undefined,
-  "text": "Hello world",
-}
-`;
-
-exports[`Group Group versioned data is gracefully handles missing/extra props getTranslatableData 1`] = `
-{
-  "color": null,
-  "link": null,
-  "list": null,
-  "text": "Hello world",
-}
-`;
-
-exports[`Group Group versioned data is gracefully handles missing/extra props mergeTranslatedData 1`] = `
-{
-  "color": {
-    "alpha": 1,
-    "swatchId": "[swatch-id]",
   },
   "link": undefined,
   "list": undefined,

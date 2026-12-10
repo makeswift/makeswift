@@ -11,6 +11,7 @@ import {
   unstable_HtmlText,
 } from '../../controls'
 import * as RichTextFixture from '../../controls/rich-text-v2/__tests__/fixtures/simple'
+import { htmlByBlockPath } from '../../controls/rich-text-v2/translations/blocks'
 import { registerComponent } from '../actions/internal/read-only-actions'
 import { ComponentIcon } from '../modules/components-meta'
 import {
@@ -19,8 +20,6 @@ import {
   type Element,
   type ElementData,
 } from '../read-only-state'
-import { getTranslatableContent } from '../translations/get'
-import { mergeTranslatedContent } from '../translations/merge'
 import { getTranslatableEntries, mergeTranslatedEntries } from '../translations/entries'
 import { createReadOnlyTestStore } from './test-store'
 
@@ -67,8 +66,7 @@ function createDescriptors() {
 
 const descriptors = createDescriptors()
 
-const richTextBlocks = (data: unknown) =>
-  RichText().getTranslatableData(data as any) as Record<string, string>
+const richTextBlocks = (data: unknown) => htmlByBlockPath(RichText(), data as any)
 const sourceBlocks = richTextBlocks(RichTextFixture.sourceElementTree)
 const translatedBlocks = richTextBlocks(RichTextFixture.targetElementTree)
 
@@ -302,17 +300,6 @@ describe('getTranslatableEntries', () => {
       { key: 'set:text', text: 'Hello', format: 'plain' },
     ])
   })
-
-  test('lists the props getTranslatableContent reports, except props whose text is in slot elements', () => {
-    const tree = root([bannerElement, pricingElement, tableElement, label('plain', 'Plain')])
-
-    const contentProps = Object.keys(getTranslatableContent(descriptors, tree)).sort()
-    const entryProps = [
-      ...new Set(getTranslatableEntries(descriptors, tree).map(({ key }) => key.split('/')[0])),
-    ].sort()
-
-    expect(entryProps).toEqual(contentProps.filter(prop => prop !== 'table:rows'))
-  })
 })
 
 describe('mergeTranslatedEntries', () => {
@@ -463,14 +450,6 @@ describe('mergeTranslatedEntries', () => {
         'cell-4-label:text': { text: '75 kr.', format: 'plain' },
       })
     })
-
-    test('mergeTranslatedContent leaves the same elements untranslated', () => {
-      const merged = mergeTranslatedContent(descriptors, tableElement, {
-        'cell-1-label:text': textInputData('Navn'),
-      })
-
-      expect(merged).toEqual(tableElement)
-    })
   })
 
   describe('rich text', () => {
@@ -489,6 +468,22 @@ describe('mergeTranslatedEntries', () => {
             { text: sourceBlocks[blockPath], format: 'html' },
           ]),
         ),
+      })
+    })
+
+    test('keeps the inline markup of untranslated blocks when other blocks are translated', () => {
+      const [markupBlock, markupHtml] = Object.entries(sourceBlocks).find(([, html]) =>
+        html.includes('<code key='),
+      )!
+      const plainBlock = Object.keys(sourceBlocks).find(blockPath => blockPath !== markupBlock)!
+
+      const merged = mergeTranslatedEntries(descriptors, richTextElement('rich'), {
+        [`rich:text/${plainBlock}`]: 'Uno',
+      })
+
+      expect(entriesByKey(merged)[`rich:text/${markupBlock}`]).toEqual({
+        text: markupHtml,
+        format: 'html',
       })
     })
 

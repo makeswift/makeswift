@@ -104,7 +104,7 @@ export {
   gridPropControllerDataSchema,
   getGridPropControllerDataGridData,
   createGridPropControllerDataFromGridData,
-  mergeGridPropControllerTranslatedData,
+  mapGridPropControllerElements,
   getGridPropControllerElementChildren,
   copyGridPropControllerData,
   getGridPropControllerGetElementPath,

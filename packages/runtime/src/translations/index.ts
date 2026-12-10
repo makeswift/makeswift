@@ -1,5 +1,3 @@
-export { getTranslatableContent } from '../state/translations/get'
-export { mergeTranslatedContent } from '../state/translations/merge'
 export { getTranslatableEntries, mergeTranslatedEntries } from '../state/translations/entries'
 export type {
   DescriptorsByComponentType,
@@ -7,8 +5,7 @@ export type {
 } from '../state/modules/prop-controller-descriptors'
 export type { ElementData, Data, Element } from '../state/read-only-state'
 export type {
-  TranslationDto,
   TranslatableEntry,
   TranslatableEntryFormat,
   TranslationsByEntryKey,
-} from '@makeswift/controls'
+} from '../state/translations/entries'

@@ -3,11 +3,7 @@ import { z } from 'zod'
 
 import { safeParse, type ParseResult } from '../../lib/zod'
 
-import {
-  AcceptedTextDataTypes,
-  ControlDataTypeKey,
-  type Data,
-} from '../../common'
+import { AcceptedTextDataTypes, ControlDataTypeKey } from '../../common'
 import { TextDataTypes } from '../../common/data-types'
 import { type CopyContext } from '../../context'
 import { type DeserializedRecord } from '../../serialization'
@@ -175,10 +171,6 @@ class Definition<C extends Config> extends ControlDefinition<
     data: DataType<C> | undefined,
     _context: CopyContext,
   ): DataType<C> | undefined {
-    return data
-  }
-
-  getTranslatableData(data: DataType<C> | undefined): Data {
     return data
   }
 

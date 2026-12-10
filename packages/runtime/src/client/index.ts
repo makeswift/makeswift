@@ -34,13 +34,16 @@ import { type ReactRuntimeCore } from '../runtimes/react/react-runtime-core'
 import {
   type Element,
   type ElementData,
-  type Data,
   getPropControllerDescriptors,
   isElementReference,
 } from '../state/read-only-state'
 
-import { mergeTranslatedContent } from '../state/translations/merge'
-import { getTranslatableContent } from '../state/translations/get'
+import {
+  getTranslatableEntries,
+  mergeTranslatedEntries,
+  type TranslatableEntry,
+  type TranslationsByEntryKey,
+} from '../state/translations/entries'
 
 import { deterministicUUID } from '../utils/deterministic-uuid'
 import { toIterablePaginationResult } from '../utils/pagination'
@@ -792,12 +795,12 @@ export class MakeswiftClient extends MakeswiftRestAPIClient {
     }
   }
 
-  getTranslatableData(elementTree: ElementData): Record<string, Data> {
-    return getTranslatableContent(this.getElementDescriptors(), elementTree)
+  getTranslatableEntries(elementTree: Element): TranslatableEntry[] {
+    return getTranslatableEntries(this.getElementDescriptors(), elementTree)
   }
 
-  mergeTranslatedData(elementTree: ElementData, translatedData: Record<string, Data>): Element {
-    return mergeTranslatedContent(this.getElementDescriptors(), elementTree, translatedData)
+  mergeTranslatedEntries(elementTree: Element, translations: TranslationsByEntryKey): Element {
+    return mergeTranslatedEntries(this.getElementDescriptors(), elementTree, translations)
   }
 
   async readPreviewToken(token: string): Promise<PreviewTokenPayload | null> {

@@ -1,8 +1,8 @@
-import { type Data } from '../../state/read-only-state'
+import { type TranslatableEntry } from '../../state/translations/entries'
 import { MakeswiftClient } from '../../client'
 import { type ApiRequest, ApiResponse } from '../request-response'
 
-type TranslatableDataResult = { translatableData: Record<string, Data> }
+type TranslatableDataResult = { translatableEntries: TranslatableEntry[] }
 type TranslatableDataError = { message: string }
 
 export type TranslatableDataResponse = TranslatableDataResult | TranslatableDataError
@@ -20,8 +20,8 @@ export async function translatableDataHandler(
   }
 
   try {
-    let translatableData = client.getTranslatableData(elementTree)
-    return ApiResponse.json({ translatableData })
+    const translatableEntries = client.getTranslatableEntries(elementTree)
+    return ApiResponse.json({ translatableEntries })
   } catch (error) {
     return ApiResponse.json({ message: 'Failed to get translatable data.' }, { status: 500 })
   }

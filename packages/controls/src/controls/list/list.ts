@@ -5,7 +5,6 @@ import { Effects } from '../../lib/effects'
 import { StableValue } from '../../lib/stable-value'
 import { safeParse, type ParseResult } from '../../lib/zod'
 
-import { type Data } from '../../common'
 import { type CopyContext } from '../../context'
 import { type IntrospectionTarget } from '../../introspection'
 import { type ResourceResolver } from '../../resources/resolver'
@@ -166,16 +165,6 @@ class Definition<C extends Config> extends ControlDefinition<
       ...item,
       value: this.itemDef.copyData(item.value, context),
     }))
-  }
-
-  getTranslatableData(data: DataType<C> | undefined): Data {
-    if (data == null) return null
-    return Object.fromEntries(
-      data.map((item) => [
-        item.id,
-        this.itemDef.getTranslatableData(item.value),
-      ]),
-    )
   }
 
   resolveValueFromData(data: DataType<C>): ResolvedValueType<C> | undefined {
