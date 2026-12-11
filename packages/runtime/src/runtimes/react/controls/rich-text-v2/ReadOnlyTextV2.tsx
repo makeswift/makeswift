@@ -81,16 +81,19 @@ type LeafProps = {
   parentStylesheetKey: string
   leaf: Text
   plugins: RichTextV2Plugin[]
+  isTrailing?: boolean
 }
 
 export function LeafComponent({
   plugins,
   pathComponents,
   parentStylesheetKey,
+  isTrailing = false,
   ...props
 }: LeafProps) {
   function initialRenderLeaf({ leaf }: RenderLeafProps): ReactNode {
-    return <span className={leaf.className}>{leaf.text === '' ? '\uFEFF' : leaf.text}</span>
+    const text = leaf.text === '' ? '\uFEFF' : leaf.text
+    return <span className={leaf.className}>{isTrailing ? `${text}\n` : text}</span>
   }
 
   const renderLeaf = plugins.reduce(
@@ -207,6 +210,12 @@ function Descendants({
   const lastChild = descendants[descendants.length - 1]
   const hasLineBreak =
     !isInlineParent && lastChild != null && isText(lastChild) && descendants.every(isEmpty)
+    // Blocks ending with a newline are rendered with an newline in that text's leaf
+  const hasTrailingNewline =
+    !isInlineParent &&
+    lastChild != null &&
+    isText(lastChild) &&
+    (lastChild.text ?? '').endsWith('\n')
   return (
     <>
       {descendants.map((descendant, index) => {
@@ -217,6 +226,7 @@ function Descendants({
               key={index}
               plugins={plugins}
               leaf={descendant}
+              isTrailing={hasTrailingNewline && index === descendants.length - 1}
               parentStylesheetKey={parentStylesheetKey}
               pathComponents={descendantPathComponents}
             />

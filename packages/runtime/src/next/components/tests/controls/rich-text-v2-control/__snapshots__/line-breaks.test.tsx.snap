@@ -1,5 +1,927 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`read-only text: trailing newline at the end of a block a block whose last text ends with a newline gets one extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+
+
+      </span>
+    </p>
+    <p
+      class="ms-1azh6ix ms-je0jzm"
+    >
+      <span
+        class="ms-16krg8e"
+      >
+        B
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a block whose last text ends with a newline gets one extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A
+",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "B",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a code that is not the last child gets no extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+      </span>
+      <code>
+        <span
+          class="ms-ngb86t"
+        >
+          B
+
+        </span>
+      </code>
+      <span
+        class="ms-57jg1n"
+      >
+        ﻿
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a code that is not the last child gets no extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A",
+                        },
+                        {
+                          "children": [
+                            {
+                              "text": "B
+",
+                            },
+                          ],
+                          "type": "code",
+                        },
+                        {
+                          "text": "",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a link that is not the last child gets no extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+.ms-1fa0n4z {
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+      </span>
+      <a
+        class="ms-1fa0n4z"
+        href="#"
+      >
+        <span
+          class="ms-ngb86t"
+        >
+          B
+
+        </span>
+      </a>
+      <span
+        class="ms-57jg1n"
+      >
+        ﻿
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a link that is not the last child gets no extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A",
+                        },
+                        {
+                          "children": [
+                            {
+                              "text": "B
+",
+                            },
+                          ],
+                          "type": "link",
+                        },
+                        {
+                          "text": "",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a subscript that is not the last child gets no extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+      </span>
+      <sub>
+        <span
+          class="ms-ngb86t"
+        >
+          B
+
+        </span>
+      </sub>
+      <span
+        class="ms-57jg1n"
+      >
+        ﻿
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a subscript that is not the last child gets no extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A",
+                        },
+                        {
+                          "children": [
+                            {
+                              "text": "B
+",
+                            },
+                          ],
+                          "type": "subscript",
+                        },
+                        {
+                          "text": "",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a superscript that is not the last child gets no extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+      </span>
+      <sup>
+        <span
+          class="ms-ngb86t"
+        >
+          B
+
+        </span>
+      </sup>
+      <span
+        class="ms-57jg1n"
+      >
+        ﻿
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline at the end of a superscript that is not the last child gets no extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A",
+                        },
+                        {
+                          "children": [
+                            {
+                              "text": "B
+",
+                            },
+                          ],
+                          "type": "superscript",
+                        },
+                        {
+                          "text": "",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline inside the text gets no extra newline: resolvedValue 1`] = `
+.ms-1azh6ix {
+  margin: 0;
+}
+
+
+NodeList [
+  <div
+    style="position: relative; white-space: pre-wrap; word-wrap: break-word;"
+  >
+    <p
+      class="ms-1azh6ix ms-1j3t2r8"
+    >
+      <span
+        class="ms-h2ylxe"
+      >
+        A
+B
+      </span>
+    </p>
+  </div>,
+]
+`;
+
+exports[`read-only text: trailing newline at the end of a block a newline inside the text gets no extra newline: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {
+      "Swatch": [
+        {
+          "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+          "value": {
+            "__typename": "Swatch",
+            "hue": 238,
+            "id": "U3dhdGNoOmJkODYxMWM5LTNiZjItNDM3MS1iMmU4LTBmMmNlMDZjNDE1OA==",
+            "lightness": 49,
+            "saturation": 87,
+          },
+        },
+      ],
+      "Typography": [
+        {
+          "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+          "value": {
+            "__typename": "Typography",
+            "id": "VHlwb2dyYXBoeTowNGI4OTZlMC0wZWEyLTRkMTMtYmU3ZS0xYmY1M2VmMjBiZjc=",
+            "name": "Body",
+            "style": [
+              {
+                "deviceId": "desktop",
+                "value": {
+                  "color": null,
+                  "fontFamily": "Lato",
+                  "fontSize": {
+                    "unit": "px",
+                    "value": 16,
+                  },
+                  "fontWeight": null,
+                  "italic": null,
+                  "letterSpacing": null,
+                  "lineHeight": null,
+                  "strikethrough": null,
+                  "textAlign": null,
+                  "underline": null,
+                  "uppercase": null,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "descendants": [
+                    {
+                      "children": [
+                        {
+                          "text": "A
+B",
+                        },
+                      ],
+                      "type": "paragraph",
+                    },
+                  ],
+                  "key": "line-breaks-test",
+                  "type": "makeswift::controls::rich-text-v2",
+                  "version": 2,
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
 exports[`read-only text: zero-width line break for empty blocks a value with only empty paragraphs gets one <br> per paragraph block: resolvedValue 1`] = `
 .ms-1azh6ix {
   margin: 0;

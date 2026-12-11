@@ -36,6 +36,27 @@ async function expectBrParents(data: RichTextDTO, expected: string[]) {
   })
 }
 
+// Text of each `<p>`, with zero-width characters removed
+const paragraphTexts = (element: HTMLElement) =>
+  Array.from(element.querySelectorAll('p'), p => p.textContent?.replace(/\uFEFF/g, ''))
+
+async function expectParagraphTexts(data: RichTextDTO, expected: string[]) {
+  await testPageControlPropRendering(RichText(), {
+    // `toData` returns the V1 data as is, so this V2 value is not used
+    value: {
+      type: 'makeswift::controls::rich-text-v2',
+      version: 2,
+      descendants: [],
+      key: 'trailing-newline-v1-test',
+    },
+    toData: () => data,
+    cacheData: cacheData(),
+    action: async element => {
+      expect(paragraphTexts(element)).toEqual(expected)
+    },
+  })
+}
+
 describe('read-only text, V1 data: zero-width line break for empty blocks', () => {
   test('each empty root-level list-item-child ends with a <br>', async () => {
     await expectBrParents(
@@ -186,4 +207,38 @@ describe('read-only text, V1 data: zero-width line break for empty blocks', () =
   test('an empty value shows the placeholder with no <br>', async () => {
     await expectBrParents(toV1([{ type: BlockType.Paragraph, children: [{ text: '' }] }]), [])
   })
+})
+
+describe('read-only text, V1 data: trailing newline at the end of a block', () => {
+  test('a block whose last text ends with a newline gets one extra newline', async () => {
+    await expectParagraphTexts(
+      toV1([
+        { type: BlockType.Paragraph, children: [{ text: 'A\n' }] },
+        { type: BlockType.Paragraph, children: [{ text: 'B' }] },
+      ]),
+      ['A\n\n', 'B'],
+    )
+  })
+
+  test('a newline inside the text gets no extra newline', async () => {
+    await expectParagraphTexts(
+      toV1([{ type: BlockType.Paragraph, children: [{ text: 'A\nB' }] }]),
+      ['A\nB'],
+    )
+  })
+
+  test.each([InlineType.Link, InlineType.Code, InlineType.SuperScript, InlineType.SubScript])(
+    'a newline at the end of a %s that is not the last child gets no extra newline',
+    async type => {
+      await expectParagraphTexts(
+        toV1([
+          {
+            type: BlockType.Paragraph,
+            children: [{ text: 'A' }, { type, children: [{ text: 'B\n' }] }, { text: '' }],
+          },
+        ]),
+        ['AB\n'],
+      )
+    },
+  )
 })

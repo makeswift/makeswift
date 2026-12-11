@@ -39,6 +39,20 @@ async function expectBrParents(
   })
 }
 
+// Text of each `<p>`, with zero-width characters removed
+const paragraphTexts = (element: HTMLElement) =>
+  Array.from(element.querySelectorAll('p'), p => p.textContent?.replace(/\uFEFF/g, ''))
+
+async function expectParagraphTexts(value: RichTextDataV2, expected: string[]) {
+  await testPageControlPropRendering(RichText(), {
+    value,
+    cacheData: cacheData(),
+    action: async element => {
+      expect(paragraphTexts(element)).toEqual(expected)
+    },
+  })
+}
+
 describe('read-only text: zero-width line break for empty blocks', () => {
   test('each empty root-level list-item-child ends with a <br>', async () => {
     await expectBrParents(
@@ -176,4 +190,38 @@ describe('read-only text: zero-width line break for empty blocks', () => {
       RichText.Mode.Inline,
     )
   })
+})
+
+describe('read-only text: trailing newline at the end of a block', () => {
+  test('a block whose last text ends with a newline gets one extra newline', async () => {
+    await expectParagraphTexts(
+      richText([
+        { type: BlockType.Paragraph, children: [{ text: 'A\n' }] },
+        { type: BlockType.Paragraph, children: [{ text: 'B' }] },
+      ]),
+      ['A\n\n', 'B'],
+    )
+  })
+
+  test('a newline inside the text gets no extra newline', async () => {
+    await expectParagraphTexts(
+      richText([{ type: BlockType.Paragraph, children: [{ text: 'A\nB' }] }]),
+      ['A\nB'],
+    )
+  })
+
+  test.each([InlineType.Link, InlineType.Code, InlineType.SuperScript, InlineType.SubScript])(
+    'a newline at the end of a %s that is not the last child gets no extra newline',
+    async type => {
+      await expectParagraphTexts(
+        richText([
+          {
+            type: BlockType.Paragraph,
+            children: [{ text: 'A' }, { type, children: [{ text: 'B\n' }] }, { text: '' }],
+          },
+        ]),
+        ['AB\n'],
+      )
+    },
+  )
 })

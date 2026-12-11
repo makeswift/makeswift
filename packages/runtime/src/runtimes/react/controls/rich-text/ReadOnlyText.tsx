@@ -69,16 +69,18 @@ function Placeholder({ text = 'Write some text...' }: { text?: string }) {
 
 export interface TextProps {
   descendant: Text
+  isTrailing?: boolean
 }
 
-export function TextElement({ descendant }: TextProps) {
+export function TextElement({ descendant, isTrailing = false }: TextProps) {
   const enhancedTypography = useEnhancedTypography(descendant.typography)
   const { className, styleElement } = useTypographyStyle(enhancedTypography)
+  const text = descendant.text === '' ? '\uFEFF' : descendant.text
 
   return (
     <>
       {styleElement}
-      <span className={className}>{descendant.text === '' ? '\uFEFF' : descendant.text}</span>
+      <span className={className}>{isTrailing ? `${text}\n` : text}</span>
     </>
   )
 }
@@ -279,12 +281,24 @@ function Descendants({
     lastChild != null &&
     Slate.isText(lastChild) &&
     descendants.every(d => getTextByDescendant(d) === '')
+  // Blocks ending with a newline are rendered with an newline in that text's leaf
+  const hasTrailingNewline =
+    !isInlineParent &&
+    lastChild != null &&
+    Slate.isText(lastChild) &&
+    (lastChild.text ?? '').endsWith('\n')
 
   return (
     <>
       {descendants.map((descendant, index) => {
         if (Slate.isText(descendant)) {
-          return <TextElement key={index} descendant={descendant} />
+          return (
+            <TextElement
+              key={index}
+              descendant={descendant}
+              isTrailing={hasTrailingNewline && index === descendants.length - 1}
+            />
+          )
         }
 
         switch (descendant.type) {
