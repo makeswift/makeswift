@@ -2,7 +2,7 @@ import { type ReactNode, type ForwardedRef, forwardRef, useMemo } from 'react'
 import { type Descendant, type Element, type Text } from 'slate'
 import { type RenderElementProps, type RenderLeafProps } from 'slate-react'
 
-import { type ConfigType } from '@makeswift/controls'
+import { type ConfigType, Slate } from '@makeswift/controls'
 
 import {
   type RichTextDataV2,
@@ -81,16 +81,19 @@ type LeafProps = {
   parentStylesheetKey: string
   leaf: Text
   plugins: RichTextV2Plugin[]
+  isTrailing?: boolean
 }
 
 export function LeafComponent({
   plugins,
   pathComponents,
   parentStylesheetKey,
+  isTrailing = false,
   ...props
 }: LeafProps) {
   function initialRenderLeaf({ leaf }: RenderLeafProps): ReactNode {
-    return <span className={leaf.className}>{leaf.text === '' ? '\uFEFF' : leaf.text}</span>
+    const text = leaf.text === '' ? '\uFEFF' : leaf.text
+    return <span className={leaf.className}>{isTrailing ? `${text}\n` : text}</span>
   }
 
   const renderLeaf = plugins.reduce(
@@ -139,6 +142,7 @@ function ElementComponent({
     return (
       <Descendants
         descendants={props.element.children}
+        isInlineParent={Slate.isInline(props.element)}
         plugins={plugins}
         pathComponents={pathComponents}
         parentStylesheetKey={parentStylesheetKey}
@@ -182,17 +186,36 @@ function isText(node: Descendant): node is Text {
   return false
 }
 
+// checks if text leafs are empty usings slate's Node.string(node) === ''
+// checks elements are empty by recursively checking its children
+function isEmpty(node: Descendant): boolean {
+  return isText(node) ? node.text === '' : node.children.every(isEmpty)
+}
+
 function Descendants({
   pathComponents,
   parentStylesheetKey,
   descendants,
   plugins,
+  isInlineParent = false,
 }: {
   pathComponents: string[]
   parentStylesheetKey: string
   plugins: RichTextV2Plugin[]
   descendants: Descendant[]
+  isInlineParent?: boolean
 }) {
+  // checks if an empty block ends with a text node, and if true appends <br> to the block
+  // to render as one line of whitespace
+  const lastChild = descendants[descendants.length - 1]
+  const hasLineBreak =
+    !isInlineParent && lastChild != null && isText(lastChild) && descendants.every(isEmpty)
+    // Blocks ending with a newline are rendered with an newline in that text's leaf
+  const hasTrailingNewline =
+    !isInlineParent &&
+    lastChild != null &&
+    isText(lastChild) &&
+    (lastChild.text ?? '').endsWith('\n')
   return (
     <>
       {descendants.map((descendant, index) => {
@@ -203,6 +226,7 @@ function Descendants({
               key={index}
               plugins={plugins}
               leaf={descendant}
+              isTrailing={hasTrailingNewline && index === descendants.length - 1}
               parentStylesheetKey={parentStylesheetKey}
               pathComponents={descendantPathComponents}
             />
@@ -219,6 +243,7 @@ function Descendants({
           />
         )
       })}
+      {hasLineBreak && <br />}
     </>
   )
 }

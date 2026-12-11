@@ -69,16 +69,18 @@ function Placeholder({ text = 'Write some text...' }: { text?: string }) {
 
 export interface TextProps {
   descendant: Text
+  isTrailing?: boolean
 }
 
-export function TextElement({ descendant }: TextProps) {
+export function TextElement({ descendant, isTrailing = false }: TextProps) {
   const enhancedTypography = useEnhancedTypography(descendant.typography)
   const { className, styleElement } = useTypographyStyle(enhancedTypography)
+  const text = descendant.text === '' ? '\uFEFF' : descendant.text
 
   return (
     <>
       {styleElement}
-      <span className={className}>{descendant.text === '' ? '\uFEFF' : descendant.text}</span>
+      <span className={className}>{isTrailing ? `${text}\n` : text}</span>
     </>
   )
 }
@@ -97,7 +99,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <code>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </code>
       )
 
@@ -105,7 +107,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <sup>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </sup>
       )
 
@@ -113,7 +115,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <sub>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </sub>
       )
 
@@ -121,7 +123,7 @@ function InlineElement({ descendant }: InlineProps) {
       return (
         <Link className={linkClassName} link={descendant.link ?? undefined}>
           {linkStyleElement}
-          <Descendants descendants={descendant.children} />
+          <Descendants descendants={descendant.children} isInlineParent />
         </Link>
       )
   }
@@ -264,12 +266,39 @@ export function BlockElement({ descendant }: BlockProps) {
   }
 }
 
-function Descendants({ descendants }: { descendants: Descendant[] }) {
+function Descendants({
+  descendants,
+  isInlineParent = false,
+}: {
+  descendants: Descendant[]
+  isInlineParent?: boolean
+}) {
+  const lastChild = descendants[descendants.length - 1]
+  // checks if an empty block ends with a text node, and if true appends <br> to the block
+  // to render as one line of whitespace
+  const hasLineBreak =
+    !isInlineParent &&
+    lastChild != null &&
+    Slate.isText(lastChild) &&
+    descendants.every(d => getTextByDescendant(d) === '')
+  // Blocks ending with a newline are rendered with an newline in that text's leaf
+  const hasTrailingNewline =
+    !isInlineParent &&
+    lastChild != null &&
+    Slate.isText(lastChild) &&
+    (lastChild.text ?? '').endsWith('\n')
+
   return (
     <>
       {descendants.map((descendant, index) => {
         if (Slate.isText(descendant)) {
-          return <TextElement key={index} descendant={descendant} />
+          return (
+            <TextElement
+              key={index}
+              descendant={descendant}
+              isTrailing={hasTrailingNewline && index === descendants.length - 1}
+            />
+          )
         }
 
         switch (descendant.type) {
@@ -296,6 +325,7 @@ function Descendants({ descendants }: { descendants: Descendant[] }) {
             return null
         }
       })}
+      {hasLineBreak && <br />}
     </>
   )
 }
