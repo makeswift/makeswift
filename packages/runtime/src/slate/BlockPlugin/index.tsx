@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { Editor, Transforms, Range, Node, PathRef, Text } from 'slate'
+import { Editor, Transforms, Range, Node, NodeEntry, PathRef, Text } from 'slate'
 import { type RenderElementProps } from 'slate-react'
 import { Select, Slate, type DataType } from '@makeswift/controls'
 
@@ -115,6 +115,18 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
   }
 }
 
+/**
+ * It is possible to create an invalid lic without an li, especially in paste scenarios:
+ * copying lines from a multi-line list item and pasting them into a paragraph.
+ * Repair: make the lic a paragraph.
+ */
+function enforceListItemChildNotAtRoot(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (path.length !== 1 || !Slate.isListItemChild(node)) return false
+
+  Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
+  return true
+}
+
 export function withBlock(editor: Editor) {
   const { normalizeNode } = editor
 
@@ -142,6 +154,8 @@ export function withBlock(editor: Editor) {
         return
       }
     }
+
+    if (enforceListItemChildNotAtRoot(editor, entry)) return
 
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.

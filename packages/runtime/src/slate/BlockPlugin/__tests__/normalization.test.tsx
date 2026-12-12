@@ -100,4 +100,31 @@ describe('Normalization', () => {
     expect(editor.children).toEqual(result.children)
     expect(editor.selection).toEqual(result.selection)
   })
+
+  it('WHEN ListItemChild is at root level THEN normalization sets it to Paragraph', () => {
+    const editor = Editor(
+      <Fragment>
+        <Paragraph>
+          <Text>a</Text>
+        </Paragraph>
+        <ListItemChild>
+          <Text>b</Text>
+        </ListItemChild>
+      </Fragment>,
+    )
+    const result = Editor(
+      <Fragment>
+        <Paragraph>
+          <Text>a</Text>
+        </Paragraph>
+        <Paragraph>
+          <Text>b</Text>
+        </Paragraph>
+      </Fragment>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+  })
 })
