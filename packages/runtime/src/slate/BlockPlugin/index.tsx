@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { Editor, Element, Transforms, Range, Node, PathRef, Text } from 'slate'
+import { Editor, Transforms, Range, Node, NodeEntry, PathRef, Text } from 'slate'
 import { type RenderElementProps } from 'slate-react'
 import { Select, Slate, type DataType } from '@makeswift/controls'
 
@@ -115,6 +115,18 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
   }
 }
 
+/**
+ * It is possible to create an invalid lic without an li, especially in paste scenarios:
+ * copying lines from a multi-line list item and pasting them into a paragraph.
+ * Repair: make the lic a paragraph.
+ */
+function enforceListItemChildNotAtRoot(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (path.length !== 1 || !Slate.isListItemChild(node)) return false
+
+  Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
+  return true
+}
+
 export function withBlock(editor: Editor) {
   const { normalizeNode } = editor
 
@@ -143,54 +155,11 @@ export function withBlock(editor: Editor) {
       }
     }
 
-    // Pasting lines without list item wrap into a paragraph keeps each line as its own paragraph
-    if (normalizationPath.length === 1 && Slate.isListItemChild(normalizationNode)) {
-      Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
-      return
-    }
-
-    // Pasting a list into a paragraph keeps the paragraph style for the first item 
-    // with the remaining items appearing as a list
-    if (normalizationPath.length === 1 && Slate.isListItem(normalizationNode)) {
-      Transforms.wrapNodes(editor, ElementUtils.createList(), { at: normalizationPath })
-      return
-    }
-
-    // Pasting a list into an empty list item joins the two lists
-    if (
-      Slate.isListItemChild(normalizationNode) &&
-      normalizationNode.children.some(
-        child => Element.isElement(child) && Editor.isBlock(editor, child),
-      )
-    ) {
-      Transforms.unwrapNodes(editor, { at: normalizationPath })
-      return
-    }
-
-    // Pasting multiple lines of text becomes multiple paragraph items
-    if (
-      Slate.isList(normalizationNode) &&
-      !normalizationNode.children.some(
-        child => Element.isElement(child) && Editor.isBlock(editor, child),
-      )
-    ) {
-      Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: normalizationPath })
-      return
-    }
+    if (enforceListItemChildNotAtRoot(editor, entry)) return
 
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.
     if (Slate.isListItem(normalizationNode)) {
-      // Pasting a list at the end of an item's text keeps the first item on that line, and 
-      // remaining items join the list at the same level.
-      const innerListItemIndex = normalizationNode.children.findIndex(child =>
-        Slate.isListItem(child),
-      )
-      if (innerListItemIndex !== -1) {
-        Transforms.liftNodes(editor, { at: [...normalizationPath, innerListItemIndex] })
-        return
-      }
-
       const pathToListItemText = [...normalizationPath, LIST_ITEM_CHILD_POSITION]
 
       if (Node.has(editor, pathToListItemText)) {
@@ -209,16 +178,6 @@ export function withBlock(editor: Editor) {
         Transforms.insertNodes(editor, ElementUtils.createListItem(), {
           at: pathToListItemText,
         })
-        return
-      }
-
-      // Pasting multi-line text into a list item gives each line its own list item, and a nested list stays under the last pasted line.
-      const extraChildIndex = normalizationNode.children.findIndex(
-        (child, index) =>
-          index > LIST_ITEM_CHILD_POSITION && Element.isElement(child) && !Slate.isList(child),
-      )
-      if (extraChildIndex !== -1) {
-        Transforms.splitNodes(editor, { at: [...normalizationPath, extraChildIndex] })
         return
       }
     }
