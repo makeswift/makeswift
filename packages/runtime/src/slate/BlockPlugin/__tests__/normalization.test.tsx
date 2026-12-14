@@ -13,6 +13,14 @@ import {
 } from '../../test-helpers'
 import { Editor as SlateEditor } from 'slate'
 
+const itemChild = (text: string) => (
+  <ListItemChild>
+    <Text>{text}</Text>
+  </ListItemChild>
+)
+
+const item = (text: string) => <ListItem>{itemChild(text)}</ListItem>
+
 describe('Normalization', () => {
   it('WHEN listitem contains a paragraph THEN setNode to ListItemChild', () => {
     const editor = Editor(
@@ -107,9 +115,7 @@ describe('Normalization', () => {
         <Paragraph>
           <Text>a</Text>
         </Paragraph>
-        <ListItemChild>
-          <Text>b</Text>
-        </ListItemChild>
+        {itemChild('b')}
       </Fragment>,
     )
     const result = Editor(
@@ -131,28 +137,14 @@ describe('Normalization', () => {
   it('WHEN ListItemChild is inside a list without a ListItem THEN it is wrapped in a ListItem', () => {
     const editor = Editor(
       <Unordered>
-        <ListItem>
-          <ListItemChild>
-            <Text>a</Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItemChild>
-          <Text>b</Text>
-        </ListItemChild>
+        {item('a')}
+        {itemChild('b')}
       </Unordered>,
     )
     const result = Editor(
       <Unordered>
-        <ListItem>
-          <ListItemChild>
-            <Text>a</Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItem>
-          <ListItemChild>
-            <Text>b</Text>
-          </ListItemChild>
-        </ListItem>
+        {item('a')}
+        {item('b')}
       </Unordered>,
     )
 
@@ -167,16 +159,8 @@ describe('Normalization', () => {
         <Paragraph>
           <Text>a</Text>
         </Paragraph>
-        <ListItem>
-          <ListItemChild>
-            <Text>b</Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItem>
-          <ListItemChild>
-            <Text>c</Text>
-          </ListItemChild>
-        </ListItem>
+        {item('b')}
+        {item('c')}
       </Fragment>,
     )
     const result = Editor(
@@ -185,16 +169,8 @@ describe('Normalization', () => {
           <Text>a</Text>
         </Paragraph>
         <Unordered>
-          <ListItem>
-            <ListItemChild>
-              <Text>b</Text>
-            </ListItemChild>
-          </ListItem>
-          <ListItem>
-            <ListItemChild>
-              <Text>c</Text>
-            </ListItemChild>
-          </ListItem>
+          {item('b')}
+          {item('c')}
         </Unordered>
       </Fragment>,
     )
@@ -209,43 +185,19 @@ describe('Normalization', () => {
     const editor = Editor(
       <Unordered>
         <ListItem>
-          <ListItemChild>
-            <Text>a</Text>
-          </ListItemChild>
-          <ListItemChild>
-            <Text></Text>
-          </ListItemChild>
-          <ListItemChild>
-            <Text>b</Text>
-          </ListItemChild>
-          <ListItemChild>
-            <Text>c</Text>
-          </ListItemChild>
+          {itemChild('a')}
+          {itemChild('')}
+          {itemChild('b')}
+          {itemChild('c')}
         </ListItem>
       </Unordered>,
     )
     const result = Editor(
       <Unordered>
-        <ListItem>
-          <ListItemChild>
-            <Text>a</Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItem>
-          <ListItemChild>
-            <Text></Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItem>
-          <ListItemChild>
-            <Text>b</Text>
-          </ListItemChild>
-        </ListItem>
-        <ListItem>
-          <ListItemChild>
-            <Text>c</Text>
-          </ListItemChild>
-        </ListItem>
+        {item('a')}
+        {item('')}
+        {item('b')}
+        {item('c')}
       </Unordered>,
     )
 
@@ -259,93 +211,38 @@ describe('Normalization', () => {
     const editor = Editor(
       <Unordered>
         <ListItem>
-          <ListItemChild>
-            <Text>parent</Text>
-          </ListItemChild>
+          {itemChild('parent')}
           <Unordered>
-            <ListItem>
-              <ListItemChild>
-                <Text>a</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text></Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>b</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>c</Text>
-              </ListItemChild>
-            </ListItem>
+            {item('a')}
+            {item('')}
+            {item('b')}
+            {item('c')}
           </Unordered>
         </ListItem>
       </Unordered>,
     )
-    const result = Editor(
-      <Unordered>
-        <ListItem>
-          <ListItemChild>
-            <Text>parent</Text>
-          </ListItemChild>
-          <Unordered>
-            <ListItem>
-              <ListItemChild>
-                <Text>a</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text></Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>b</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>c</Text>
-              </ListItemChild>
-            </ListItem>
-          </Unordered>
-        </ListItem>
-      </Unordered>,
-    )
+    
+    const childrenBefore = editor.children
+    const selectionBefore = editor.selection
+    
 
     SlateEditor.normalize(editor, { force: true })
 
-    expect(editor.children).toEqual(result.children)
-    expect(editor.selection).toEqual(result.selection)
+    expect(editor.children).toEqual(childrenBefore)
+    expect(editor.selection).toEqual(selectionBefore)
   })
 
   it('WHEN nested listitem has extra ListItemChild THEN each one moves into its own ListItem', () => {
     const editor = Editor(
       <Unordered>
         <ListItem>
-          <ListItemChild>
-            <Text>parent</Text>
-          </ListItemChild>
+          {itemChild('parent')}
           <Unordered>
             <ListItem>
-              <ListItemChild>
-                <Text>a</Text>
-              </ListItemChild>
-              <ListItemChild>
-                <Text></Text>
-              </ListItemChild>
-              <ListItemChild>
-                <Text>b</Text>
-              </ListItemChild>
-              <ListItemChild>
-                <Text>c</Text>
-              </ListItemChild>
+              {itemChild('a')}
+              {itemChild('')}
+              {itemChild('b')}
+              {itemChild('c')}
             </ListItem>
           </Unordered>
         </ListItem>
@@ -354,30 +251,12 @@ describe('Normalization', () => {
     const result = Editor(
       <Unordered>
         <ListItem>
-          <ListItemChild>
-            <Text>parent</Text>
-          </ListItemChild>
+          {itemChild('parent')}
           <Unordered>
-            <ListItem>
-              <ListItemChild>
-                <Text>a</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text></Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>b</Text>
-              </ListItemChild>
-            </ListItem>
-            <ListItem>
-              <ListItemChild>
-                <Text>c</Text>
-              </ListItemChild>
-            </ListItem>
+            {item('a')}
+            {item('')}
+            {item('b')}
+            {item('c')}
           </Unordered>
         </ListItem>
       </Unordered>,
