@@ -127,4 +127,37 @@ describe('Normalization', () => {
 
     expect(editor.children).toEqual(result.children)
   })
+
+  it('WHEN ListItemChild is inside a list without a ListItem THEN it is wrapped in a ListItem', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>a</Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItemChild>
+          <Text>b</Text>
+        </ListItemChild>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>a</Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItem>
+          <ListItemChild>
+            <Text>b</Text>
+          </ListItemChild>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+  })
 })

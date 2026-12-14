@@ -115,15 +115,19 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
   }
 }
 
-/**
- * It is possible to create an invalid lic without an li, especially in paste scenarios:
- * copying lines from a multi-line list item and pasting them into a paragraph.
- * Repair: make the lic a paragraph.
- */
-function enforceListItemChildNotAtRoot(editor: Editor, [node, path]: NodeEntry): boolean {
-  if (path.length !== 1 || !Slate.isListItemChild(node)) return false
+// It is possible to create an invalid lic without an li, especially in paste scenarios
+//  This wraps the orphaned lic in an li inside a list
+function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItemChild(node)) return false
 
-  Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
+  const parent = Node.parent(editor, path)
+  if (Slate.isListItem(parent)) return false
+
+  if (Slate.isList(parent)) {
+    Transforms.wrapNodes(editor, ElementUtils.createListItem(), { at: path })
+  } else {
+    Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
+  }
   return true
 }
 
@@ -155,7 +159,7 @@ export function withBlock(editor: Editor) {
       }
     }
 
-    if (enforceListItemChildNotAtRoot(editor, entry)) return
+    if (enforceListItemChildInListItem(editor, entry)) return
 
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.
