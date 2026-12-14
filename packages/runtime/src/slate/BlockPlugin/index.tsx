@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { Editor, Transforms, Range, Node, NodeEntry, PathRef, Text } from 'slate'
+import { Editor, Element, Transforms, Range, Node, NodeEntry, PathRef, Text } from 'slate'
 import { type RenderElementProps } from 'slate-react'
 import { Select, Slate, type DataType } from '@makeswift/controls'
 
@@ -17,7 +17,7 @@ import { dedent } from './dedent'
 import { toggleList } from './toggleList'
 import { EditorUtils } from '../utils/editor'
 import isHotkey from 'is-hotkey'
-import { LIST_ITEM_CHILD_POSITION } from './constants'
+import { LIST_ITEM_CHILD_POSITION, LIST_ITEM_LIST_POSITION } from './constants'
 import { type RenderElement, Plugin } from '../../controls/rich-text-v2/plugin'
 import { BlockType } from '../../slate/types'
 import { useStyle } from '../../runtimes/react/css-runtime/hooks/use-style'
@@ -115,8 +115,8 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
   }
 }
 
-// It is possible to create an invalid lic without an li, especially in paste scenarios
-//  This wraps the orphaned lic in an li inside a list
+// It is possible to create an invalid lic without an li, especially during paste actions
+//  If an lic is not inside an an li block, this function wraps the orphaned lic in an li
 function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry): boolean {
   if (!Slate.isListItemChild(node)) return false
 
@@ -129,6 +129,22 @@ function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry)
     Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
   }
   return true
+}
+
+// It is possible to create an li holding multiple lic blocks, especially during paste actions
+// This splits the li node before each extra lic, so each lic gets its own li. 
+function enforceListItemHasOneListItemChild(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItem(node)) return false
+
+  for (let i = LIST_ITEM_LIST_POSITION; i < node.children.length; i++) {
+    const child = node.children[i]
+    if (Element.isElement(child) && !Slate.isList(child)) {
+      Transforms.splitNodes(editor, { at: [...path, i] })
+      return true
+    }
+  }
+
+  return false
 }
 
 export function withBlock(editor: Editor) {
@@ -185,6 +201,8 @@ export function withBlock(editor: Editor) {
         return
       }
     }
+
+    if (enforceListItemHasOneListItemChild(editor, entry)) return
 
     // Normalization for merging adjacent lists of the same type
     if (!Text.isText(normalizationNode)) {

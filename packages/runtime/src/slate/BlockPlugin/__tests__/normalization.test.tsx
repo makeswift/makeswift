@@ -160,4 +160,188 @@ describe('Normalization', () => {
 
     expect(editor.children).toEqual(result.children)
   })
+
+  it('WHEN listitem has extra ListItemChild THEN each one moves into its own ListItem', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>a</Text>
+          </ListItemChild>
+          <ListItemChild>
+            <Text></Text>
+          </ListItemChild>
+          <ListItemChild>
+            <Text>b</Text>
+          </ListItemChild>
+          <ListItemChild>
+            <Text>c</Text>
+          </ListItemChild>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>a</Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItem>
+          <ListItemChild>
+            <Text></Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItem>
+          <ListItemChild>
+            <Text>b</Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItem>
+          <ListItemChild>
+            <Text>c</Text>
+          </ListItemChild>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN listitem has a valid nested list THEN normalization leaves it unchanged', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>parent</Text>
+          </ListItemChild>
+          <Unordered>
+            <ListItem>
+              <ListItemChild>
+                <Text>a</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text></Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>b</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>c</Text>
+              </ListItemChild>
+            </ListItem>
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>parent</Text>
+          </ListItemChild>
+          <Unordered>
+            <ListItem>
+              <ListItemChild>
+                <Text>a</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text></Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>b</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>c</Text>
+              </ListItemChild>
+            </ListItem>
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN nested listitem has extra ListItemChild THEN each one moves into its own ListItem', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>parent</Text>
+          </ListItemChild>
+          <Unordered>
+            <ListItem>
+              <ListItemChild>
+                <Text>a</Text>
+              </ListItemChild>
+              <ListItemChild>
+                <Text></Text>
+              </ListItemChild>
+              <ListItemChild>
+                <Text>b</Text>
+              </ListItemChild>
+              <ListItemChild>
+                <Text>c</Text>
+              </ListItemChild>
+            </ListItem>
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>parent</Text>
+          </ListItemChild>
+          <Unordered>
+            <ListItem>
+              <ListItemChild>
+                <Text>a</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text></Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>b</Text>
+              </ListItemChild>
+            </ListItem>
+            <ListItem>
+              <ListItemChild>
+                <Text>c</Text>
+              </ListItemChild>
+            </ListItem>
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
 })
