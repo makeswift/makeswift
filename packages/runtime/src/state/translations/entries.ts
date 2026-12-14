@@ -1,70 +1,56 @@
-import {
-  type MergeTranslatableDataContext,
-  type MergeTranslatedEntriesContext,
-  type TranslatableEntry,
-  type TranslationsByEntryKey,
-  mergeTranslatedText,
-  textFromTextData,
-  entriesForText,
-  translatablePropKey,
-} from '@makeswift/controls'
-import {
-  type GridPropControllerData,
-  mergeGridPropControllerTranslatedData,
-  Types as PropControllerTypes,
-} from '@makeswift/prop-controllers'
+import { type DataPath } from '@makeswift/controls'
 
 import * as Documents from '../modules/read-only-documents'
-import * as ElementTrees from '../modules/element-trees'
 import type { DescriptorsByComponentType } from '../modules/prop-controller-descriptors'
 import {
-  ReactMergeTranslatedEntriesVisitor,
-  ReactTranslatableEntriesVisitor,
-} from '../../controls/visitors/translated-entries-visitors'
-import { isLegacyDescriptor, type LegacyDescriptor } from '../../prop-controllers/descriptors'
+  type ElementPropLeaf,
+  getElementTreeLeaves,
+  mapElementTreeLeaves,
+} from '../ops/element-tree-leaves'
+import {
+  type TextSegment,
+  type TranslatableText,
+  type TranslatableTextFormat,
+  translatableTextOf,
+} from './translatable-text'
+
+export type TranslatableEntryFormat = TranslatableTextFormat
+
+export type TranslatableEntry = {
+  key: string
+  text: string
+  format: TranslatableEntryFormat
+}
+
+export type TranslationsByEntryKey = Record<string, string>
+
+// Element keys, prop names and list item ids are assumed to contain neither ':' nor '/'.
+function entryKey(leaf: ElementPropLeaf, segmentPath: DataPath): string {
+  return `${leaf.elementKey}:${[leaf.propName, ...leaf.path, ...segmentPath].join('/')}`
+}
+
+function isNonBlank({ text }: TextSegment): boolean {
+  return text.trim() !== ''
+}
+
+function translatableSegments(leaf: ElementPropLeaf, translatable: TranslatableText) {
+  return translatable.segments(leaf.definition, leaf.data).filter(isNonBlank)
+}
 
 export function getTranslatableEntries(
   descriptors: DescriptorsByComponentType,
   elementTree: Documents.Element,
 ): TranslatableEntry[] {
-  const visitor = new ReactTranslatableEntriesVisitor()
-  const entries: TranslatableEntry[] = []
+  return getElementTreeLeaves(descriptors, elementTree).flatMap(leaf => {
+    const translatable = translatableTextOf(leaf.definition)
+    if (translatable == null) return []
 
-  for (const element of ElementTrees.traverseElementTree(elementTree, descriptors)) {
-    if (Documents.isElementReference(element)) continue
-
-    const elementDescriptors = descriptors.get(element.type)
-    if (elementDescriptors == null) continue
-
-    for (const [propName, descriptor] of Object.entries(elementDescriptors)) {
-      const data = element.props[propName]
-      if (data == null) continue
-
-      const key = translatablePropKey(element.key, propName)
-      entries.push(
-        ...(isLegacyDescriptor(descriptor)
-          ? getLegacyTranslatableEntries(descriptor, data, key)
-          : descriptor.accept(visitor, data, key)),
-      )
-    }
-  }
-
-  return entries
-}
-
-function getLegacyTranslatableEntries(
-  descriptor: LegacyDescriptor,
-  data: Documents.Data,
-  key: string,
-): TranslatableEntry[] {
-  switch (descriptor.type) {
-    case PropControllerTypes.TextInput:
-    case PropControllerTypes.TextArea:
-      return entriesForText(key, textFromTextData(data), 'plain')
-
-    default:
-      return []
-  }
+    return translatableSegments(leaf, translatable).map(segment => ({
+      key: entryKey(leaf, segment.path),
+      text: segment.text,
+      format: translatable.format,
+    }))
+  })
 }
 
 export function mergeTranslatedEntries(
@@ -72,59 +58,23 @@ export function mergeTranslatedEntries(
   elementTree: Documents.Element,
   translations: TranslationsByEntryKey,
 ): Documents.Element {
-  const context: MergeTranslatedEntriesContext = {
-    translations,
-    mergeTranslatedEntries: mergeElement,
+  function translatedSegments(
+    leaf: ElementPropLeaf,
+    translatable: TranslatableText,
+  ): TextSegment[] {
+    return translatableSegments(leaf, translatable).flatMap(({ path }) => {
+      const translation = translations[entryKey(leaf, path)]
+      return typeof translation === 'string' ? [{ path, text: translation }] : []
+    })
   }
 
-  const legacyGridMergeContext: MergeTranslatableDataContext = {
-    translatedData: {},
-    mergeTranslatedData: mergeElement,
-  }
+  return mapElementTreeLeaves(descriptors, elementTree, leaf => {
+    const translatable = translatableTextOf(leaf.definition)
+    if (translatable == null) return leaf.data
 
-  const visitor = new ReactMergeTranslatedEntriesVisitor(context)
+    const translated = translatedSegments(leaf, translatable)
+    if (translated.length === 0) return leaf.data
 
-  function mergeElement(element: Documents.Element): Documents.Element {
-    if (Documents.isElementReference(element)) return element
-
-    const elementDescriptors = descriptors.get(element.type)
-    if (elementDescriptors == null) return element
-
-    const props = { ...element.props }
-
-    for (const [propName, descriptor] of Object.entries(elementDescriptors)) {
-      const data = element.props[propName]
-      if (data == null) continue
-
-      const key = translatablePropKey(element.key, propName)
-      props[propName] = isLegacyDescriptor(descriptor)
-        ? mergeLegacyTranslatedEntries(descriptor, data, key)
-        : descriptor.accept(visitor, data, key)
-    }
-
-    return { ...element, props }
-  }
-
-  function mergeLegacyTranslatedEntries(
-    descriptor: LegacyDescriptor,
-    data: Documents.Data,
-    key: string,
-  ): Documents.Data {
-    switch (descriptor.type) {
-      case PropControllerTypes.TextInput:
-      case PropControllerTypes.TextArea:
-        return mergeTranslatedText(data, key, translations)
-
-      case PropControllerTypes.Grid:
-        return mergeGridPropControllerTranslatedData(
-          data as GridPropControllerData,
-          legacyGridMergeContext,
-        )
-
-      default:
-        return data
-    }
-  }
-
-  return mergeElement(elementTree)
+    return translatable.withTranslatedSegments(leaf.definition, leaf.data, translated)
+  })
 }

@@ -112,21 +112,16 @@ export function createGridPropControllerDataFromGridData(
     .otherwise(() => value)
 }
 
-function mergeGridDataTranslatedData(
+function mapGridDataElements(
   data: GridData,
-  context: MergeTranslatableDataContext,
+  mapElement: (element: Element) => Element,
 ): GridData {
-  return {
-    ...data,
-    elements: data.elements.map((element) =>
-      context.mergeTranslatedData(element),
-    ),
-  }
+  return { ...data, elements: data.elements.map(mapElement) }
 }
 
-export function mergeGridPropControllerTranslatedData(
+export function mapGridPropControllerElements(
   data: GridPropControllerData,
-  context: MergeTranslatableDataContext,
+  mapElement: (element: Element) => Element,
 ): GridPropControllerData {
   return match(data)
     .with(
@@ -134,10 +129,19 @@ export function mergeGridPropControllerTranslatedData(
       (v1) =>
         ({
           [ControlDataTypeKey]: GridPropControllerDataV1Type,
-          value: mergeGridDataTranslatedData(v1.value, context),
+          value: mapGridDataElements(v1.value, mapElement),
         }) as const,
     )
-    .otherwise((v0) => mergeGridDataTranslatedData(v0, context))
+    .otherwise((v0) => mapGridDataElements(v0, mapElement))
+}
+
+export function mergeGridPropControllerTranslatedData(
+  data: GridPropControllerData,
+  context: MergeTranslatableDataContext,
+): GridPropControllerData {
+  return mapGridPropControllerElements(data, (element) =>
+    context.mergeTranslatedData(element),
+  )
 }
 
 export function getGridPropControllerElementChildren(

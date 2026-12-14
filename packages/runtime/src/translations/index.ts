@@ -6,9 +6,9 @@ export type {
   DescriptorsByProp,
 } from '../state/modules/prop-controller-descriptors'
 export type { ElementData, Data, Element } from '../state/read-only-state'
+export type { TranslationDto } from '@makeswift/controls'
 export type {
-  TranslationDto,
   TranslatableEntry,
   TranslatableEntryFormat,
   TranslationsByEntryKey,
-} from '@makeswift/controls'
+} from '../state/translations/entries'

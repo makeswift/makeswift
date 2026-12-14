@@ -11,6 +11,7 @@ import {
   unstable_HtmlText,
 } from '../../controls'
 import * as RichTextFixture from '../../controls/rich-text-v2/__tests__/fixtures/simple'
+import { htmlByBlockPath } from '../../controls/rich-text-v2/translations/blocks'
 import { registerComponent } from '../actions/internal/read-only-actions'
 import { ComponentIcon } from '../modules/components-meta'
 import {
@@ -67,8 +68,7 @@ function createDescriptors() {
 
 const descriptors = createDescriptors()
 
-const richTextBlocks = (data: unknown) =>
-  RichText().getTranslatableData(data as any) as Record<string, string>
+const richTextBlocks = (data: unknown) => htmlByBlockPath(RichText(), data as any)
 const sourceBlocks = richTextBlocks(RichTextFixture.sourceElementTree)
 const translatedBlocks = richTextBlocks(RichTextFixture.targetElementTree)
 
@@ -489,6 +489,22 @@ describe('mergeTranslatedEntries', () => {
             { text: sourceBlocks[blockPath], format: 'html' },
           ]),
         ),
+      })
+    })
+
+    test('keeps the inline markup of untranslated blocks when other blocks are translated', () => {
+      const [markupBlock, markupHtml] = Object.entries(sourceBlocks).find(([, html]) =>
+        html.includes('<code key='),
+      )!
+      const plainBlock = Object.keys(sourceBlocks).find(blockPath => blockPath !== markupBlock)!
+
+      const merged = mergeTranslatedEntries(descriptors, richTextElement('rich'), {
+        [`rich:text/${plainBlock}`]: 'Uno',
+      })
+
+      expect(entriesByKey(merged)[`rich:text/${markupBlock}`]).toEqual({
+        text: markupHtml,
+        format: 'html',
       })
     })
 
