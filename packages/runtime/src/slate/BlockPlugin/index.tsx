@@ -131,6 +131,19 @@ function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry)
   return true
 }
 
+// It is possible to create an invalid li outside a ul/ol block, especially during paste actions
+// This wraps the orphaned li in an unordered list
+function enforceListItemInList(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItem(node)) return false
+
+  const parent = Node.parent(editor, path)
+  if (Slate.isList(parent)) return false
+  if (Slate.isListItem(parent) || Slate.isListItemChild(parent)) return false
+
+  Transforms.wrapNodes(editor, ElementUtils.createList(BlockType.UnorderedList), { at: path })
+  return true
+}
+
 // It is possible to create an li holding multiple lic blocks, especially during paste actions
 // This splits the li node before each extra lic, so each lic gets its own li. 
 function enforceListItemHasOneListItemChild(editor: Editor, [node, path]: NodeEntry): boolean {
@@ -176,6 +189,7 @@ export function withBlock(editor: Editor) {
     }
 
     if (enforceListItemChildInListItem(editor, entry)) return
+    if (enforceListItemInList(editor, entry)) return
 
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.

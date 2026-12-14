@@ -161,6 +161,50 @@ describe('Normalization', () => {
     expect(editor.children).toEqual(result.children)
   })
 
+  it('WHEN ListItem is not inside a list THEN normalization wraps it in an unordered list', () => {
+    const editor = Editor(
+      <Fragment>
+        <Paragraph>
+          <Text>a</Text>
+        </Paragraph>
+        <ListItem>
+          <ListItemChild>
+            <Text>b</Text>
+          </ListItemChild>
+        </ListItem>
+        <ListItem>
+          <ListItemChild>
+            <Text>c</Text>
+          </ListItemChild>
+        </ListItem>
+      </Fragment>,
+    )
+    const result = Editor(
+      <Fragment>
+        <Paragraph>
+          <Text>a</Text>
+        </Paragraph>
+        <Unordered>
+          <ListItem>
+            <ListItemChild>
+              <Text>b</Text>
+            </ListItemChild>
+          </ListItem>
+          <ListItem>
+            <ListItemChild>
+              <Text>c</Text>
+            </ListItemChild>
+          </ListItem>
+        </Unordered>
+      </Fragment>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
   it('WHEN listitem has extra ListItemChild THEN each one moves into its own ListItem', () => {
     const editor = Editor(
       <Unordered>
