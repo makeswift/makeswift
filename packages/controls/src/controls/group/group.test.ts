@@ -1,4 +1,3 @@
-import { TestMergeTranslationsVisitor } from '../../testing/test-merge-translation-visitor'
 import { TestSerializationVisitor } from '../../testing/test-serialization-visitor'
 
 import { ControlDataTypeKey } from '../../common'
@@ -301,63 +300,6 @@ describe('Group', () => {
     })
   })
 
-  describe('getTranslatableData', () => {
-    test('Group data is correctly delegated to subcontrols', () => {
-      const group = Group({
-        props: {
-          textArea: TextArea(),
-          textInput: TextInput(),
-          color: Color({ defaultValue: 'red' }),
-        },
-      })
-
-      const groupData = {
-        textArea: 'alpha',
-        textInput: 'beta',
-        color: {
-          swatchId: 'swatch-id',
-          alpha: 1,
-        },
-      }
-
-      const translatableData = group.getTranslatableData(groupData)
-      expect(translatableData).toEqual({
-        textArea: 'alpha',
-        textInput: 'beta',
-        color: null,
-      })
-    })
-
-    test('Group versioned data is correctly delegated to subcontrols', () => {
-      const group = Group({
-        props: {
-          textArea: TextArea(),
-          textInput: TextInput(),
-          color: Color({ defaultValue: 'red' }),
-        },
-      })
-
-      const groupData = {
-        [ControlDataTypeKey]: 'group::v1' as const,
-        value: {
-          textArea: 'alpha',
-          textInput: 'beta',
-          color: {
-            swatchId: 'swatch-id',
-            alpha: 1,
-          },
-        },
-      }
-
-      const translatableData = group.getTranslatableData(groupData)
-      expect(translatableData).toEqual({
-        textArea: 'alpha',
-        textInput: 'beta',
-        color: null,
-      })
-    })
-  })
-
   describe('Group data gracefully handles missing/extra props', () => {
     const group = Group({
       props: {
@@ -396,17 +338,6 @@ describe('Group', () => {
           copyElement: (node) => node,
         }),
       ).toMatchSnapshot())
-
-    test('getTranslatableData', () =>
-      expect(group.getTranslatableData(data)).toMatchSnapshot())
-
-    test('mergeTranslatedData', () => {
-      const visitor = new TestMergeTranslationsVisitor({
-        translatedData: {},
-        mergeTranslatedData: (node) => node,
-      })
-      expect(group.accept(visitor, data, {})).toMatchSnapshot()
-    })
 
     test('introspect', () =>
       expect(group.introspect(data, Targets.ChildrenElement)).toStrictEqual([]))
@@ -453,18 +384,6 @@ describe('Group', () => {
           copyElement: (node) => node,
         }),
       ).toMatchSnapshot())
-
-    test('getTranslatableData', () =>
-      expect(group.getTranslatableData(data)).toMatchSnapshot())
-
-    test('mergeTranslatedData', () => {
-      const visitor = new TestMergeTranslationsVisitor({
-        translatedData: {},
-        mergeTranslatedData: (node) => node,
-      })
-
-      expect(group.accept(visitor, data, {})).toMatchSnapshot()
-    })
 
     test('introspect', () =>
       expect(group.introspect(data, Targets.ChildrenElement)).toStrictEqual([]))

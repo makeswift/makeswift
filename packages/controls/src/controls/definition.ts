@@ -84,10 +84,6 @@ export abstract class ControlDefinition<
     return override ?? base
   }
 
-  getTranslatableData(_data: DataType | undefined): Data {
-    return null
-  }
-
   abstract resolveValueFromData(
     data: DataType | undefined,
   ): ResolvedValueType | undefined

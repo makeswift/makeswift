@@ -1,8 +1,4 @@
 import { testDefinition, testResolveValue } from '../../testing/test-definition'
-import { TestMergeTranslationsVisitor } from '../../testing/test-merge-translation-visitor'
-
-import { ControlDataTypeKey } from '../../common'
-import { MergeTranslatableDataContext, TranslationDto } from '../../context'
 
 import { unstable_ContextValue } from '../context-value'
 
@@ -47,58 +43,6 @@ describe('TextInput', () => {
         provides: unstable_ContextValue('text').ofType<string>(),
       }),
     )
-  })
-
-  describe('getTranslatableData', () => {
-    test.each([
-      'cookie monster',
-      {
-        [ControlDataTypeKey]: 'text-input::v1' as const,
-        value: 'elmo',
-      },
-      undefined,
-    ])('returns `%s` when data is `%s`', (data) => {
-      const def = TextInput({ label: 'TextInput' })
-      expect(def.getTranslatableData(data)).toBe(data)
-    })
-  })
-
-  describe('mergeTranslatedData', () => {
-    const translationData: TranslationDto = {
-      key: 'monstre de biscuits',
-    }
-
-    const mergeContext: MergeTranslatableDataContext = {
-      translatedData: translationData,
-      mergeTranslatedData: (el) => el,
-    }
-
-    const visitor = new TestMergeTranslationsVisitor(mergeContext)
-
-    const def = TextInput({ label: 'TextInput' })
-
-    test('returns translated data when translated data is non-nullish', () => {
-      const dataV0 = 'cookie monster'
-      expect(def.accept(visitor, dataV0, translationData)).toBe(translationData)
-
-      const dataV1 = {
-        [ControlDataTypeKey]: 'text-input::v1' as const,
-        value: 'elmo',
-      }
-      expect(def.accept(visitor, dataV1, translationData)).toBe(translationData)
-    })
-
-    test('returns data when translated data is nullish', () => {
-      const dataV0 = 'cookie monster'
-
-      const dataV1 = {
-        [ControlDataTypeKey]: 'text-input::v1' as const,
-        value: 'elmo',
-      }
-
-      expect(def.accept(visitor, dataV0, undefined)).toBe(dataV0)
-      expect(def.accept(visitor, dataV1, undefined)).toBe(dataV1)
-    })
   })
 })
 

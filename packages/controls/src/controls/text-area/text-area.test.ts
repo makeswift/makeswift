@@ -1,8 +1,4 @@
 import { testDefinition, testResolveValue } from '../../testing/test-definition'
-import { TestMergeTranslationsVisitor } from '../../testing/test-merge-translation-visitor'
-
-import { ControlDataTypeKey } from '../../common'
-import { MergeTranslatableDataContext, TranslationDto } from '../../context'
 
 import { unstable_ContextValue } from '../context-value'
 
@@ -49,54 +45,6 @@ describe('TextArea', () => {
         provides: unstable_ContextValue('text').ofType<string>(),
       }),
     )
-  })
-
-  describe('getTranslatableData', () => {
-    const def = TextArea({ label: 'TextArea' })
-    test.each(['The Incredibles', def.toData('The Incredibles'), undefined])(
-      'returns `%s` when data is `%s`',
-      (data) => {
-        const def = TextArea({ label: 'TextArea' })
-        expect(def.getTranslatableData(data)).toBe(data)
-      },
-    )
-  })
-
-  describe('mergeTranslatedData', () => {
-    const translationData: TranslationDto = {
-      key: 'Le monde de nemo',
-    }
-
-    const mergeContext: MergeTranslatableDataContext = {
-      translatedData: translationData,
-      mergeTranslatedData: (el) => el,
-    }
-
-    const visitor = new TestMergeTranslationsVisitor(mergeContext)
-
-    const def = TextArea({ label: 'TextArea' })
-
-    test('returns translated data when translated data is non-nullish', () => {
-      const dataV0 = 'Finding Nemo'
-      const dataV1 = {
-        [ControlDataTypeKey]: 'text-area::v1' as const,
-        value: 'Finding Nemo',
-      }
-
-      expect(def.accept(visitor, dataV1, translationData)).toBe(translationData)
-      expect(def.accept(visitor, dataV0, translationData)).toBe(translationData)
-    })
-
-    test('returns data when translated data is nullish', () => {
-      const dataV0 = 'Finding Nemo'
-      const dataV1 = {
-        [ControlDataTypeKey]: 'text-area::v1' as const,
-        value: 'Finding Nemo',
-      }
-
-      expect(def.accept(visitor, dataV1, undefined)).toBe(dataV1)
-      expect(def.accept(visitor, dataV0, null)).toBe(dataV0)
-    })
   })
 })
 

@@ -1,4 +1,3 @@
-import { TestMergeTranslationsVisitor } from '../../../testing/test-merge-translation-visitor'
 import { TestSerializationVisitor } from '../../../testing/test-serialization-visitor'
 
 import { createReplacementContext } from '../../../context'
@@ -17,7 +16,6 @@ import { GenericLink as Link } from '../../link'
 import { List } from '../../list'
 import { Number } from '../../number'
 import { TextArea } from '../../text-area'
-import { TextInput } from '../../text-input'
 
 import { Shape, ShapeDefinition } from './shape'
 
@@ -171,34 +169,6 @@ describe('Shape', () => {
     })
   })
 
-  describe('getTranslatableData', () => {
-    test('is correctly delegated to subcontrols', () => {
-      const shape = Shape({
-        type: {
-          textArea: TextArea(),
-          textInput: TextInput(),
-          color: Color({ defaultValue: 'red' }),
-        },
-      })
-
-      const shapeData = {
-        textArea: 'alpha',
-        textInput: 'beta',
-        color: {
-          swatchId: 'swatch-id',
-          alpha: 1,
-        },
-      }
-
-      const translatableData = shape.getTranslatableData(shapeData)
-      expect(translatableData).toEqual({
-        textArea: 'alpha',
-        textInput: 'beta',
-        color: null,
-      })
-    })
-  })
-
   describe('gracefully handles missing/extra props', () => {
     const shape = Shape({
       type: {
@@ -237,18 +207,6 @@ describe('Shape', () => {
           copyElement: (node) => node,
         }),
       ).toMatchSnapshot())
-
-    test('getTranslatableData', () =>
-      expect(shape.getTranslatableData(data)).toMatchSnapshot())
-
-    test('mergeTranslatedData', () => {
-      const visitor = new TestMergeTranslationsVisitor({
-        translatedData: {},
-        mergeTranslatedData: (node) => node,
-      })
-
-      expect(shape.accept(visitor, data, {})).toMatchSnapshot()
-    })
 
     test('introspect', () =>
       expect(shape.introspect(data, Targets.ChildrenElement)).toStrictEqual([]))

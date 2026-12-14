@@ -3,7 +3,6 @@ import {
   ControlDataTypeKey,
   CopyContext,
   Element,
-  MergeTranslatableDataContext,
   Options,
   Types,
   Schema,
@@ -133,15 +132,6 @@ export function mapGridPropControllerElements(
         }) as const,
     )
     .otherwise((v0) => mapGridDataElements(v0, mapElement))
-}
-
-export function mergeGridPropControllerTranslatedData(
-  data: GridPropControllerData,
-  context: MergeTranslatableDataContext,
-): GridPropControllerData {
-  return mapGridPropControllerElements(data, (element) =>
-    context.mergeTranslatedData(element),
-  )
 }
 
 export function getGridPropControllerElementChildren(

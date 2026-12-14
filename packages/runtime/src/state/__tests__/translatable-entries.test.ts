@@ -20,8 +20,6 @@ import {
   type Element,
   type ElementData,
 } from '../read-only-state'
-import { getTranslatableContent } from '../translations/get'
-import { mergeTranslatedContent } from '../translations/merge'
 import { getTranslatableEntries, mergeTranslatedEntries } from '../translations/entries'
 import { createReadOnlyTestStore } from './test-store'
 
@@ -302,17 +300,6 @@ describe('getTranslatableEntries', () => {
       { key: 'set:text', text: 'Hello', format: 'plain' },
     ])
   })
-
-  test('lists the props getTranslatableContent reports, except props whose text is in slot elements', () => {
-    const tree = root([bannerElement, pricingElement, tableElement, label('plain', 'Plain')])
-
-    const contentProps = Object.keys(getTranslatableContent(descriptors, tree)).sort()
-    const entryProps = [
-      ...new Set(getTranslatableEntries(descriptors, tree).map(({ key }) => key.split('/')[0])),
-    ].sort()
-
-    expect(entryProps).toEqual(contentProps.filter(prop => prop !== 'table:rows'))
-  })
 })
 
 describe('mergeTranslatedEntries', () => {
@@ -462,14 +449,6 @@ describe('mergeTranslatedEntries', () => {
         'cell-3-label:text': { text: 'Pris', format: 'plain' },
         'cell-4-label:text': { text: '75 kr.', format: 'plain' },
       })
-    })
-
-    test('mergeTranslatedContent leaves the same elements untranslated', () => {
-      const merged = mergeTranslatedContent(descriptors, tableElement, {
-        'cell-1-label:text': textInputData('Navn'),
-      })
-
-      expect(merged).toEqual(tableElement)
     })
   })
 

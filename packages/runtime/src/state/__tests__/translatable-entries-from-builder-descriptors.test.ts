@@ -5,7 +5,6 @@ import {
   type AnyFunction,
 } from '@makeswift/controls'
 
-import { getTranslatableContent } from '../translations/get'
 import { getTranslatableEntries, mergeTranslatedEntries } from '../translations/entries'
 import {
   DescriptorsByComponentType,
@@ -76,39 +75,6 @@ function getSerializedDescriptorsFromBuilder(): Record<string, any> {
 
   return serializedDescriptors
 }
-
-describe('getTranslatableContent', () => {
-  test('extracts translatable data from an element tree using persisted descriptors', () => {
-    const serializedDescriptors = getSerializedDescriptorsFromBuilder()
-
-    const serializedControl =
-      serializedDescriptors['./components/Text/index.js'].text.config.plugins[0].control
-    expect(serializedControl.getValue.__serializedType).toBe('MessagePort')
-    expect(serializedControl.onChange.__serializedType).toBe('MessagePort')
-
-    const result = getTranslatableContent(
-      deserializeDescriptors(serializedDescriptors),
-      translatableContentSampleElementTree,
-    )
-
-    expect(result[`${textElementKey1}:text`]).toBeDefined()
-    expect(JSON.stringify(result[`${textElementKey1}:text`])).toContain('D A K A R')
-
-    expect(result[`${textElementKey2}:text`]).toBeDefined()
-    expect(JSON.stringify(result[`${textElementKey2}:text`])).toContain(
-      'Introducing the New Land Rover Defender Dakar',
-    )
-
-    const readMoreData = result[`${buttonReadMoreKey}:children`] as { value?: string } | undefined
-    const buyNowData = result[`${buttonBuyNowKey}:children`] as { value?: string } | undefined
-    expect(readMoreData).toBeDefined()
-    expect(readMoreData?.value).toBe('Read more')
-    expect(buyNowData).toBeDefined()
-    expect(buyNowData?.value).toBe('Buy now')
-
-    expect(Object.keys(result)).toHaveLength(4)
-  })
-})
 
 describe('getTranslatableEntries', () => {
   test('extracts flat entries from an element tree using persisted descriptors', () => {
