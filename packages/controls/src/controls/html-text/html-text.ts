@@ -16,6 +16,7 @@ import { type ControlInstanceArgs } from '../instance'
 import { ControlDefinitionVisitor } from '../visitor'
 
 import { HtmlTextControl, type HtmlTextControlMessage } from './control'
+import { type HtmlTextFormatting, type SelectionData } from './types'
 
 const type = 'makeswift::controls::unstable-html-text' as const
 
@@ -148,4 +149,8 @@ export function unstable_HtmlText(
   return new unstable_HtmlTextDefinition(config)
 }
 
-export { HtmlTextControl as unstable_HtmlTextControl }
+export {
+  HtmlTextControl as unstable_HtmlTextControl,
+  type HtmlTextFormatting as unstable_HtmlTextFormatting,
+  type SelectionData as unstable_HtmlTextSelection,
+}
