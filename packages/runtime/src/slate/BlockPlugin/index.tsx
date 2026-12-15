@@ -171,7 +171,10 @@ function enforceListItemInList(editor: Editor, [node, path]: NodeEntry): boolean
 function enforceListItemShape(editor: Editor, [node, path]: NodeEntry): boolean {
   if (!Slate.isListItem(node)) return false
 
-  for (let i = LIST_ITEM_LIST_POSITION; i < node.children.length; i++) {
+  const firstIndexAfterListItemChild = LIST_ITEM_LIST_POSITION
+  const nestedListIndex = LIST_ITEM_LIST_POSITION
+
+  for (let i = firstIndexAfterListItemChild; i < node.children.length; i++) {
     const child = node.children[i]
     if (!Element.isElement(child)) continue
 
@@ -180,7 +183,7 @@ function enforceListItemShape(editor: Editor, [node, path]: NodeEntry): boolean 
       return true
     }
 
-    if (i > LIST_ITEM_LIST_POSITION && Slate.isList(node.children[i - 1])) {
+    if (i > nestedListIndex && Slate.isList(node.children[i - 1])) {
       Transforms.mergeNodes(editor, { at: [...path, i] })
       return true
     }
