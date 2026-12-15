@@ -1,5 +1,21 @@
 # @makeswift/runtime
 
+## 0.29.4
+
+### Patch Changes
+
+- a8bbe91: Add the `unstable_HtmlText` control to support inline editing implemented within the host.
+- 9cd4811: Add support for integrating with a text formatting toolbar in the builder via new messages on the `unstable_HtmlText` control.
+- 3dd4519: Support additional border styles and custom CSS heights in Box data.
+- bedf36e: Fixes text rendering bugs in builder and live pages by repairing invalid text structures after paste
+- abd1d08: fix: page links might not be resolved during RSC rendering
+- Updated dependencies [a8bbe91]
+- Updated dependencies [9cd4811]
+- Updated dependencies [3dd4519]
+- Updated dependencies [abd1d08]
+  - @makeswift/controls@0.1.25
+  - @makeswift/prop-controllers@0.4.19
+
 ## 0.29.3
 
 ### Patch Changes
