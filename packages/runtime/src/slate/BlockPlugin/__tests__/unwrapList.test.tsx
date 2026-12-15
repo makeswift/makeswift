@@ -250,4 +250,41 @@ describe('Unwrap List', () => {
 
     expect(editor.children).toEqual(result.children)
   })
+  it('WHEN unwrapList on ListItem with extra ListItemChild THEN does not treat it as nested list', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          <ListItemChild>
+            <Text>a</Text>
+          </ListItemChild>
+          <ListItemChild>
+            <Text>
+              <Cursor />b
+            </Text>
+          </ListItemChild>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Fragment>
+        <Paragraph>
+          <Text>a</Text>
+        </Paragraph>
+        <Unordered>
+          <ListItem>
+            <ListItemChild>
+              <Text>
+                <Cursor />b
+              </Text>
+            </ListItemChild>
+          </ListItem>
+        </Unordered>
+      </Fragment>,
+    )
+
+    ListActions.unwrapList(editor)
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
 })
