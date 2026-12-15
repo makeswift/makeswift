@@ -19,6 +19,7 @@
   },
   "changesets": [
     "host-edited-html-text",
+    "html-text-toolbar",
     "permissive-control-data",
     "smart-ads-tie"
   ]

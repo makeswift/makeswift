@@ -1,5 +1,12 @@
 # @makeswift/vite-rsc
 
+## 0.0.5-canary.3
+
+### Patch Changes
+
+- Updated dependencies [9cd4811]
+  - @makeswift/runtime@0.29.4-canary.3
+
 ## 0.0.5-canary.2
 
 ### Patch Changes

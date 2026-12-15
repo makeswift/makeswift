@@ -1,5 +1,14 @@
 # @makeswift/runtime
 
+## 0.29.4-canary.3
+
+### Patch Changes
+
+- 9cd4811: Add support for integrating with a text formatting toolbar in the builder via new messages on the `unstable_HtmlText` control.
+- Updated dependencies [9cd4811]
+  - @makeswift/controls@0.1.25-canary.3
+  - @makeswift/prop-controllers@0.4.19-canary.3
+
 ## 0.29.4-canary.2
 
 ### Patch Changes

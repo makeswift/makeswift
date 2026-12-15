@@ -1,5 +1,12 @@
 # @makeswift/prop-controllers
 
+## 0.4.19-canary.3
+
+### Patch Changes
+
+- Updated dependencies [9cd4811]
+  - @makeswift/controls@0.1.25-canary.3
+
 ## 0.4.19-canary.2
 
 ### Patch Changes
