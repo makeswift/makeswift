@@ -301,6 +301,41 @@ describe('Normalization', () => {
     expect(editor.selection).toEqual(result.selection)
   })
 
+  it('WHEN listitem has many nested lists THEN they all merge into the first', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('parent')}
+          <Unordered>{item('a')} {item('b')} {item('c')}</Unordered>
+          <Ordered>{item('d')} {item('e')} </Ordered>
+          <Unordered>{item('f')} {item('g')} {item('h')}</Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('parent')}
+          <Unordered>
+            {item('a')}
+            {item('b')}
+            {item('c')}
+            {item('d')}
+            {item('e')}
+            {item('f')}
+            {item('g')}
+            {item('h')}
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
   it('WHEN listitem has an extra ListItemChild between two lists THEN each list stays with the ListItemChild before it', () => {
     const editor = Editor(
       <Unordered>
