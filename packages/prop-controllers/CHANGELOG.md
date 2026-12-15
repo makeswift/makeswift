@@ -1,5 +1,16 @@
 # @makeswift/prop-controllers
 
+## 0.4.19
+
+### Patch Changes
+
+- 3dd4519: Support additional border styles and custom CSS heights in Box data.
+- Updated dependencies [a8bbe91]
+- Updated dependencies [9cd4811]
+- Updated dependencies [3dd4519]
+- Updated dependencies [abd1d08]
+  - @makeswift/controls@0.1.25
+
 ## 0.4.18
 
 ### Patch Changes
