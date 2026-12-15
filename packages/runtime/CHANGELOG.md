@@ -1,5 +1,11 @@
 # @makeswift/runtime
 
+## 0.29.4-canary.4
+
+### Patch Changes
+
+- bedf36e: Fixes text rendering bugs in builder and live pages by repairing invalid text structures after paste
+
 ## 0.29.4-canary.3
 
 ### Patch Changes

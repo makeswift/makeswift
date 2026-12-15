@@ -1,5 +1,12 @@
 # @makeswift/vite-rsc
 
+## 0.0.5-canary.4
+
+### Patch Changes
+
+- Updated dependencies [bedf36e]
+  - @makeswift/runtime@0.29.4-canary.4
+
 ## 0.0.5-canary.3
 
 ### Patch Changes

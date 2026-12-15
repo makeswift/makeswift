@@ -1,5 +1,12 @@
 # @makeswift/react-router
 
+## 0.2.4-canary.4
+
+### Patch Changes
+
+- Updated dependencies [bedf36e]
+  - @makeswift/runtime@0.29.4-canary.4
+
 ## 0.2.4-canary.3
 
 ### Patch Changes
