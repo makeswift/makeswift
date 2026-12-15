@@ -165,15 +165,23 @@ function enforceListItemInList(editor: Editor, [node, path]: NodeEntry): boolean
   return true
 }
 
-// It is possible to create an li holding multiple lic blocks, especially during paste actions
-// This splits the li node before each extra lic, so each lic gets its own li. 
-function enforceListItemHasOneListItemChild(editor: Editor, [node, path]: NodeEntry): boolean {
+// The runtime assumes that an list items hold one lic first, then one optional nested list
+// An extra lic, or any other non-list block, splits off into its own li
+// An extra list merges into the nested list before it and takes the type of that list
+function enforceListItemShape(editor: Editor, [node, path]: NodeEntry): boolean {
   if (!Slate.isListItem(node)) return false
 
   for (let i = LIST_ITEM_LIST_POSITION; i < node.children.length; i++) {
     const child = node.children[i]
-    if (Element.isElement(child) && !Slate.isList(child)) {
+    if (!Element.isElement(child)) continue
+
+    if (!Slate.isList(child)) {
       Transforms.splitNodes(editor, { at: [...path, i] })
+      return true
+    }
+
+    if (i > LIST_ITEM_LIST_POSITION && Slate.isList(node.children[i - 1])) {
+      Transforms.mergeNodes(editor, { at: [...path, i] })
       return true
     }
   }
@@ -238,7 +246,7 @@ export function withBlock(editor: Editor) {
       }
     }
 
-    if (enforceListItemHasOneListItemChild(editor, entry)) return
+    if (enforceListItemShape(editor, entry)) return
 
     // Normalization for merging adjacent lists of the same type
     if (!Text.isText(normalizationNode)) {

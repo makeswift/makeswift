@@ -8,6 +8,7 @@ import {
   ListItemChild,
   Paragraph,
   Unordered,
+  Ordered,
   Text,
   Fragment,
 } from '../../test-helpers'
@@ -258,6 +259,68 @@ describe('Normalization', () => {
             {item('b')}
             {item('c')}
           </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN listitem has a second nested list THEN it merges into the first and takes its type', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('parent')}
+          <Unordered>{item('a')}</Unordered>
+          <Ordered>
+            {item('b')}
+            {item('c')}
+          </Ordered>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('parent')}
+          <Unordered>
+            {item('a')}
+            {item('b')}
+            {item('c')}
+          </Unordered>
+        </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN listitem has an extra ListItemChild between two lists THEN each list stays with the ListItemChild before it', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('first')}
+          <Unordered>{item('a')}</Unordered>
+          {itemChild('second')}
+          <Ordered>{item('b')}</Ordered>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('first')}
+          <Unordered>{item('a')}</Unordered>
+        </ListItem>
+        <ListItem>
+          {itemChild('second')}
+          <Ordered>{item('b')}</Ordered>
         </ListItem>
       </Unordered>,
     )
