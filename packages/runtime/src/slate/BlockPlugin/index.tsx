@@ -176,7 +176,7 @@ function enforceListItemShape(editor: Editor, [node, path]: NodeEntry): boolean 
 
   for (let i = firstIndexAfterListItemChild; i < node.children.length; i++) {
     const child = node.children[i]
-    if (!Element.isElement(child)) continue
+    if (!Element.isElement(child) || !Editor.isBlock(editor, child)) continue
 
     if (!Slate.isList(child)) {
       Transforms.splitNodes(editor, { at: [...path, i] })

@@ -9,6 +9,7 @@ import {
   Paragraph,
   Unordered,
   Ordered,
+  Link,
   Text,
   Fragment,
 } from '../../test-helpers'
@@ -362,6 +363,72 @@ describe('Normalization', () => {
           {itemChild('second')}
           <Ordered>{item('b')}</Ordered>
         </ListItem>
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN listitem has an inline element after its ListItemChild THEN normalization removes it and ends', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('a')}
+          <Link>
+            <Text>b</Text>
+          </Link>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(<Unordered>{item('a')}</Unordered>)
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+  })
+
+  it('WHEN ListItemChild holds ListItems THEN they move into the parent list', () => {
+    const editor = Editor(
+      <Unordered>
+        {item('Fruit')}
+        <ListItem>
+          <ListItemChild>
+            {item('Apple')}
+            {item('Banana')}
+          </ListItemChild>
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        {item('Fruit')}
+        {item('Apple')}
+        {item('Banana')}
+      </Unordered>,
+    )
+
+    SlateEditor.normalize(editor, { force: true })
+
+    expect(editor.children).toEqual(result.children)
+    expect(editor.selection).toEqual(result.selection)
+  })
+
+  it('WHEN ListItem is inside another ListItem THEN it is lifted into the parent list', () => {
+    const editor = Editor(
+      <Unordered>
+        <ListItem>
+          {itemChild('a')}
+          {item('b')}
+        </ListItem>
+      </Unordered>,
+    )
+    const result = Editor(
+      <Unordered>
+        {item('a')}
+        {item('b')}
       </Unordered>,
     )
 
