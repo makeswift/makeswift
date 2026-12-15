@@ -222,10 +222,9 @@ describe('Normalization', () => {
         </ListItem>
       </Unordered>,
     )
-    
+
     const childrenBefore = editor.children
     const selectionBefore = editor.selection
-    
 
     SlateEditor.normalize(editor, { force: true })
 
@@ -306,9 +305,15 @@ describe('Normalization', () => {
       <Unordered>
         <ListItem>
           {itemChild('parent')}
-          <Unordered>{item('a')} {item('b')} {item('c')}</Unordered>
-          <Ordered>{item('d')} {item('e')} </Ordered>
-          <Unordered>{item('f')} {item('g')} {item('h')}</Unordered>
+          <Unordered>
+            {item('a')} {item('b')} {item('c')}
+          </Unordered>
+          <Ordered>
+            {item('d')} {item('e')}{' '}
+          </Ordered>
+          <Unordered>
+            {item('f')} {item('g')} {item('h')}
+          </Unordered>
         </ListItem>
       </Unordered>,
     )
