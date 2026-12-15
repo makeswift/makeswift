@@ -116,7 +116,7 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
 }
 
 // It is possible to create an invalid lic without an li, especially during paste actions
-//  If an lic is not inside an an li block, this function wraps the orphaned lic in an li
+//  If an lic is not inside an li block, this function wraps the orphaned lic in an li
 function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry): boolean {
   if (!Slate.isListItemChild(node)) return false
 
