@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { Editor, Transforms, Range, Node, PathRef, Text } from 'slate'
+import { Editor, Element, Transforms, Range, Node, NodeEntry, PathRef, Text } from 'slate'
 import { type RenderElementProps } from 'slate-react'
 import { Select, Slate, type DataType } from '@makeswift/controls'
 
@@ -17,7 +17,7 @@ import { dedent } from './dedent'
 import { toggleList } from './toggleList'
 import { EditorUtils } from '../utils/editor'
 import isHotkey from 'is-hotkey'
-import { LIST_ITEM_CHILD_POSITION } from './constants'
+import { LIST_ITEM_CHILD_POSITION, LIST_ITEM_LIST_POSITION } from './constants'
 import { type RenderElement, Plugin } from '../../controls/rich-text-v2/plugin'
 import { BlockType } from '../../slate/types'
 import { useStyle } from '../../runtimes/react/css-runtime/hooks/use-style'
@@ -115,6 +115,83 @@ export function onKeyDown(e: KeyboardEvent, editor: Editor) {
   }
 }
 
+// It is possible to create an invalid lic without an li, especially during paste actions
+//  If an lic is not inside an li block, this function wraps the orphaned lic in an li
+function enforceListItemChildInListItem(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItemChild(node)) return false
+
+  const parent = Node.parent(editor, path)
+  if (Slate.isListItem(parent)) return false
+
+  if (Slate.isList(parent)) {
+    Transforms.wrapNodes(editor, ElementUtils.createListItem(), { at: path })
+  } else {
+    Transforms.setNodes(editor, { type: BlockType.Paragraph }, { at: path })
+  }
+  return true
+}
+
+// It is possible to create an invalid lic holding blocks, especially during paste actions
+// Pasting a list into an empty list item puts the pasted li nodes inside the lic
+// This unwraps the lic so its blocks move up into the li
+function enforceListItemChildHasNoBlocks(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItemChild(node)) return false
+
+  const hasBlockChild = node.children.some(
+    child => Element.isElement(child) && Editor.isBlock(editor, child),
+  )
+  if (!hasBlockChild) return false
+
+  Transforms.unwrapNodes(editor, { at: path })
+  return true
+}
+
+// It is possible to create an invalid li outside a ul/ol block, especially during paste actions
+// This wraps the orphaned li in an unordered list
+// An li inside another li is lifted into the parent list instead
+function enforceListItemInList(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItem(node)) return false
+
+  const parent = Node.parent(editor, path)
+  if (Slate.isList(parent)) return false
+  if (Slate.isListItemChild(parent)) return false
+
+  if (Slate.isListItem(parent)) {
+    Transforms.liftNodes(editor, { at: path })
+    return true
+  }
+
+  Transforms.wrapNodes(editor, ElementUtils.createList(BlockType.UnorderedList), { at: path })
+  return true
+}
+
+// The runtime assumes that an list items hold one lic first, then one optional nested list
+// An extra lic, or any other non-list block, splits off into its own li
+// An extra list merges into the nested list before it and takes the type of that list
+function enforceListItemShape(editor: Editor, [node, path]: NodeEntry): boolean {
+  if (!Slate.isListItem(node)) return false
+
+  const firstIndexAfterListItemChild = LIST_ITEM_LIST_POSITION
+  const nestedListIndex = LIST_ITEM_LIST_POSITION
+
+  for (let i = firstIndexAfterListItemChild; i < node.children.length; i++) {
+    const child = node.children[i]
+    if (!Element.isElement(child) || !Editor.isBlock(editor, child)) continue
+
+    if (!Slate.isList(child)) {
+      Transforms.splitNodes(editor, { at: [...path, i] })
+      return true
+    }
+
+    if (i > nestedListIndex && Slate.isList(node.children[i - 1])) {
+      Transforms.mergeNodes(editor, { at: [...path, i] })
+      return true
+    }
+  }
+
+  return false
+}
+
 export function withBlock(editor: Editor) {
   const { normalizeNode } = editor
 
@@ -143,6 +220,10 @@ export function withBlock(editor: Editor) {
       }
     }
 
+    if (enforceListItemChildInListItem(editor, entry)) return
+    if (enforceListItemInList(editor, entry)) return
+    if (enforceListItemChildHasNoBlocks(editor, entry)) return
+
     // Normalization for converting children of list items to list item children
     // In the case of backspace from position 0 of node into a list this converts the node into a list item.
     if (Slate.isListItem(normalizationNode)) {
@@ -167,6 +248,8 @@ export function withBlock(editor: Editor) {
         return
       }
     }
+
+    if (enforceListItemShape(editor, entry)) return
 
     // Normalization for merging adjacent lists of the same type
     if (!Text.isText(normalizationNode)) {
