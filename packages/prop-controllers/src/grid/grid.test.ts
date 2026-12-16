@@ -15,6 +15,7 @@ import {
   getGridPropControllerDataGridData,
   getGridPropControllerElementChildren,
   getGridPropControllerGetElementPath,
+  mapGridPropControllerElements,
   mergeGridPropControllerTranslatedData,
 } from './grid'
 
@@ -173,6 +174,39 @@ describe('GridPropController', () => {
           },
         ],
         columns: [],
+      })
+    })
+  })
+
+  describe('mapGridPropControllerElements', () => {
+    const element = {
+      key: 'element1',
+      type: 'element1',
+      props: { text: 'text' },
+    }
+    const renamed = { ...element, props: { text: 'mapped' } }
+    const columns = [
+      { deviceId: 'desktop', value: { count: 12, spans: [[12]] } },
+    ]
+
+    test('maps elements of GridPropControllerDataV1 and keeps its version marker', () => {
+      const data: GridPropControllerDataV1 = {
+        [ControlDataTypeKey]: GridPropControllerDataV1Type,
+        value: { elements: [element], columns },
+      }
+
+      expect(mapGridPropControllerElements(data, () => renamed)).toEqual({
+        [ControlDataTypeKey]: GridPropControllerDataV1Type,
+        value: { elements: [renamed], columns },
+      })
+    })
+
+    test('maps elements of GridPropControllerDataV0', () => {
+      const data: GridPropControllerDataV0 = { elements: [element], columns }
+
+      expect(mapGridPropControllerElements(data, () => renamed)).toEqual({
+        elements: [renamed],
+        columns,
       })
     })
   })

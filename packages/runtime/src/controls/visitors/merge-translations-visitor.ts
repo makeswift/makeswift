@@ -2,7 +2,7 @@ import { Data, DataType, MergeTranslationsVisitor } from '@makeswift/controls'
 
 import { RichTextV2Definition } from '../rich-text-v2'
 import { RichTextTranslationDto } from '../rich-text-v2/translations/translations-core'
-import { mergeTranslatedNodes } from '../rich-text-v2/translations/merge-translations'
+import { withTranslatedBlocks } from '../rich-text-v2/translations/blocks'
 
 export class ReactMergeTranslationsVisitor extends MergeTranslationsVisitor {
   visitRichTextV2(
@@ -12,15 +12,6 @@ export class ReactMergeTranslationsVisitor extends MergeTranslationsVisitor {
   ): Data {
     if (data == null || translatedData == null) return data
 
-    const { descendants, ...rest } = RichTextV2Definition.normalizeData(data)
-
-    return {
-      ...rest,
-      descendants: mergeTranslatedNodes(
-        descendants,
-        translatedData as RichTextTranslationDto,
-        def.plugins,
-      ),
-    }
+    return withTranslatedBlocks(def, data, translatedData as RichTextTranslationDto)
   }
 }
