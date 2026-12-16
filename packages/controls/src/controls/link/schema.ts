@@ -47,6 +47,10 @@ export const link = z.union([
     }),
   }),
 
+  /**
+   * @deprecated `SCROLL_TO_ELEMENT` links are deprecated.
+   * Use the new `SCROLL_TO_HTML_ELEMENT` link type instead.
+   */
   z.object({
     type: z.literal('SCROLL_TO_ELEMENT'),
     payload: z
@@ -64,6 +68,14 @@ export const link = z.union([
         ...v,
         elementIdConfig: v.elementIdConfig,
       })),
+  }),
+
+  z.object({
+    type: z.literal('SCROLL_TO_HTML_ELEMENT'),
+    payload: z.object({
+      htmlId: z.string(),
+      block: scrollLogicalPosition,
+    }),
   }),
 ])
 

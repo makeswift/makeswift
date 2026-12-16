@@ -51,6 +51,13 @@ type ExpectedLinkControlData =
         block: 'start' | 'center' | 'end' | 'nearest'
       }
     }
+  | {
+      type: 'SCROLL_TO_HTML_ELEMENT'
+      payload: {
+        htmlId: string
+        block: 'start' | 'center' | 'end' | 'nearest'
+      }
+    }
   | null
 
 describe('Link Types', () => {

@@ -192,6 +192,69 @@ exports[`Page Link control data { type: 'SCROLL_TO_ELEMENT', payload: [Object] }
 }
 `;
 
+exports[`Page Link control data { type: 'SCROLL_TO_HTML_ELEMENT', payload: [Object] }: resolvedValue 1`] = `
+{
+  "href": "#signup",
+}
+`;
+
+exports[`Page Link control data { type: 'SCROLL_TO_HTML_ELEMENT', payload: [Object] }: snapshot 1`] = `
+{
+  "cacheData": {
+    "apiResources": {},
+    "localizedResourcesMap": {},
+  },
+  "document": {
+    "data": {
+      "key": "00000000-0000-0000-0000-000000000000",
+      "props": {
+        "children": {
+          "columns": [
+            {
+              "deviceId": "desktop",
+              "value": {
+                "count": 12,
+                "spans": [
+                  [
+                    12,
+                  ],
+                ],
+              },
+            },
+          ],
+          "elements": [
+            {
+              "key": "11111111-1111-1111-1111-111111111111",
+              "props": {
+                "propKey": {
+                  "payload": {
+                    "block": "start",
+                    "htmlId": "signup",
+                  },
+                  "type": "SCROLL_TO_HTML_ELEMENT",
+                },
+              },
+              "type": "TestComponent",
+            },
+          ],
+        },
+      },
+      "type": "./components/Root/index.js",
+    },
+    "fonts": [],
+    "id": "test-page-id",
+    "locale": null,
+    "localizedPages": [],
+    "meta": {},
+    "seo": {},
+    "site": {
+      "id": "test-site-id",
+    },
+    "snippets": [],
+  },
+}
+`;
+
 exports[`Page Link control data { type: 'SEND_EMAIL', payload: [Object] }: resolvedValue 1`] = `
 {
   "href": "mailto:bob@gmail.com?subject=hello&body=world",
