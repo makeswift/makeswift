@@ -1,6 +1,7 @@
 import { useMemo, useEffect, useRef, useSyncExternalStore, useCallback } from 'react'
 import {
   ControlDefinition,
+  StyleDefinition,
   ControlInstance,
   mapValues,
   type Data,
@@ -71,7 +72,10 @@ export function useResolvedProps({
   const resolvables = useMemo<Record<string, Resolvable<unknown>>>(
     () =>
       mapValues(propDefs, (def, propName) => {
-        const defaultValue = (def.config as any)?.defaultValue
+        const defaultValue =
+          def.controlType === StyleDefinition.type
+            ? undefined
+            : (def.config as { defaultValue?: unknown })?.defaultValue
         return propErrorHandlingProxy(resolveProp(def, propName), defaultValue, error => {
           console.warn(
             `Error reading value for prop "${propName}" of element ${elementKey}, falling back to \`${defaultValue}\`.`,

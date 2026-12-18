@@ -5,7 +5,17 @@ import * as Schema from './schema'
 
 export { type BoxModel } from 'css-box-model'
 
-export type BoxDisplayModel = BoxModel & { visible?: boolean }
+type BorderEdge = 'Top' | 'Right' | 'Bottom' | 'Left'
+export type BoxDisplayModel = BoxModel & {
+  visible?: boolean
+  computedStyle?: Partial<
+    Record<
+      | `border${'Top' | 'Bottom'}${'Left' | 'Right'}Radius`
+      | `border${BorderEdge}${'Style' | 'Color'}`,
+      string
+    >
+  >
+}
 
 export type Data = z.infer<typeof Schema.data>
 export type Device = z.infer<typeof Schema.deviceId>

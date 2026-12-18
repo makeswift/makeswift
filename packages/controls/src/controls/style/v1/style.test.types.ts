@@ -15,8 +15,27 @@ describe('Style Types', () => {
       properties: [Style.Border, Style.Margin],
     })
 
+    const empty = Style({
+      properties: [Style.Padding, Style.Border, Style.BorderRadius],
+    })
+    expectTypeOf<ResolvedValueType<typeof empty>>().toEqualTypeOf<
+      string | undefined
+    >()
+    const layout = Style()
+    expectTypeOf<ResolvedValueType<typeof layout>>().toEqualTypeOf<string>()
+
+    const all = Style({ properties: Style.All })
+    const defaults = Style({ properties: Style.Default })
+    const property = Math.random() > 0.5 ? Style.Width : Style.Padding
+    const conditional = Style({ properties: [property] })
+    expectTypeOf<ResolvedValueType<typeof all>>().toEqualTypeOf<string>()
+    expectTypeOf<ResolvedValueType<typeof defaults>>().toEqualTypeOf<string>()
+    expectTypeOf<ResolvedValueType<typeof conditional>>().toEqualTypeOf<
+      string | undefined
+    >()
+
     type Config = typeof def.config
-    expectTypeOf<Config>().toEqualTypeOf<{
+    expectTypeOf<Omit<Config, 'defaultValue'>>().toEqualTypeOf<{
       properties: (
         | 'makeswift::controls::style::property::width'
         | 'makeswift::controls::style::property::margin'

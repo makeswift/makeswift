@@ -33,8 +33,8 @@ export type PaddingPropertyData = {
 }
 
 export function paddingPropertyDataToStyle(
-  data: PaddingPropertyData,
-  defaultValue: PaddingPropertyData = {} as PaddingPropertyData,
+  data: Partial<PaddingPropertyData>,
+  defaultValue: Partial<PaddingPropertyData> = {},
 ): CSSObject {
   const paddingTop = data.paddingTop ?? defaultValue.paddingTop
   const paddingRight = data.paddingRight ?? defaultValue.paddingRight

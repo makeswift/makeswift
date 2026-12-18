@@ -1,6 +1,7 @@
 'use client'
 
 import { ReactNode, useEffect } from 'react'
+import { getStyleBox } from '../../../../state/modules/read-write/box-models'
 import { pollBoxModel } from '../../poll-box-model'
 import { MakeswiftStyle } from './makeswift-style'
 import { ControlledStyleData } from '../types'
@@ -47,9 +48,9 @@ export function ControlledStyle({
       let element = findElement()
 
       return pollBoxModel({
+        measure: getStyleBox,
         getElement: () => {
-          // The 'isConnected' check is important to RSC re-renders, where the DOM node bearing the controlled class gets replaced
-          if (element == null || !element.isConnected) {
+          if (!element?.isConnected || !element.classList.contains(className)) {
             element = findElement()
           }
           return element

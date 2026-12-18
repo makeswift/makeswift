@@ -79,11 +79,11 @@ export function getSwatchIds<T extends Data>(
   descriptor: Descriptor<T>,
   prop: T | undefined,
 ): string[] {
-  if (prop == null) return []
-
   if (!isLegacyDescriptor(descriptor)) {
-    return descriptor.introspect(prop, Targets.Swatch)
+    return descriptor.introspect(prop ?? undefined, Targets.Swatch)
   }
+
+  if (prop == null) return []
 
   switch (descriptor.type) {
     case PropControllerTypes.Backgrounds:

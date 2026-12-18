@@ -57,17 +57,20 @@ export type BorderPropertyData = {
 export function borderPropertyDataToStyle(
   data: BorderPropertyData,
   defaultValue: BorderPropertyData = {},
+  { preserveColor = false } = {},
 ): CSSObject {
-  const borderTop = data.borderTop ?? defaultValue.borderTop
-  const borderRight = data.borderRight ?? defaultValue.borderRight
-  const borderBottom = data.borderBottom ?? defaultValue.borderBottom
-  const borderLeft = data.borderLeft ?? defaultValue.borderLeft
-  const style: CSSObject = {}
+  const style: Record<string, string> = {}
+  for (const key of ['borderTop', 'borderRight', 'borderBottom', 'borderLeft'] as const) {
+    const side = data[key] ?? defaultValue[key]
+    if (side == null) continue
 
-  if (borderTop != null) style.borderTop = borderSideToString(borderTop)
-  if (borderRight != null) style.borderRight = borderSideToString(borderRight)
-  if (borderBottom != null) style.borderBottom = borderSideToString(borderBottom)
-  if (borderLeft != null) style.borderLeft = borderSideToString(borderLeft)
+    if (preserveColor && typeof side === 'object' && side.color == null) {
+      style[`${key}Width`] = `${side.width ?? 0}px`
+      style[`${key}Style`] = side.style
+    } else {
+      style[key] = borderSideToString(side)
+    }
+  }
 
   return style
 }

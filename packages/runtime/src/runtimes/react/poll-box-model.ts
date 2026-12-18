@@ -3,16 +3,18 @@ import deepEqual from '../../utils/deepEqual'
 
 export function pollBoxModels({
   getElements,
+  measure = getBox,
   onBoxModelsChange,
 }: {
   getElements: () => readonly Element[]
+  measure?: typeof getBox
   onBoxModelsChange(boxModels: BoxDisplayModel[]): void
 }): () => void {
   let previousBoxModels: BoxDisplayModel[] = []
 
   const handleAnimationFrameRequest = () => {
     const htmlElements = getElements()
-    const boxModels = htmlElements.filter(element => element.isConnected).map(getBox)
+    const boxModels = htmlElements.filter(element => element.isConnected).map(measure)
 
     if (!deepEqual(previousBoxModels, boxModels)) {
       previousBoxModels = boxModels
@@ -34,12 +36,15 @@ export function pollBoxModels({
 
 export function pollBoxModel({
   getElement,
+  measure,
   onBoxModelChange,
 }: {
   getElement: () => Element | null
+  measure?: typeof getBox
   onBoxModelChange(boxModel: BoxDisplayModel | null): void
 }): () => void {
   return pollBoxModels({
+    measure,
     getElements: () => {
       const element = getElement()
       return element != null ? [element] : []

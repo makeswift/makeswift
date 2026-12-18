@@ -12,7 +12,7 @@ StyleDefinition {
       "makeswift::controls::style::property::text-style",
     ],
   },
-  "version": 1,
+  "version": 2,
 }
 `;
 
@@ -24,7 +24,7 @@ StyleDefinition {
       "makeswift::controls::style::property::margin",
     ],
   },
-  "version": 1,
+  "version": 2,
 }
 `;
 

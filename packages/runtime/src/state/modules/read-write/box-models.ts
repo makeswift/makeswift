@@ -1,5 +1,6 @@
 import { type BoxDisplayModel } from '@makeswift/controls'
 import {
+  calculateBox,
   createBox as createBoxWithoutScroll,
   CreateBoxArgs,
   getBox as getBoxWithoutScroll,
@@ -43,6 +44,31 @@ export function getBox(element: Element): BoxDisplayModel {
   const boxModel = withScroll(getBoxWithoutScroll(element))
 
   return { ...boxModel, visible }
+}
+
+export function getStyleBox(element: Element): BoxDisplayModel {
+  const rect = element.getBoundingClientRect()
+  const styles = window.getComputedStyle(element)
+  const box = withScroll(calculateBox(rect, styles))
+  const computedStyle: NonNullable<BoxDisplayModel['computedStyle']> = {
+    borderTopLeftRadius: styles.borderTopLeftRadius,
+    borderTopRightRadius: styles.borderTopRightRadius,
+    borderBottomLeftRadius: styles.borderBottomLeftRadius,
+    borderBottomRightRadius: styles.borderBottomRightRadius,
+  }
+  for (const [edge, key] of [
+    ['Top', 'top'],
+    ['Right', 'right'],
+    ['Bottom', 'bottom'],
+    ['Left', 'left'],
+  ] as const) {
+    if (box.border[key] > 0) {
+      computedStyle[`border${edge}Style`] = styles[`border${edge}Style`]
+      computedStyle[`border${edge}Color`] = styles[`border${edge}Color`]
+    }
+  }
+
+  return { ...box, visible: isElementVisible(element), computedStyle }
 }
 
 export interface BoxModelHandle {

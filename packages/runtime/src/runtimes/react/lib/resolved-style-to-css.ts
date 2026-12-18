@@ -42,6 +42,6 @@ export function resolvedStyleToCss(breakpoints: Breakpoints, style: ResolvedStyl
     return styleV2Css(breakpoints, style as ResolvedStyleV2<CSSObject>)
   }
 
-  const { properties, styleData } = style
-  return styleV1Css(breakpoints, styleData, properties)
+  const { properties, styleData, defaultValue } = style
+  return styleV1Css(breakpoints, styleData, properties, defaultValue)
 }

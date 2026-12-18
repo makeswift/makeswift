@@ -1,11 +1,16 @@
 import { type Breakpoint, type Breakpoints } from './breakpoints'
 import { type BoxDisplayModel } from './common/types'
-import { type ResolvedStyleData, type StyleProperty } from './controls/style'
+import {
+  type ResolvedStyleData,
+  type ResolvedStyleDefaults,
+  type StyleProperty,
+} from './controls/style'
 import { type ResolvedStyle as ResolvedTypographyStyle } from './controls/typography/style'
 
 export type ResolvedStyleV1 = {
   properties: StyleProperty[]
   styleData: ResolvedStyleData
+  defaultValue?: ResolvedStyleDefaults
 }
 
 export interface ResolvedStyleV2<RuntimeStylesObject = unknown> {

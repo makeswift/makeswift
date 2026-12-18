@@ -1,11 +1,24 @@
-import { BoxModelHandle, type BoxDisplayModel } from '../../state/modules/read-write/box-models'
+import { StyleControl, type AnyControlInstance } from '@makeswift/controls'
 import { Descriptor } from '../../prop-controllers/descriptors'
 import { DescriptorsPropControllers } from '../../prop-controllers/instances'
-import { isMeasurable, measure } from '../../state/modules/read-write/box-models'
+import {
+  type BoxModelHandle,
+  type BoxDisplayModel,
+  getBox,
+  getStyleBox,
+  isMeasurable,
+} from '../../state/modules/read-write/box-models'
 import {
   isPropControllersHandle,
   PropControllersHandle,
 } from '../../state/modules/read-write/prop-controllers'
+
+function hasStyleControl(control: AnyControlInstance): boolean {
+  return (
+    control instanceof StyleControl ||
+    (control.isCompositeProp() && control.children().some(hasStyleControl))
+  )
+}
 
 export class ElementImperativeHandle<
     T extends Record<string, Descriptor> = Record<string, Descriptor>,
@@ -13,6 +26,7 @@ export class ElementImperativeHandle<
   implements BoxModelHandle, PropControllersHandle<T>
 {
   private getCurrent: () => unknown = () => null
+  private measureElement = getBox
   private lastPropControllers: DescriptorsPropControllers<T> | null = null
 
   callback(getCurrent: () => unknown) {
@@ -28,7 +42,8 @@ export class ElementImperativeHandle<
   getBoxModel(): BoxDisplayModel | null {
     const current = this.getCurrent()
 
-    return isMeasurable(current) ? measure(current) : null
+    if (!isMeasurable(current)) return null
+    return current instanceof Element ? this.measureElement(current) : current.getBoxModel()
   }
 
   setPropControllers(propControllers: DescriptorsPropControllers<T> | null): void {
@@ -36,6 +51,10 @@ export class ElementImperativeHandle<
 
     if (isPropControllersHandle(current)) current.setPropControllers(propControllers)
 
+    this.measureElement =
+      propControllers != null && Object.values(propControllers).some(hasStyleControl)
+        ? getStyleBox
+        : getBox
     this.lastPropControllers = propControllers
   }
 

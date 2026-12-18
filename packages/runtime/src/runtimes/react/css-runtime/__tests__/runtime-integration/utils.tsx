@@ -47,7 +47,7 @@ export function createControlledStylesTestFixtures({
 }): RuntimeIntegrationTestFixture {
   const customComponentType = 'test-component-type'
   const domElementId = 'dom-element-test-id'
-  const CustomComponent = ({ className }: { className: string }) => {
+  const CustomComponent = ({ className }: { className?: string }) => {
     return (
       <div className={className} data-testid={domElementId}>
         Controlled styles applied to this div
