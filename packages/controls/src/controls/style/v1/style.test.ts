@@ -6,6 +6,7 @@ import { createReplacementContext, type CopyContext } from '../../../context'
 import { Targets } from '../../../introspection'
 import {
   deserializeRecord,
+  SerializationSchema,
   type SerializedRecord,
 } from '../../../serialization'
 import { type ValueType } from '../../associated-types'
@@ -101,6 +102,80 @@ describe('Style', () => {
         // @ts-expect-error
         extra: 'extra',
       })
+    })
+  })
+
+  describe('defaults', () => {
+    test('keeps defaults in the definition and out of saved data', () => {
+      const defaultValue = {
+        padding: { paddingLeft: { value: 16, unit: 'px' as const } },
+        border: {
+          borderRight: {
+            width: 2,
+            style: 'solid' as const,
+            color: swatchColor,
+          },
+        },
+      }
+      const definition = Style({
+        properties: [Style.Padding, Style.Border],
+        defaultValue,
+      })
+      const resolveSwatch = jest.fn(noOpResourceResolver.resolveSwatch)
+      const defineStyle = jest.fn(noOpStylesheet.defineStyle)
+
+      const restored = StyleDefinition.deserialize(
+        SerializationSchema.deserializedRecord.parse({
+          type: definition.controlType,
+          version: definition.version,
+          config: definition.config,
+        }),
+      )
+      restored
+        .resolveValue(
+          undefined,
+          { ...noOpResourceResolver, resolveSwatch },
+          { ...noOpStylesheet, defineStyle },
+        )
+        .readStable()
+
+      expect(restored.version).toBe(2)
+      expect(restored.introspect(undefined, Targets.Swatch)).toEqual([
+        swatchColor.swatchId,
+      ])
+      expect(restored.config.defaultValue).toEqual(defaultValue)
+      expect(restored.toData({})).toEqual({ [ControlDataTypeKey]: 'style::v1' })
+      expect(resolveSwatch).toHaveBeenCalledWith(swatchColor.swatchId)
+      expect(defineStyle).toHaveBeenCalledWith(
+        expect.objectContaining({
+          defaultValue: expect.objectContaining({
+            padding: defaultValue.padding,
+          }),
+        }),
+        expect.any(Function),
+      )
+    })
+
+    test('omits the class when cleared and ignores disabled properties', () => {
+      const definition = Style({
+        properties: [Style.BorderRadius],
+        defaultValue: { padding: { paddingLeft: { value: 12, unit: 'px' } } },
+      })
+      const defineStyle = jest.fn(noOpStylesheet.defineStyle)
+
+      const resolved = definition.resolveValue(
+        {
+          ...v0Data,
+          borderRadius: [
+            { deviceId: 'desktop', value: { borderTopRightRadius: null } },
+          ],
+        },
+        noOpResourceResolver,
+        { ...noOpStylesheet, defineStyle },
+      )
+
+      expect(resolved.readStable()).toBeUndefined()
+      expect(defineStyle).not.toHaveBeenCalled()
     })
   })
 

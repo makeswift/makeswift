@@ -1,4 +1,4 @@
-import { type DeserializationPlugin, Checkbox, Number, Select } from '@makeswift/controls'
+import { type DeserializationPlugin, Checkbox, Number, Select, Style } from '@makeswift/controls'
 import { Grid, Image, Width } from '@makeswift/prop-controllers'
 
 import {
@@ -25,6 +25,10 @@ describe('deserializeControls', () => {
   test('deserializes record of serialized controls', () => {
     // Arrange
     const controls = {
+      style: Style({
+        properties: [Style.Padding],
+        defaultValue: { padding: { paddingTop: { value: 16, unit: 'px' } } },
+      }),
       checkbox: Checkbox({ label: 'Checkbox', defaultValue: true }),
       number: Number({ label: 'Number', defaultValue: 42 }),
       select: Select({ label: 'Select', options: [{ value: 'red', label: 'Red' }] }),

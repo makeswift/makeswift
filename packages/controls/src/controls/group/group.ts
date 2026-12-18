@@ -299,12 +299,10 @@ class Definition<C extends Config> extends ControlDefinition<
   }
 
   introspect<R>(data: DataType<C> | undefined, target: IntrospectionTarget<R>) {
-    if (data == null) return []
+    const propsData = data == null ? undefined : Definition.propsData(data)
 
-    const propsData = Definition.propsData(data)
-
-    return Object.entries(this.propDefs).flatMap(
-      ([key, def]) => def.introspect(propsData[key], target) ?? [],
+    return Object.entries(this.propDefs).flatMap(([key, def]) =>
+      def.introspect(propsData?.[key], target),
     )
   }
 

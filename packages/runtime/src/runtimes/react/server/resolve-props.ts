@@ -1,4 +1,10 @@
-import { type ElementData, ControlDefinition, mapValues, Stylesheet } from '@makeswift/controls'
+import {
+  type ElementData,
+  ControlDefinition,
+  StyleDefinition,
+  mapValues,
+  Stylesheet,
+} from '@makeswift/controls'
 
 import { type ServerRenderContext } from './render-context'
 import { serverResourceResolver } from './resource-resolver'
@@ -33,8 +39,10 @@ export async function resolveProps(
   }
 
   const resolvables = mapValues(propDefs, (def, propName) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const defaultValue = (def.config as any)?.defaultValue
+    const defaultValue =
+      def.controlType === StyleDefinition.type
+        ? undefined
+        : (def.config as { defaultValue?: unknown })?.defaultValue
     return propErrorHandlingProxy(resolveProp(def, propName), defaultValue, error => {
       console.warn(
         `Error reading value for prop "${propName}", falling back to \`${defaultValue}\`.`,

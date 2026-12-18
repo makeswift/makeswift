@@ -206,9 +206,8 @@ class Definition<C extends Config> extends ControlDefinition<
   }
 
   introspect<R>(data: DataType<C> | undefined, target: IntrospectionTarget<R>) {
-    if (data == null) return []
-    return Object.entries(this.keyDefs).flatMap(
-      ([key, def]) => def.introspect(data[key], target) ?? [],
+    return Object.entries(this.keyDefs).flatMap(([key, def]) =>
+      def.introspect(data?.[key], target),
     )
   }
 

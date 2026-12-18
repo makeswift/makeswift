@@ -139,11 +139,6 @@ const EditableServerElementWrapper = ({
     if (resolvedProps !== prevPropsRef.current) {
       // If there was a change in resolved value, check if any of the changed props necessitate
       // a server refresh.
-      //
-      // Note that style props have stable class names and updating a style prop will not result
-      // in a change to the resolved value, which is what we want. Dynamic style updates are handled
-      // through a subscription mechanism that listens for changes to controlled style data in the
-      // styles registry.
       const {
         needsRefresh,
         leafProps,
