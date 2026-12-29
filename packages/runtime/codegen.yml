@@ -1,5 +1,6 @@
 overwrite: true
-schema: https://api.makeswift.com/graphql
+# Requires Orion running locally. Deployed environments don't allow introspection.
+schema: http://localhost:8020/graphql
 generates:
   src/api/graphql/generated/fragment-document-nodes.ts:
     documents: 'src/api/graphql/documents/fragments.ts'
