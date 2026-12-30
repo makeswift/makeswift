@@ -42,7 +42,13 @@ abstract class Definition<
     })
 
     const element = Schema.element.and(
-      z.object({ deleted: z.boolean().optional() }),
+      z.object({
+        deleted: z.boolean().optional(),
+        // `layout: 'block` causes an element to be rendered without an enclosing flex row.
+        // This allows for margin collapse between adjacent block elements.
+        // When absent, or when the element shares a row, it is a grid item.
+        layout: z.enum(['block']).optional(),
+      }),
     )
 
     const data = z.object({
