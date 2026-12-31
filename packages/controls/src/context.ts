@@ -1,10 +1,4 @@
-import { type Data, type Element, type ElementData } from './common/types'
-
-export type TranslationDto = Record<string, Data>
-export type MergeTranslatableDataContext = {
-  translatedData: TranslationDto
-  mergeTranslatedData: (node: Element) => Element
-}
+import { type Element, type ElementData } from './common/types'
 
 type ResourceMapping = Map<string, string | null>
 

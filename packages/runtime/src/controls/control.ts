@@ -49,18 +49,3 @@ export function merge(definition: Descriptor, a: Data, b: Data = a, context: Mer
       return b
   }
 }
-
-export function getTranslatableData(definition: Descriptor, data: Data): Data {
-  if (!isLegacyDescriptor(definition)) {
-    return definition.getTranslatableData(data)
-  }
-
-  switch (definition.type) {
-    case PropControllerTypes.TextInput:
-    case PropControllerTypes.TextArea:
-      return data
-
-    default:
-      return null
-  }
-}

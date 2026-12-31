@@ -9,7 +9,6 @@ import {
   ControlDefinition,
   SerializationSchema,
   StableValue,
-  type Data,
   type Resolvable,
   type ControlInstanceArgs,
   type DeserializedRecord,
@@ -33,7 +32,6 @@ import { renderRichTextV2 } from '../../runtimes/react/controls/rich-text-v2'
 
 import { RichTextV2Plugin, Plugin } from './plugin'
 import { RichTextV2Control } from './control'
-import { getTranslatableData } from './translations/get-translations'
 
 type DataType = z.infer<typeof Definition.schema.data>
 type DataV2Type = z.infer<typeof Definition.schema.dataV2>
@@ -155,11 +153,6 @@ class Definition extends BaseRichTextDefinition<ReactNode, Config, InstanceType>
       ...stableValue,
       triggerResolve: async () => {},
     }
-  }
-
-  getTranslatableData(data: DataType | undefined): Data {
-    if (data == null) return null
-    return getTranslatableData(Definition.dataToNodes(data), this.plugins)
   }
 
   get pluginControls(): RichTextPluginControl[] {

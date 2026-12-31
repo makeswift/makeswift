@@ -15,7 +15,7 @@ import { Number } from '../number'
 import { Select } from '../select'
 import { Shape } from '../shape'
 import { TextArea } from '../text-area'
-import { TextInput, TextInputDefinition } from '../text-input'
+import { TextInput } from '../text-input'
 
 import { List, ListDefinition } from './'
 
@@ -353,32 +353,6 @@ describe('List', () => {
         Targets.Swatch,
       )
       expect(swatchIds).toEqual(['swatch-id', 'swatch-id-2'])
-    })
-  })
-
-  describe('getTranslatableData', () => {
-    test('is correctly delegated to subcontrols', () => {
-      const list = List({
-        type: TextInput({ defaultValue: 'alpha' }),
-        label: 'Text list',
-      })
-
-      const translatableData = list.getTranslatableData([
-        {
-          id: '000',
-          type: TextInputDefinition.type,
-          value: {
-            value: 'alpha',
-            [ControlDataTypeKey]: 'text-input::v1',
-          },
-        },
-      ])
-      expect(translatableData).toEqual({
-        '000': {
-          value: 'alpha',
-          [ControlDataTypeKey]: 'text-input::v1',
-        },
-      })
     })
   })
 })

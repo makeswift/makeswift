@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`MakeswiftApiHandler [app router] \${PATH} returns translatable data for the given element tree: translated tree 1`] = `
+exports[`MakeswiftApiHandler [app router] \${PATH} returns the element tree with the translations merged: translated tree 1`] = `
 {
   "elementTree": {
     "key": "9cbc3e8d-8b15-435f-8836-498e9afc5e32",
@@ -1871,7 +1871,7 @@ exports[`MakeswiftApiHandler [app router] \${PATH} returns translatable data for
 }
 `;
 
-exports[`MakeswiftApiHandler [pages router] \${PATH} returns translatable data for the given element tree: translated tree 1`] = `
+exports[`MakeswiftApiHandler [pages router] \${PATH} returns the element tree with the translations merged: translated tree 1`] = `
 {
   "elementTree": {
     "key": "9cbc3e8d-8b15-435f-8836-498e9afc5e32",

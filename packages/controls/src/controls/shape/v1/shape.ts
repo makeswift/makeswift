@@ -4,7 +4,6 @@ import { mapValues } from '../../../lib/functional'
 import { StableValue } from '../../../lib/stable-value'
 import { safeParse, type ParseResult } from '../../../lib/zod'
 
-import { type Data } from '../../../common'
 import { type CopyContext } from '../../../context'
 import { type IntrospectionTarget } from '../../../introspection'
 import { type ResourceResolver } from '../../../resources/resolver'
@@ -150,13 +149,6 @@ class Definition<C extends Config> extends ControlDefinition<
     return mapValues(this.keyDefs, (def, key) =>
       def.copyData(data[key], context),
     ) as DataType<C>
-  }
-
-  getTranslatableData(data: DataType<C> | undefined): Data {
-    if (data == null) return null
-    return mapValues(this.keyDefs, (def, key) => {
-      return def.getTranslatableData(data[key])
-    })
   }
 
   resolveValueFromData(

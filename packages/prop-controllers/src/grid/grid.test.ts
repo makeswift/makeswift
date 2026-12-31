@@ -1,10 +1,5 @@
 import { createReplacementContext } from '@makeswift/controls'
-import {
-  ControlDataTypeKey,
-  CopyContext,
-  MergeTranslatableDataContext,
-  Types,
-} from '../prop-controllers'
+import { ControlDataTypeKey, CopyContext, Types } from '../prop-controllers'
 import {
   GridDescriptor,
   GridPropControllerDataV0,
@@ -16,7 +11,6 @@ import {
   getGridPropControllerElementChildren,
   getGridPropControllerGetElementPath,
   mapGridPropControllerElements,
-  mergeGridPropControllerTranslatedData,
 } from './grid'
 
 describe('GridPropController', () => {
@@ -87,94 +81,6 @@ describe('GridPropController', () => {
 
       // Assert
       expect(result).toBe(gridData)
-    })
-  })
-
-  describe('mergeGridPropControllerTranslatedData', () => {
-    test('merges translated data for GridPropControllerDataV1Type', () => {
-      // Arrange
-      const data: GridPropControllerDataV1 = {
-        [ControlDataTypeKey]: GridPropControllerDataV1Type,
-        value: {
-          elements: [
-            {
-              key: 'element1',
-              type: 'element1',
-              props: { text: 'text' },
-            },
-          ],
-          columns: [],
-        },
-      }
-      const context: MergeTranslatableDataContext = {
-        translatedData: {},
-        mergeTranslatedData: (el) => ({
-          ...el,
-          props: {
-            text: 'translated text',
-          },
-        }),
-      }
-
-      // Act
-      const result = mergeGridPropControllerTranslatedData(data, context)
-
-      // Assert
-      expect(result).toEqual({
-        [ControlDataTypeKey]: GridPropControllerDataV1Type,
-        value: {
-          elements: [
-            {
-              key: 'element1',
-              type: 'element1',
-              props: {
-                text: 'translated text',
-              },
-            },
-          ],
-          columns: [],
-        },
-      })
-    })
-
-    test('merges translated data for GridPropControllerDataV0', () => {
-      // Arrange
-      const data: GridPropControllerDataV0 = {
-        elements: [
-          {
-            key: 'element1',
-            type: 'element1',
-            props: { text: 'text' },
-          },
-        ],
-        columns: [],
-      }
-      const context: MergeTranslatableDataContext = {
-        translatedData: {},
-        mergeTranslatedData: (el) => ({
-          ...el,
-          props: {
-            text: 'translated text',
-          },
-        }),
-      }
-
-      // Act
-      const result = mergeGridPropControllerTranslatedData(data, context)
-
-      // Assert
-      expect(result).toEqual({
-        elements: [
-          {
-            key: 'element1',
-            type: 'element1',
-            props: {
-              text: 'translated text',
-            },
-          },
-        ],
-        columns: [],
-      })
     })
   })
 

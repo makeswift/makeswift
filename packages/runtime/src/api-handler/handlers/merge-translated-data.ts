@@ -10,10 +10,10 @@ export async function mergeTranslatedDataHandler(
   { client }: { client: MakeswiftClient },
 ): Promise<ApiResponse<TranslatedData | ErrorResponseBody>> {
   const body = await req.json()
-  const { translatedData, elementTree } = body
+  const { translations, elementTree } = body
 
-  if (translatedData == null) {
-    return ApiResponse.json({ message: 'translatedData must be defined' }, { status: 400 })
+  if (translations == null) {
+    return ApiResponse.json({ message: 'translations must be defined' }, { status: 400 })
   }
 
   if (elementTree == null) {
@@ -21,7 +21,7 @@ export async function mergeTranslatedDataHandler(
   }
 
   try {
-    const translatedElementTree = client.mergeTranslatedData(elementTree, translatedData)
+    const translatedElementTree = client.mergeTranslatedEntries(elementTree, translations)
     return ApiResponse.json({ elementTree: translatedElementTree })
   } catch (error) {
     if (isErrorWithMessage(error)) {

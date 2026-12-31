@@ -7,7 +7,6 @@ export {
   type DataType,
   type Element,
   type ElementData,
-  type MergeTranslatableDataContext,
   type ReplacementContext,
   type ResponsiveValue,
   Schema,
